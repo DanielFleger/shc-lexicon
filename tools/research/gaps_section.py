@@ -80,7 +80,8 @@ def points(h):
                             ui("LogicLayer flags (enum Logic1)", "LogicLayer-Kennzeichen (Aufzählung Logic1)"), h["esc"](bits),
                             ui(eye["logic1_bits_unnamed"], eye["logic1_bits_unnamed_de"]), ui("Logic2Layer ground kinds (enum Logic2)", "Logic2Layer-Bodenarten (Aufzählung Logic2)"),
                             h["esc"](kinds), ui("Who counts as an enemy", "Wer als Feind zählt"),
-                            ui(eye["enemies"]["en"], eye["enemies"]["de"]), h["src"](eye["enemies"]["source"]),
+                            ui(eye["enemies"]["en"], eye["enemies"]["de"]), h["src"](eye["enemies"]["source"])
+                            + "<p>%s%s</p>" % (ui(eye["owners"]["en"], eye["owners"]["de"]), h["src"](eye["owners"]["source"])),
                             open_list(eye.get("open"), h), h["src"](FILES["eye_catalog"])),
                 "rat": ""})
     return out

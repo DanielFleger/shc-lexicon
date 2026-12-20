@@ -66,18 +66,19 @@
      "en": "Chance: the game has two pointers into the same table of 20,000 numbers. The table is refilled for every game from a seed taken from the clock at the lobby start, and the seed is sent to all players, so the game stream (nextRandomNumber2) - which decides spread, fire offset and spreading - runs the same on every computer of that game; the other pointer follows real time and only picks sounds and pictures. Reading the game pointer would predict the next landing spot only if one also counts every other number drawn in that tick (2-49 per tick in the 04.11. scene). That is hidden knowledge; whether an AI may use it is Daniel's decision (fairness).",
      "de": "Zufall: Das Spiel hat zwei Zeiger auf dieselbe Tabelle aus 20.000 Zahlen. Die Tabelle wird für jedes Spiel neu gefüllt, aus einem Startwert, den der Lobbystart von der Uhr nimmt; der Startwert geht an alle Spieler, darum läuft der Spielstrom (nextRandomNumber2) - er entscheidet Streuung, Feuer-Versatz und Ausbreitung - auf jedem Rechner dieses Spiels gleich; der andere Zeiger hängt an der echten Zeit und wählt nur Töne und Bilder. Wer den Spielzeiger liest, kann den nächsten Einschlag nur vorhersagen, wenn er auch jede andere Zahl mitrechnet, die im Takt gezogen wird (2-49 je Takt in der Szene vom 04.11.). Das ist verborgenes Wissen; ob eine KI es nutzen darf, entscheidet Daniel (Fairness).",
      "source": "LobbyscreenStartButtonClick line 101 (seed), LaunchSkirmishGame lines 315-316 (refill), ShareGameSeedAndMultiplayerSettingsAndStartGame lines 21, 46 (seed to all players) (checker 20.12.2026); Ergebnis_Streuung.md part 6; tabelle_zufall.npy is a snapshot of one game"
+    },
+    {
+     "en": "Base game damage per missile, before the fear factor bonus (fear factor 0), is per target in units.json - for example an arrow does 1000 to a pikeman, 3500 to a spearman, 150 to a European swordsman; a bolt 3000, 15000, 2200; a sling stone 500, 1800, 150. Shooting more than 30 upwards: a third, a ballista bolt half, an engineer carrying something a twentieth.",
+     "de": "Der Grundspiel-Schaden je Geschoss vor dem Angstfaktor-Zuschlag (Angstfaktor 0) steht je Ziel in units.json - zum Beispiel macht ein Pfeil 1000 an einem Pikenier, 3500 an einem Lanzenträger, 150 an einem europäischen Schwertkämpfer; ein Bolzen 3000, 15000, 2200; ein Schleuderstein 500, 1800, 150. Mehr als 30 nach oben: ein Drittel, ein Ballistenbolzen die Hälfte, ein Baumeister mit Last ein Zwanzigstel.",
+     "source": "units.json DAT_ARROW_DAMAGE, DAT_BOLT_DAMAGE, DAT_STONE_DAMAGE (types 25, 24, 27); processEntityDamageToUnit @ 00531920 lines 309 (fear bonus), 318-329"
     }
    ]
   }
  ],
  "open": [
   {
-   "en": "The arrow, bolt and stone damage numbers in Ergebnis_Streuung.md (1,000, 1,500, a third uphill) were measured with the Liga; the base values are in units.json (DAT_ARROW_DAMAGE, DAT_BOLT_DAMAGE, DAT_STONE_DAMAGE).",
-   "de": "Die Schadenszahlen für Pfeil, Bolzen und Stein in Ergebnis_Streuung.md (1.000, 1.500, ein Drittel nach oben) wurden mit der Liga gemessen; die Grundspiel-Werte stehen in units.json (DAT_ARROW_DAMAGE, DAT_BOLT_DAMAGE, DAT_STONE_DAMAGE)."
-  },
-  {
-   "en": "The fire basket (brazier) rules in Ergebnis_Streuung.md come from the Liga game; not re-read for the base game.",
-   "de": "Die Regeln zum Feuerkorb in Ergebnis_Streuung.md stammen aus dem Liga-Spiel; fürs Grundspiel nicht neu gelesen."
+   "en": "The fire basket rules of Ergebnis_Streuung.md (where it may stand, fire-arrow damage, its Siege That gold cost) were found in the Liga game. Its stay check (processEntityHitBuildingOrUnit) and the menu's height check (getHeightAtTileIncludingOwnersBuildings) are unchanged by the Liga apart from building damage, but the menu handler TriggerPlaceBuildingCommand has 7 Liga changes (among them a hook at the pitch ditch mapper) that are not read, and the fire-arrow damage was a Liga value.",
+   "de": "Die Feuerkorb-Regeln aus Ergebnis_Streuung.md (wo er stehen darf, Schaden der Brandpfeile, Goldkosten in Siege That) stammen aus dem Liga-Spiel. Seine Bleibe-Prüfung (processEntityHitBuildingOrUnit) und die Höhenprüfung des Menüs (getHeightAtTileIncludingOwnersBuildings) ändert die Liga außer beim Gebäudeschaden nicht, aber der Menü-Handler TriggerPlaceBuildingCommand hat 7 Liga-Änderungen (darunter einen Haken beim Pechgraben), die nicht gelesen sind, und der Brandpfeil-Schaden war ein Liga-Wert."
   }
  ]
 }
