@@ -30,13 +30,14 @@
    "en": "Who fights at all: only unit kinds with DAT_UNIT_CAN_MELEE, not hidden (inside a building or under ground), alive and in normal state. The attacked enemy fights back at the attacker if it can and has no other target.",
    "de": "Wer überhaupt kämpft: nur Arten mit DAT_UNIT_CAN_MELEE, nicht versteckt (im Gebäude oder unter der Erde), lebend und im Normalzustand. Der angegriffene Feind wehrt sich gegen den Angreifer, wenn er kann und kein anderes Ziel hat.",
    "source": "processMeleeInitiation @ 00549c70 lines 38-43, 446-454"
+  },
+  {
+   "en": "The search order (table field117_0x11cf4 in the exe, 24 entries per facing; facing is always 0-7, row 8 is unused): near and far tiles are mixed, and the first entry moves with the facing - so a unit takes first what stands in the direction it looks (probably the tile in front; the slot geometry is inferred from the pattern, not traced). When picking a new enemy, a tile two steps away counts only when the tiles between have less than 33 height difference (table field118_0x12054) - a new target is never taken across a wall; keeping the current enemy checks only that enemy's own tile (height under 32). In facing 6 the table lists slot 11 twice and slot 16 never, so one outer tile is never checked in that direction (table value, not tried in the game).",
+   "de": "Die Suchreihenfolge (Tabelle field117_0x11cf4 in der exe, 24 Einträge je Blickrichtung; die Blickrichtung ist immer 0-7, Zeile 8 wird nicht benutzt): Nahe und ferne Felder sind gemischt, und der erste Eintrag wandert mit der Blickrichtung - eine Einheit nimmt also zuerst, was in ihrer Blickrichtung steht (vermutlich das Feld vor ihr; die Lage der Plätze ist aus dem Muster geschlossen, nicht nachverfolgt). Bei der Wahl eines neuen Feindes zählt ein Feld zwei Schritte weiter nur, wenn die Felder dazwischen weniger als 33 Höhenunterschied haben (Tabelle field118_0x12054) - ein neues Ziel wird nie über eine Mauer hinweg genommen; beim Behalten des bisherigen Feindes wird nur dessen eigenes Feld geprüft (Höhe unter 32). In Blickrichtung 6 steht Platz 11 doppelt und Platz 16 gar nicht; ein äußeres Feld wird in dieser Richtung also nie geprüft (Tabellenwert, im Spiel nicht ausprobiert).",
+   "source": "processMeleeInitiation @ 00549c70 lines 366-392 (keep), 398-443 (new target); setUnitFacingDirectionTowardsTarget lines 44-50 (facing 0-7); tables read from Stronghold Crusader.exe 20.12.2026 at DAT_UnitPropertiesDefinedData 0x00b4df4c + 72948 (int[9][24]) and + 73812 (XYPair[24])"
   }
  ],
  "open": [
-  {
-   "en": "Which order field117_0x11cf4 gives per facing direction - which neighbour is taken first.",
-   "de": "Welche Reihenfolge field117_0x11cf4 je Blickrichtung ergibt - welcher Nachbar zuerst genommen wird."
-  },
   {
    "en": "Whether siege engines and buildings are hit by the same path (this file covers unit against unit).",
    "de": "Ob Belagerungsgeräte und Gebäude über denselben Weg getroffen werden (diese Datei behandelt Einheit gegen Einheit)."

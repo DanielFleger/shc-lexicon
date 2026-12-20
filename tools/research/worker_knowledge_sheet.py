@@ -395,7 +395,16 @@ def building_html(rec, bid, link=None):
         ],
         [
             "workers employed",
-            esc(rec["employees"]["game"]) + src(rec["employees"]["source"]),
+            (esc(rec["employees"]["game"]) if (rec.get("workers") or {}).get("unit_type") or not rec["employees"]["game"] else
+             # barracks and mercenary post: the table says 1, but no worker kind and updateNeededEmployeeCount skips them
+             # (Daniel 20.12.2026 "warum brauchen merceneray post und barracks ienen worker? das waere mir neu")
+             ui("0 - the table says %d, but no worker ever comes: the building has no worker kind and updateNeededEmployeeCount "
+                "@ 0040f620 lines 21-25 skips barracks and mercenary post; the 1 only triggers the 'no peasants' hint when it is "
+                "placed (placeBarracks @ 005076a0 lines 146-154)" % rec["employees"]["game"],
+                "0 - die Tabelle sagt %d, aber es kommt nie ein Arbeiter: das Gebäude hat keine Arbeiterart, und "
+                "updateNeededEmployeeCount @ 0040f620 Zeilen 21-25 überspringt Unterkünfte und Söldnerposten; die 1 löst nur den "
+                "Hinweis 'keine Bauern' beim Setzen aus (placeBarracks @ 005076a0 Zeilen 146-154)" % rec["employees"]["game"]))
+            + src(rec["employees"]["source"]),
         ],
         [
             "worker",

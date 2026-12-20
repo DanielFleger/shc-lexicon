@@ -363,7 +363,9 @@ def building_page():
             p = props["buildings"].get(name) or {}
             blocks = "yes" if p.get("enemy_building") else "no"
             rows.append("| %s | %s | %s | %s | %s | %s | %s%s |" % (
-                shown, cost, hp, r["employees"]["game"] or "-", r["population_provided"]["game"] or "-", per_trip(r),
+                # barracks and mercenary post: table value 1, but no worker kind - updateNeededEmployeeCount skips them
+                shown, cost, hp, r["employees"]["game"] if (r.get("workers") or {}).get("unit_type") else "-",
+                r["population_provided"]["game"] or "-", per_trip(r),
                 blocks, " (may stand on marsh)" if p.get("on_marsh") else ""))
         sections += ["## " + title, "",
                      "| Building | Cost | Hitpoints | Workers | Housing | Goods per trip (campaign / skirmish) | Counts as enemy building |",
@@ -396,7 +398,9 @@ def building_page():
         "* **Counts as enemy building** = DAT_BuildingTypeOwnable: only these buildings of another team count in the "
         "7-tile rule for towers, gatehouses and moats below (isOpponentBuildingInRange @ 004a9200 lines 49-62).",
         "* Cost, hitpoints, workers, housing and 'counts as enemy building' come from data tables that were compared byte for "
-        "byte with Stronghold Crusader.exe (94 tables, no difference). For the barracks and the mercenary post the worker table says 1; what that worker does is not read yet.",
+        "byte with Stronghold Crusader.exe (94 tables, no difference). The worker table says 1 for the barracks and the mercenary post, but they have no worker kind and "
+        "updateNeededEmployeeCount @ 0040f620 lines 21-25 skips them, so no worker ever comes; the 1 only shows the 'no "
+        "peasants' hint when one is placed (placeBarracks @ 005076a0 lines 146-154).",
         "",
         *sections,
         "## Where a building may stand near the enemy",

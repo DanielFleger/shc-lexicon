@@ -25,6 +25,16 @@
    "en": "Destroying the opening stops it: when the tunnel opening (building BT_TUNNEL) is destroyed while the tunneler digs, the tunnel collapses along the path dug so far and the tunneler is gone (no collapse while he is still preparing, state STAND_UP|IDLE).",
    "de": "Die Öffnung zerstören stoppt ihn: Wird die Tunnelöffnung (Gebäude BT_TUNNEL) zerstört, während der Tunnelbauer gräbt, stürzt der Tunnel über den bis dahin gegrabenen Weg ein und der Tunnelbauer ist weg (kein Einsturz, solange er sich noch vorbereitet, Zustand STAND_UP|IDLE).",
    "source": "processDamageToBuilding @ 00516b80 lines 306-314; processEntityDamageToBuildingCollateral @ 00517790 lines 213-221"
+  },
+  {
+   "en": "Speed levels: DAT_UNIT_MOVEMENT_SPEED_ARRAY gives a unit's starting movementSpeed - catapult 6, fire ballista 5, siege tower and battering ram 3, almost all other units 1. Groups (addUnitsToTribeAndComputeMovementSpeed, computeTribePercentages) and several update functions (camel, hunter, lord, tunneler 5, drunkard, rabbit) overwrite it later. In ticks: a unit makes a step once the ticks since its last step exceed calculatedMovementSpeed + stateBasedSpeed + moveDelay. A siege tower moves with stateBasedSpeed 1, 0 while its move delay counter is 1-70, and makes no step (-1) from 71.",
+   "de": "Tempostufen: DAT_UNIT_MOVEMENT_SPEED_ARRAY gibt das Anfangs-movementSpeed einer Einheit - Katapult 6, Feuerballiste 5, Belagerungsturm und Rammbock 3, fast alle anderen Einheiten 1. Gruppen (addUnitsToTribeAndComputeMovementSpeed, computeTribePercentages) und mehrere Update-Funktionen (Kamel, Jäger, Burgherr, Tunnelbauer 5, Trunkenbold, Hase) überschreiben es später. In Takten: Eine Einheit macht einen Schritt, sobald die Takte seit ihrem letzten Schritt calculatedMovementSpeed + stateBasedSpeed + moveDelay übersteigen. Ein Belagerungsturm fährt mit stateBasedSpeed 1, mit 0, solange sein Verzögerungszähler 1-70 ist, und macht ab 71 keinen Schritt (-1).",
+   "source": "setUnitValues @ 0053b8e0 lines 34-36; updateUnits @ 00579300 lines 551-554; UpdateSiegeTower @ 00544750 lines 356-366; processUnitMove line 58 (checker 20.12.2026)"
+  },
+  {
+   "en": "Siege tower against a wall: it looks for a reachable wall tile and a free tile next to it, drives there and re-checks every 8 ticks whether that tile is still free (if not, it stops and searches again). Arrived, it turns to the wall and docks; the wall's owner hears the warning that a siege tower is at the walls (at most once per minute of real time). A human player's tower then lets its 4 engineers climb out and can no longer be selected; an AI player's tower only leaves its group.",
+   "de": "Belagerungsturm gegen eine Mauer: Er sucht ein erreichbares Mauerfeld und ein freies Feld daneben, fährt dorthin und prüft alle 8 Takte, ob das Feld noch frei ist (sonst hält er an und sucht neu). Angekommen dreht er sich zur Mauer und dockt an; der Mauerbesitzer hört die Warnung, dass ein Belagerungsturm an den Mauern steht (höchstens einmal je Minute echter Zeit). Beim Turm eines menschlichen Spielers steigen dann die 4 Baumeister aus, und er lässt sich nicht mehr anwählen; der Turm eines KI-Spielers verlässt nur seine Gruppe.",
+   "source": "UpdateSiegeTower @ 00544750 lines 369-438 (findAccessibleWallAndNearbyFreeTile, every 8 ticks), 478-500 (dock, General_Warning5.wav, real-time limit line 491), 503-508 (AI: leave group), 509-591 (human: engineers out)"
   }
  ],
  "open": [
@@ -33,16 +43,8 @@
    "de": "Wie der Befehl des Spielers den Eingang anlegt (ClickPlace... für den Tunnel) und wo der Eingang stehen darf."
   },
   {
-   "en": "What the speed levels in DAT_UNIT_MOVEMENT_SPEED_ARRAY (catapult 6, siege tower and ram 3, fire ballista 5, others 1) mean in ticks.",
-   "de": "Was die Tempostufen in DAT_UNIT_MOVEMENT_SPEED_ARRAY (Katapult 6, Belagerungsturm und Rammbock 3, Feuerballiste 5, andere 1) in Takten bedeuten."
-  },
-  {
-   "en": "Moving siege towers and rams step by step (docking, pushing) - not read.",
-   "de": "Belagerungstürme und Rammböcke Zug um Zug (Andocken, Schieben) - nicht gelesen."
-  },
-  {
-   "en": "The stone spread research (Selfaware-AI streuung_20261104) is lexicon knowledge but lies in Selfaware-AI and was measured with the Liga; it should move to shc-lexicon and be checked in the base game.",
-   "de": "Die Streuungs-Forschung (Selfaware-AI streuung_20261104) ist Lexikon-Wissen, liegt aber in Selfaware-AI und wurde mit der Liga gemessen; sie gehört nach shc-lexicon und muss im Grundspiel nachgeprüft werden."
+   "en": "How a human player's tunneler places its opening (the AI uses placeTunnelEntrances @ 0051b570); battering ram step by step (its damage values are in siege_values.json).",
+   "de": "Wie der Tunnelbauer eines menschlichen Spielers seine Öffnung setzt (die KI nutzt placeTunnelEntrances @ 0051b570); Rammbock Zug um Zug (seine Schadenswerte stehen in siege_values.json)."
   }
  ]
 }

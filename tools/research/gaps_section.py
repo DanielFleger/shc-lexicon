@@ -12,7 +12,7 @@ import os
 
 DATA = os.path.join("data", "research", "shc_wiki")
 FILES = {k: os.path.join(DATA, k + ".json") for k in ("sight_terrain_rules", "melee_rules", "tunnel_rules", "observations_rules",
-                                                      "eye_catalog")}
+                                                      "eye_catalog", "spread_rules")}
 
 
 def load(key):
@@ -31,7 +31,7 @@ def open_list(items, h):
 
 
 def points(h):
-    """Five points, all in part 13."""
+    """Six points, all in part 13."""
     ui = h["ui"]
     sight = load("sight_terrain_rules")
     body = "".join("<h3>%s</h3>%s" % (ui(s["title_en"], s["title_de"]), rule_list(s["rules"], h)) for s in sight["sections"])
@@ -49,6 +49,17 @@ def points(h):
     out.append({"titel": "13. Tunnels: target, digging, collapse",
                 "hint": "tunnel_rules.json (read 20.12.2026; tools/research/gaps_section.py)",
                 "html": rule_list(tunnel["rules"], h) + open_list(tunnel.get("open"), h) + h["src"](FILES["tunnel_rules"]),
+                "rat": ""})
+    spread = load("spread_rules")
+    body = "".join("<h3>%s</h3>%s" % (ui(x["title_en"], x["title_de"]), rule_list(x["rules"], h)) for x in spread["sections"])
+    out.append({"titel": "13. Shots: where they land, whom they hit",
+                "hint": "spread_rules.json (decoded 04.11.2026 in Selfaware-AI, checked for the base game 20.12.2026; tools/research/gaps_section.py)",
+                "html": "<p>%s</p>%s%s%s" % (
+                    ui("Decoded on 04.11.2026 with the Team-Liga active; the Liga does not change aim, spread, flight or the "
+                       "random table, so these hold for the base game - damage numbers, ranges and target scoring differ (fire: base game values below).",
+                       "Entziffert am 04.11.2026 mit aktiver Team-Liga; die Liga ändert weder Zielpunkt noch Streuung, Flug oder "
+                       "Zufallstabelle, darum gilt das auch fürs Grundspiel - Schadenszahlen, Reichweiten und Zielbewertung weichen ab (Feuer: Grundspiel-Werte unten)."),
+                    body, open_list(spread.get("open"), h), h["src"](FILES["spread_rules"])),
                 "rat": ""})
     obs = load("observations_rules")
     rows = "".join("<li><b>%s</b> %s<br>%s%s</li>" % (

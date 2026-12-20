@@ -1,0 +1,83 @@
+{
+ "_about": "Where shots land, how they fly, whom they hit (Daniel 20.12.2026: 'alle offenen punkte machen u.a. Streuung'). Decoded by SAI on 04.11.2026 in Selfaware-AI (B-142) with the Team-Liga active; the research files are copied byte for byte from Selfaware-AI origin/main f3330b5b to data/research/auge_plan/streuung_20261104/ (48 files, 0 different). Full German report there: Ergebnis_Streuung.md. Base game check 20.12.2026: the Liga's code changes (data/research/auge_plan/lauf_s_20261103/code_abgleich.json, 157 functions) do not touch prepareProjectileTarget, setRandomShootLocation, initializeProjectileVelocities, moveProjectileEntity, updateProjectileHeightAndCollision or the random table; its data changes (daten_abgleich.txt, which compares only the file-backed part of .data, 0x5b6000-0xB96000) do not touch the curve table 0x5b6428, the speed tables 0x5b6498/0x5b64f8, the time-step table 0x5b65c8 or the fire offset table 0x5b6e70 (counter-check: the same scan finds the range table 0x5b6358 the Liga is known to change). The random table SEC_RNG 0x1a279c0 is filled at run time and not in that comparison; the code that fills it (populateRNG1040, setTimeBasedSeed, Constructor_RNG) is not changed by the Liga (code_abgleich, checker 20.12.2026). So aim point, spread, flight and the hit window hold for the base game. The Liga does change damage (processEntityDamageToUnit - all 78 changes at 0x531dff-0x531f67, after the hit-window code; processEntityHitBuildingOrUnit - 4 building damage values; processFireDamageToUnit), ranges (acquireShootTarget, and ground-order limits in the shooters' update functions, e.g. UpdateSlinger 22 -> 18 tiles) and target scoring (hook at 0054ba54): the damage numbers and ranges measured on 04.11. are Liga numbers.",
+ "sections": [
+  {
+   "title_en": "Where a shot aims and how far it spreads",
+   "title_de": "Wohin ein Schuss zielt und wie weit er streut",
+   "rules": [
+    {
+     "en": "A shot at a unit aims at the middle of the target's tile, plus a lead in its walking direction when it moves (sight length x 133 / 100, divided by 16 x walking speed). Aim height: the target's ground + 30 (fire thrower + 0).",
+     "de": "Ein Schuss auf eine Einheit zielt auf die Mitte ihres Feldes, dazu ein Vorhalt in Laufrichtung, wenn sie läuft (Sichtlänge x 133 / 100, geteilt durch 16 x Lauftempo). Zielhöhe: Boden des Ziels + 30 (Feuerwerfer + 0).",
+     "source": "prepareProjectileTarget; Ergebnis_Streuung.md part 1 (83,840 direct calls, 0 different)"
+    },
+    {
+     "en": "Shots at a unit spread only upwards: if the target stands higher than the ground under the shooter, the shot spreads with chance height difference / 300 (x 1.5 from 75 up, at most 280): 10 higher 3 %, 30 higher 10 %, 60 higher 20 %, 100 higher 50 %, 150 higher 75 %. On the same height or downwards it flies exactly. A shooter on a tower counts like one on the ground here (only terrain height is compared).",
+     "de": "Schüsse auf eine Einheit streuen nur nach oben: Steht das Ziel höher als der Boden unter dem Schützen, streut der Schuss mit der Chance Höhenunterschied / 300 (ab 75 das 1,5-fache, höchstens 280): 10 höher 3 %, 30 höher 10 %, 60 höher 20 %, 100 höher 50 %, 150 höher 75 %. Auf gleicher Höhe oder nach unten fliegt er genau. Ein Schütze auf einem Turm zählt hier wie am Boden (verglichen wird nur die Geländehöhe).",
+     "source": "setRandomShootLocation; Ergebnis_Streuung.md part 1; measured: pikemen on a wall 94 above, model 47 %, flights 41 % of 70 shots (oben_pruefung.txt)"
+    },
+    {
+     "en": "Ground shots (ground order, blocked sight, and every catapult, trebuchet, mangonel, ballista) spread by a table: bow, crossbow, sling, fire thrower, fire ballista -48..47 along, -40..39 across (micro units); catapult -96..31 along, so on average 4 tiles too far; trebuchet exact in length in 3 of 4 shots; mangonel -112..111 along, 7 stones, each starting where the previous one landed; ballista -24..7 along. Landing within 4 tiles at 20 tiles distance: archer 49 %, crossbowman 60 %, catapult 35 %, trebuchet 67 %, mangonel stone 10 %, ballista 85 %. A second stage adds more spread at equal height in 13 % of catapult and ballista shots, 20 % of trebuchet and 23 % of mangonel shots.",
+     "de": "Bodenschüsse (Bodenbefehl, verdeckte Sicht und jedes Katapult, Tribok, Mange, Balliste) streuen nach einer Tabelle: Bogen, Armbrust, Schleuder, Feuerwerfer, Feuerballiste -48..47 längs, -40..39 quer (Mikroeinheiten); Katapult -96..31 längs, also im Mittel 4 Felder zu weit; Tribok in 3 von 4 Schüssen genau in der Länge; Mange -112..111 längs, 7 Steine, jeder startet, wo der vorige landete; Balliste -24..7 längs. Landung bis 4 Felder daneben bei 20 Feldern Abstand: Bogenschütze 49 %, Armbrustschütze 60 %, Katapult 35 %, Tribok 67 %, Mangen-Stein 10 %, Balliste 85 %. Eine zweite Stufe streut bei gleicher Höhe zusätzlich in 13 % der Katapult- und Ballistenschüsse, 20 % beim Tribok und 23 % bei der Mange.",
+     "source": "setRandomShootLocation, prepareProjectileTarget; Ergebnis_Streuung.md part 1, verteilung.txt (computed with the checked model)"
+    }
+   ]
+  },
+  {
+   "title_en": "The flight and whom it hits",
+   "title_de": "Der Flug und wen er trifft",
+   "rules": [
+    {
+     "en": "Missiles fly a real throw curve without chance: the game picks angle (arrows, bolts, stones, fire, ballista: fixed speed) or speed (catapult, trebuchet, mangonel: fixed angle) so the curve ends exactly at the aim point. Arrow speed 125, sling stone 100, fire 80, ballista bolt 170.",
+     "de": "Geschosse fliegen eine echte Wurfbahn ohne Zufall: Das Spiel wählt den Winkel (Pfeile, Bolzen, Steine, Feuer, Balliste: festes Tempo) oder das Tempo (Katapult, Tribok, Mange: fester Winkel) so, dass die Bahn genau am Zielpunkt endet. Pfeil Tempo 125, Schleuderstein 100, Feuer 80, Ballistenbolzen 170.",
+     "source": "initializeProjectileVelocities, moveProjectileEntity; Ergebnis_Streuung.md part 2 (80,770 ticks of flight, 80,768 equal)"
+    },
+    {
+     "en": "A shot has no fixed victim: at every micro step it hits the first unit on its current tile (not the shooter, not dying; animals count) whose ground to ground + 42 contains the missile's height (trebuchet and siege tower 80, shield 90, catapult 50, ram 40, mangonel 70). So an arrow over 10 tiles or more flies too high over the middle of its path to hit anyone there - the danger is near the shooter and at the target.",
+     "de": "Ein Schuss hat kein festes Opfer: Bei jedem Mikroschritt trifft er die erste Einheit auf seinem Feld (nicht der Schütze, nicht sterbend; Tiere zählen), bei der die Geschosshöhe zwischen Boden und Boden + 42 liegt (Tribok und Belagerungsturm 80, Schutzschild 90, Katapult 50, Rammbock 40, Mange 70). Ein Pfeil über 10 Felder und mehr fliegt also in der Mitte zu hoch, um dort jemanden zu treffen - die Gefahr liegt beim Schützen und am Ziel.",
+     "source": "updateProjectileHeightAndCollision; hit window and own-team rule: processEntityDamageToUnit @ 00531920 lines 129-183 (the 04.11. direct test called 0x531920, fenster_rufen.py line 21); Ergebnis_Streuung.md part 3 (1,691 hits on the aimed target, 68 on another enemy, 7 on own units, 4 on animals)"
+    },
+    {
+     "en": "Own units: arrows, bolts, stones and ballista bolts fly through them; catapult and trebuchet hit them (not shields, siege towers, rams); the mangonel hits them only for a human player. Big engines (catapult, trebuchet, mangonel, siege tower, ram, shield, ballista - not the fire ballista) are hit from the diagonal neighbour tile too.",
+     "de": "Eigene Leute: Pfeile, Bolzen, Steine und Ballistenbolzen fliegen durch; Katapult und Tribok treffen sie (nicht Schutzschilde, Belagerungstürme, Rammböcke); die Mange trifft sie nur beim menschlichen Spieler. Große Geräte (Katapult, Tribok, Mange, Belagerungsturm, Rammbock, Schutzschild, Balliste - nicht die Feuerballiste) werden auch vom schrägen Nachbarfeld aus getroffen.",
+     "source": "processEntityDamageToUnit @ 00531920 lines 129-183; Ergebnis_Streuung.md part 3"
+    },
+    {
+     "en": "Walls and buildings: in the first half of its flight an arrow lands neither on the ground nor on a wall. Hitting a wall tile it bounces off (speed / 8) and falls down the wall without hurting anyone; at a building the flight ends there.",
+     "de": "Mauern und Gebäude: In der ersten Hälfte des Flugs landet ein Pfeil weder am Boden noch an einer Mauer. Trifft er ein Mauerfeld, prallt er ab (Tempo / 8) und fällt an der Mauer herunter, ohne jemanden zu verletzen; an einem Gebäude endet der Flug dort.",
+     "source": "Ergebnis_Streuung.md part 4 (68 bounces from 7 directions, 15 building ends)"
+    }
+   ]
+  },
+  {
+   "title_en": "Fire on the ground and chance",
+   "title_de": "Feuer am Boden und der Zufall",
+   "rules": [
+    {
+     "en": "Every unit on a burning tile loses health every tick. Base game: 100 per tick, the lord 25, a fire thrower 10, the fire watch 1; a fire thrower's flame does half of each (50, 12, 5, 0). The 75 and 37 measured on 04.11.2026 were Team-Liga values (the Liga changes processFireDamageToUnit).",
+     "de": "Jede Einheit auf einem brennenden Feld verliert jeden Takt Leben. Grundspiel: 100 je Takt, der Burgherr 25, ein Feuerwerfer 10, die Feuerwache 1; die Flamme eines Feuerwerfers macht von allem die Hälfte (50, 12, 5, 0). Die am 04.11.2026 gemessenen 75 und 37 waren Team-Liga-Werte (die Liga ändert processFireDamageToUnit).",
+     "source": "processFireDamageToUnit @ 00532460 lines 21-33 (base exe, read 20.12.2026); code_abgleich.json (Liga changes 5 instructions there)"
+    },
+    {
+     "en": "A fire thrower's flame lands exactly and sets one fire at the landing point plus an offset from a 64-entry table (on 4 lines, at most 8 micro units); 31 of 64 stay on the tile. A fire of stage 2 or more lights its 4 neighbours one after the other with stage - 1; a neighbour more than 24 higher or lower is left out. A big tree on fire lights up to 8 new fires around it - that is how a forest fire walks.",
+     "de": "Die Flamme eines Feuerwerfers landet genau und legt ein Feuer an den Landepunkt plus einen Versatz aus einer Tabelle mit 64 Einträgen (auf 4 Linien, höchstens 8 Mikroeinheiten); 31 von 64 bleiben auf dem Feld. Ein Feuer ab Stufe 2 zündet nacheinander seine 4 Nachbarn mit Stufe - 1 an; einen Nachbarn über 24 höher oder tiefer lässt es aus. Ein brennender großer Baum legt bis zu 8 neue Feuer rundum - so wandert ein Waldbrand.",
+     "source": "UpdateFireEntity, UpdateFirethrowEntity; Ergebnis_Streuung.md part 5 (370 new fires checked)"
+    },
+    {
+     "en": "Chance: the game has two pointers into the same table of 20,000 numbers. The table is refilled for every game from a seed taken from the clock at the lobby start, and the seed is sent to all players, so the game stream (nextRandomNumber2) - which decides spread, fire offset and spreading - runs the same on every computer of that game; the other pointer follows real time and only picks sounds and pictures. Reading the game pointer would predict the next landing spot only if one also counts every other number drawn in that tick (2-49 per tick in the 04.11. scene). That is hidden knowledge; whether an AI may use it is Daniel's decision (fairness).",
+     "de": "Zufall: Das Spiel hat zwei Zeiger auf dieselbe Tabelle aus 20.000 Zahlen. Die Tabelle wird für jedes Spiel neu gefüllt, aus einem Startwert, den der Lobbystart von der Uhr nimmt; der Startwert geht an alle Spieler, darum läuft der Spielstrom (nextRandomNumber2) - er entscheidet Streuung, Feuer-Versatz und Ausbreitung - auf jedem Rechner dieses Spiels gleich; der andere Zeiger hängt an der echten Zeit und wählt nur Töne und Bilder. Wer den Spielzeiger liest, kann den nächsten Einschlag nur vorhersagen, wenn er auch jede andere Zahl mitrechnet, die im Takt gezogen wird (2-49 je Takt in der Szene vom 04.11.). Das ist verborgenes Wissen; ob eine KI es nutzen darf, entscheidet Daniel (Fairness).",
+     "source": "LobbyscreenStartButtonClick line 101 (seed), LaunchSkirmishGame lines 315-316 (refill), ShareGameSeedAndMultiplayerSettingsAndStartGame lines 21, 46 (seed to all players) (checker 20.12.2026); Ergebnis_Streuung.md part 6; tabelle_zufall.npy is a snapshot of one game"
+    }
+   ]
+  }
+ ],
+ "open": [
+  {
+   "en": "The arrow, bolt and stone damage numbers in Ergebnis_Streuung.md (1,000, 1,500, a third uphill) were measured with the Liga; the base values are in units.json (DAT_ARROW_DAMAGE, DAT_BOLT_DAMAGE, DAT_STONE_DAMAGE).",
+   "de": "Die Schadenszahlen für Pfeil, Bolzen und Stein in Ergebnis_Streuung.md (1.000, 1.500, ein Drittel nach oben) wurden mit der Liga gemessen; die Grundspiel-Werte stehen in units.json (DAT_ARROW_DAMAGE, DAT_BOLT_DAMAGE, DAT_STONE_DAMAGE)."
+  },
+  {
+   "en": "The fire basket (brazier) rules in Ergebnis_Streuung.md come from the Liga game; not re-read for the base game.",
+   "de": "Die Regeln zum Feuerkorb in Ergebnis_Streuung.md stammen aus dem Liga-Spiel; fürs Grundspiel nicht neu gelesen."
+  }
+ ]
+}

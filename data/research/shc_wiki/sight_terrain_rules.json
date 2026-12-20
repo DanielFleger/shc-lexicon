@@ -123,9 +123,9 @@
      "source": "calculateUnitMovementSpeed @ 0052f7e0 lines 127-150"
     },
     {
-     "en": "Walking onto a tile with a sapling (tree value under 2000) sets that tree's state to 3. Units of another player that step onto a keep tile (building types 41-44) raise a counter in the AI's attack info (only when that owner's entry in currentPlayerFullIDArray is -1; what the counter does is not read).",
-     "de": "Läuft eine Einheit auf ein Feld mit einem jungen Baum (Baumwert unter 2000), wird dessen Zustand auf 3 gesetzt. Einheiten eines anderen Spielers, die auf ein Bergfried-Feld treten (Gebäudetypen 41-44), erhöhen einen Zähler in der Angriffsinfo der KI (nur wenn der Eintrag des Besitzers in currentPlayerFullIDArray -1 ist; was der Zähler bewirkt, ist nicht gelesen).",
-     "source": "calculateUnitMovementSpeed @ 0052f7e0 lines 45-47, 197-209"
+     "en": "A unit entering a tile whose OrganismLayer holds a tree (values 1-1999 are tree slots - LandscapeState keeps Tree[2000]) sets that tree's state to 3, and the landscape update then removes it (removeTree). Whether units can step onto tree tiles at all is not read. Units of another player that step onto a keep tile (building types 41-44) raise a counter in the AI's attack info (only when that owner's entry in currentPlayerFullIDArray is -1; what the counter does is not read). Stepping onto a pitch ditch tile (LogicLayer bit 8, L_PLAIN2_AND_PITCH, set by placePitchDitch) calls registerSpottedEnemyTile - which acts only in the campaign and scenarios (GM_SOLITARY), when the local human has no keep, for a human player's soldier, and when the tile is not burning; in skirmish nothing is registered.",
+     "de": "Betritt eine Einheit ein Feld, dessen OrganismLayer einen Baum hält (Werte 1-1999 sind Baumplätze - LandscapeState führt Tree[2000]), wird der Zustand dieses Baums auf 3 gesetzt, und der Landschafts-Durchlauf entfernt ihn (removeTree). Ob Einheiten Baumfelder überhaupt betreten können, ist nicht gelesen. Einheiten eines anderen Spielers, die auf ein Bergfried-Feld treten (Gebäudetypen 41-44), erhöhen einen Zähler in der Angriffsinfo der KI (nur wenn der Eintrag des Besitzers in currentPlayerFullIDArray -1 ist; was der Zähler bewirkt, ist nicht gelesen). Wer auf ein Pechgraben-Feld tritt (LogicLayer-Bit 8, L_PLAIN2_AND_PITCH, gesetzt von placePitchDitch), ruft registerSpottedEnemyTile auf - das wirkt nur im Feldzug und in Szenarien (GM_SOLITARY), wenn der Mensch am Rechner keinen Bergfried hat, bei einem Soldaten eines menschlichen Spielers und wenn das Feld nicht brennt; im Gefecht wird nichts gemeldet.",
+     "source": "calculateUnitMovementSpeed @ 0052f7e0 lines 45-47, 194-209; tree update @ 004f3d60 lines 94-95 (state 3 = removeTree); LandscapeState in types.json (Tree[2000]); writers of OrganismLayer: placeAppleTree, updateTreeStage, placeRock; placePitchDitch @ 005116e0 line 48; registerSpottedEnemyTile @ 0051be60 (checker 20.12.2026)"
     }
    ]
   }
@@ -134,14 +134,6 @@
   {
    "en": "LogicLayer bit 0x800000 has no name in the export's enum Logic1; it switches the uphill rules off.",
    "de": "LogicLayer-Bit 0x800000 hat in der Aufzählung Logic1 des Exports keinen Namen; es schaltet die Bergauf-Regeln ab."
-  },
-  {
-   "en": "What tree state 3 does to a sapling.",
-   "de": "Was Baumzustand 3 bei einem jungen Baum bewirkt."
-  },
-  {
-   "en": "Where LogicLayer bit 8 comes from (calculateUnitMovementSpeed line 194 registers a spotted enemy tile there).",
-   "de": "Woher LogicLayer-Bit 8 kommt (calculateUnitMovementSpeed Zeile 194 meldet dort ein gesichtetes Feindfeld)."
   }
  ]
 }
