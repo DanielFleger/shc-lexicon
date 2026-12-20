@@ -306,15 +306,120 @@ def popularity_page():
     ])
 
 
+# Build-menu tab groups (build_menu.json "groups", the mapper of the tab that opens them) -> the sections the UCP-Wiki page
+# already has. 49 is the granary's own group; 15/33 are the good and bad things of the town tab.
+BUILDING_SECTIONS = [
+    ("Castle Buildings", ["13", "10", "18", "19", "11", "12", "14"]),
+    ("Industry Buildings", ["20"]),
+    ("Food Buildings", ["40", "49", "25"]),
+    ("Town Buildings", ["30", "15", "33"]),
+    ("Weapon Buildings", ["28"]),
+]
+COST_NAMES = ("wood", "stone", "iron", "pitch", "gold")
+
+
+def building_page():
+    """Buildings.md - base game values from the exe tables (data_dump.txt, checked byte for byte against
+    Stronghold Crusader.exe on 20.12.2026: 94 int tables equal)."""
+    import glob
+    import re
+
+    from fire_section import building_names
+
+    h = names_helper()
+    spec = json.load(io.open(os.path.join(DATA, "buildings_spec.json"), encoding="utf-8"))
+    props = json.load(io.open(os.path.join(DATA, "building_properties.json"), encoding="utf-8"))
+    rec = {}
+    for f in glob.glob(os.path.join(DATA, "buildings", "*.json")):
+        r = json.load(io.open(f, encoding="utf-8"))
+        rec[r["name"]] = r
+
+    def per_trip(r):
+        calls = [p for p in r.get("production") or [] if p["what"].startswith("goods per trip")]
+        if len(calls) != 1:
+            return "-"
+        m = re.fullmatch(r"base (\d+), (\+50 productivity outside game mode GM_SOLITARY|no boost)", calls[0]["value"])
+        if not m:
+            return "-"
+        base = int(m.group(1))
+        # ComputeGoodsProduced returns goodsCount + goodsCount x (productivity - 100) / 100, productivity at least 100,
+        # +50 outside GM_SOLITARY when the call boosts (decompiled_helpers.c:4688-4718); the half goods carry over
+        return str(base) if m.group(2) == "no boost" else "%d / %s" % (base, ("%.1f" % (base * 1.5)).rstrip("0").rstrip("."))
+
+    seen, sections = set(), []
+    for title, groups in BUILDING_SECTIONS:
+        rows = []
+        for name in spec["order"]:
+            r = rec[name]
+            if (r.get("menu_button") or {}).get("tab_group") not in groups:
+                continue
+            seen.add(name)
+            bt = r["code"]["building_type"]
+            game = building_names([bt], h)[0]
+            shown = game[0] if game else name
+            cost = ", ".join("%d %s" % (v, n) for v, n in zip(r["cost"]["game"], COST_NAMES) if v) or "free"
+            hp = str(r["health"]["game"]) if r["health"]["has_health"] else "cannot be damaged"
+            p = props["buildings"].get(name) or {}
+            blocks = "yes" if p.get("enemy_building") else "no"
+            rows.append("| %s | %s | %s | %s | %s | %s | %s%s |" % (
+                shown, cost, hp, r["employees"]["game"] or "-", r["population_provided"]["game"] or "-", per_trip(r),
+                blocks, " (may stand on marsh)" if p.get("on_marsh") else ""))
+        sections += ["## " + title, "",
+                     "| Building | Cost | Hitpoints | Workers | Housing | Goods per trip (campaign / skirmish) | Blocks enemy building nearby |",
+                     "|---|---|---|---|---|---|---|", *rows, ""]
+    missing = [n for n in spec["order"] if n not in seen]
+    assert not missing, "buildings without a section: %s" % missing
+
+    return "\n".join([
+        "# Building Statistics",
+        "",
+        "Cost, hitpoints, workers, housing and goods per trip of every building in the build menu - read from the data tables of "
+        "the base game (Stronghold Crusader.exe of the Steam release, not the Extreme exe). Building names are the game's own "
+        "texts. Balance mods change some of these values.",
+        "",
+        "## How to read the tables",
+        "",
+        "* **Cost** comes from the table DAT_BUILDING_COST (wood, stone, iron, pitch, gold per building type). Demolishing a "
+        "building gives back %d %% of it (building_properties.json; giveBackResourceForDestroyedBuilding @ 00421d70)."
+        % props["refund_percent"],
+        "* **Hitpoints**: DAT_BUILDING_HP; buildings with DAT_BuildingTypeHasHealth = 0 (keeps, stockpile, drawbridge, traps) "
+        "cannot be damaged.",
+        "* **Workers**: DAT_EmployeeCountPerBuildingType - the quarry takes 3 masons, the iron mine a miner and an iron fetcher, "
+        "mill and water pot 3 each. **Housing**: DAT_BUILDING_NumberOfPopulationProvided.",
+        "* **Goods per trip**: the number a worker brings from one production run. Outside the campaign (skirmish, multiplayer) "
+        "most buildings get +50 productivity, so on average 1.5 times as much; the half goods carry over to the next trip "
+        "(ComputeGoodsProduced @ 0x00530d70, decompiled_helpers.c lines 4688-4718 in the SHC lexicon). Bad things of the fear "
+        "factor raise it further, good things never lower it. \"-\" = the worker has more than one production call, see the "
+        "lexicon.",
+        "* **Blocks enemy building nearby** = DAT_BuildingTypeOwnable. In skirmish and multiplayer no tile of a new building "
+        "may lie within 7 tiles (counted along walkable tiles) of such a building of another team, or of another team's wall "
+        "(isOpponentBuildingInRange @ 004a9200 lines 49-62, called by checkBuildingCanBePlacedHere @ 005037b0 lines 177-181).",
+        "* No building may be placed while a living enemy unit stands closer than 15 tiles in a straight line (30 in the "
+        "campaign) - checkBuildingCanBePlacedHere lines 155-172, isEnemyTooCloseUnk @ 004a15b0 lines 19-35. In the map editor "
+        "and in Siege That these two checks work differently (lines 143-154). A player can have at most 10 caged war dogs "
+        "(lines 134-137).",
+        "* Every number in the tables was compared byte for byte with Stronghold Crusader.exe (94 data tables, no "
+        "difference). For the barracks and the mercenary post the worker table says 1; what that worker does is not read yet.",
+        "",
+        *sections,
+        "---",
+        "",
+        "*Read from the game code by the SamurAI project; workers' paths, production times and the Team-Liga values are in the "
+        "SHC lexicon: https://github.com/DanielFleger/shc-lexicon*",
+        "",
+    ])
+
+
 PAGES = {
-    "fire": ("Fire.md", fire_page),
-    "popularity": ("Popularity-System.md", popularity_page),
+    "fire": ("Game-Mechanics/Fire.md", fire_page),
+    "popularity": ("Game-Mechanics/Popularity-System.md", popularity_page),
+    "buildings": ("Buildings.md", building_page),
 }
 
 
 def main(checkout, page="fire"):
     name, make = PAGES[page]
-    out = os.path.join(checkout, "docs", "Stronghold-Crusader-Wiki", "Game-Mechanics", name)
+    out = os.path.join(checkout, "docs", "Stronghold-Crusader-Wiki", *name.split("/"))
     io.open(out, "w", encoding="utf-8", newline="\n").write(make())
     print(out)
 
