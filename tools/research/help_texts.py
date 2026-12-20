@@ -97,7 +97,7 @@ def main(exe, en_dir, de_dir):
             n = int(m.group(1))
             out["units"][str(n)] = {"section": k, "en": en[k], "de": de[de_l[k.lower()]] if k.lower() in de_l else [],
                                     "source": "help/crusader_help.hlp section %s (number from the section name; DAT_ChimpHelpArray "
-                                              "ends at %d - how the game opens it: not read)" % (k, CHIMP_HELP_N - 1)}
+                                              "ends at %d - the unit panel looks up the help file by unit type in this array (MenuView_BuildingAndStatusMenu_Prepare @ 00446c00, OpenSHC lines 235-239); for types 70 and above it reads past the end into the video list (ChimpBikArray: empty, then .bik names), so no help file opens, and none of the 3668 strings in the export names this section)" % (k, CHIMP_HELP_N - 1)}
     p = os.path.join("data", "research", "shc_wiki", "help_texts.json")
     io.open(p + ".tmp", "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, indent=1))
     os.replace(p + ".tmp", p)

@@ -473,23 +473,22 @@ STAND_HOLD = ("Walking: animationSheetFrameOffset 1. While moveInstructionSpeedD
 RUN_LIGA = {
     24: ("0055e044", "Team-Liga: there the game jumps into the Liga's own code at the first compare of this check (UpdateSpearman "
                      "0055e044, line 500; code_abgleich.json, run lauf_s_20261103); the running-units module lets spearmen run "
-                     "(see the speed above) - what the Liga code decides exactly: not read.",
+                     "(see the speed above) - the hook of the module running-units 1.0.2 (units/*.lua) looks up the owner's AI type (0 = human) in a table and, where it says 1, jumps straight to the running sheet (0x81), past the checks of moveInstructionSpeedDelayTracker, movementRunUpTime and field +0x346; 0 or 2 runs the base game's code. The Liga sets 'run if the AI file does not say' for spearmen, macemen, slingers and slaves, so human players (slot 0) run; of its 18 AI files (character.json) 13 say 1 for macemen, 10 for slingers, 4 for slaves and 5 for spearmen, Rotkaeppchen says 0 for spearmen (base game), and 3 set none of these keys, which keeps 'run' (ucp-config.yml and the Liga's character.json files, read 20.12.2026).",
          "Team-Liga: dort springt das Spiel beim ersten Vergleich dieser Abfrage in eigenen Liga-Code (UpdateSpearman 0055e044, "
          "Zeile 500; code_abgleich.json, Lauf lauf_s_20261103); das Modul running-units lässt Lanzenträger rennen (siehe Tempo "
-         "oben) - was der Liga-Code genau entscheidet: nicht gelesen."),
+         "oben) – der Haken des Moduls running-units 1.0.2 (units/*.lua) sucht die KI-Art des Besitzers (0 = Mensch) in einer Tabelle und springt, wo 1 steht, direkt zum Renn-Blatt (0x81), an den Prüfungen von moveInstructionSpeedDelayTracker, movementRunUpTime und Feld +0x346 vorbei; bei 0 oder 2 läuft der Code des Grundspiels. Die Liga stellt für Lanzenträger, Streitkolbenkämpfer, Schleuderschützen und Sklaven „rennen, wenn die KI-Datei nichts sagt“ ein, menschliche Spieler (Platz 0) rennen also; von ihren 18 KI-Dateien (character.json) sagen 13 bei Streitkolbenkämpfern 1, 10 bei Schleuderschützen, 4 bei Sklaven und 5 bei Lanzenträgern, Rotkaeppchen sagt bei Lanzenträgern 0 (Grundspiel), und 3 setzen keinen dieser Schlüssel, dann bleibt „rennen“ (ucp-config.yml und die character.json der Liga, gelesen 20.12.2026)."),
     26: ("00560b4f", "Team-Liga: there the game jumps into the Liga's own code at the first compare of this check (UpdateMaceman "
                      "00560b4f, lines 407-411; code_abgleich.json, run lauf_s_20261103); the running-units module lets macemen run "
-                     "(see the speed above) - what the Liga code decides exactly: not read.",
+                     "(see the speed above) - the hook of the module running-units 1.0.2 (units/*.lua) looks up the owner's AI type (0 = human) in a table and, where it says 1, jumps straight to the running sheet (0x81), past the checks of moveInstructionSpeedDelayTracker, movementRunUpTime and field +0x346; 0 or 2 runs the base game's code. The Liga sets 'run if the AI file does not say' for spearmen, macemen, slingers and slaves, so human players (slot 0) run; of its 18 AI files (character.json) 13 say 1 for macemen, 10 for slingers, 4 for slaves and 5 for spearmen, Rotkaeppchen says 0 for spearmen (base game), and 3 set none of these keys, which keeps 'run' (ucp-config.yml and the Liga's character.json files, read 20.12.2026).",
          "Team-Liga: dort springt das Spiel beim ersten Vergleich dieser Abfrage in eigenen Liga-Code (UpdateMaceman 00560b4f, "
          "Zeilen 407-411; code_abgleich.json, Lauf lauf_s_20261103); das Modul running-units lässt Streitkolbenkämpfer rennen "
-         "(siehe Tempo oben) - was der Liga-Code genau entscheidet: nicht gelesen."),
+         "(siehe Tempo oben) – der Haken des Moduls running-units 1.0.2 (units/*.lua) sucht die KI-Art des Besitzers (0 = Mensch) in einer Tabelle und springt, wo 1 steht, direkt zum Renn-Blatt (0x81), an den Prüfungen von moveInstructionSpeedDelayTracker, movementRunUpTime und Feld +0x346 vorbei; bei 0 oder 2 läuft der Code des Grundspiels. Die Liga stellt für Lanzenträger, Streitkolbenkämpfer, Schleuderschützen und Sklaven „rennen, wenn die KI-Datei nichts sagt“ ein, menschliche Spieler (Platz 0) rennen also; von ihren 18 KI-Dateien (character.json) sagen 13 bei Streitkolbenkämpfern 1, 10 bei Schleuderschützen, 4 bei Sklaven und 5 bei Lanzenträgern, Rotkaeppchen sagt bei Lanzenträgern 0 (Grundspiel), und 3 setzen keinen dieser Schlüssel, dann bleibt „rennen“ (ucp-config.yml und die character.json der Liga, gelesen 20.12.2026)."),
     # checker 06.12.2026 (ROT 8): 00573182 "CMP word ptr [ESI + 0x1388808],CX" - 0x1388808 - DAT_UnitsState 0x138854c = 0x2bc =
     # movementRunUpTime (types.json); the slinger's only movementRunUpTime check is line 102
     72: ("00573182", "Team-Liga: there the game jumps into the Liga's own code at the movementRunUpTime compare of this check "
-                     "(UpdateSlinger 00573182, line 102; code_abgleich.json, run lauf_s_20261103) - what the Liga code decides "
-                     "there: not read.",
+                     "(UpdateSlinger 00573182, line 102; code_abgleich.json, run lauf_s_20261103) - the hook of the module running-units 1.0.2 (units/*.lua) looks up the owner's AI type (0 = human) in a table and, where it says 1, jumps straight to the running sheet (0x81), past the checks of moveInstructionSpeedDelayTracker, movementRunUpTime and field +0x346; 0 or 2 runs the base game's code. The Liga sets 'run if the AI file does not say' for spearmen, macemen, slingers and slaves, so human players (slot 0) run; of its 18 AI files (character.json) 13 say 1 for macemen, 10 for slingers, 4 for slaves and 5 for spearmen, Rotkaeppchen says 0 for spearmen (base game), and 3 set none of these keys, which keeps 'run' (ucp-config.yml and the Liga's character.json files, read 20.12.2026).",
          "Team-Liga: dort springt das Spiel beim Vergleich mit movementRunUpTime in eigenen Liga-Code (UpdateSlinger 00573182, "
-         "Zeile 102; code_abgleich.json, Lauf lauf_s_20261103) - was der Liga-Code dort entscheidet: nicht gelesen."),
+         "Zeile 102; code_abgleich.json, Lauf lauf_s_20261103) – der Haken des Moduls running-units 1.0.2 (units/*.lua) sucht die KI-Art des Besitzers (0 = Mensch) in einer Tabelle und springt, wo 1 steht, direkt zum Renn-Blatt (0x81), an den Prüfungen von moveInstructionSpeedDelayTracker, movementRunUpTime und Feld +0x346 vorbei; bei 0 oder 2 läuft der Code des Grundspiels. Die Liga stellt für Lanzenträger, Streitkolbenkämpfer, Schleuderschützen und Sklaven „rennen, wenn die KI-Datei nichts sagt“ ein, menschliche Spieler (Platz 0) rennen also; von ihren 18 KI-Dateien (character.json) sagen 13 bei Streitkolbenkämpfern 1, 10 bei Schleuderschützen, 4 bei Sklaven und 5 bei Lanzenträgern, Rotkaeppchen sagt bei Lanzenträgern 0 (Grundspiel), und 3 setzen keinen dieser Schlüssel, dann bleibt „rennen“ (ucp-config.yml und die character.json der Liga, gelesen 20.12.2026)."),
 }
 # the states in which the unit takes the running sheet (RUN_WHEN, read in the code; checker 06.12.2026, GELB 5: the run strip
 # stood under US_MOVE_TO_DESTINATION for every unit)
@@ -512,12 +511,24 @@ def liga_note(fn, path=LIGA_FILE):
         how = ("jump into Liga code", "Sprung in Liga-Code") if new.startswith("e9") else (
             ("removed", "entfernt") if set(new) == {"9", "0"} else ("bytes %s" % new, "Bytes %s" % new))
         parts.append(("%s %s (%s)" % (z["adresse"], z["befehl"], how[0]), "%s %s (%s)" % (z["adresse"], z["befehl"], how[1])))
-    return ("Team-Liga: %d of %d instructions of %s differ in the Liga game (code_abgleich.json, run lauf_s_20261103): %s - what "
-            "they change in the animations: not read." % (rows["abweichend"], rows["befehle_gesamt"], fn,
-                                                          "; ".join(p[0] for p in parts)),
-            "Team-Liga: %d von %d Befehlen von %s weichen im Liga-Spiel ab (code_abgleich.json, Lauf lauf_s_20261103): %s - was "
-            "sie an den Animationen ändern: nicht gelesen." % (rows["abweichend"], rows["befehle_gesamt"], fn,
-                                                                "; ".join(p[1] for p in parts)))
+    # which Liga module wrote each instruction: tools/research/liga_patch_sources.py (module code read 20.12.2026)
+    src_path = os.path.join("data", "research", "worker_states", "liga_patch_sources.json")
+    srcs = json.load(io.open(src_path, encoding="utf-8")).get(fn, []) if os.path.exists(src_path) else []
+    groups = {}
+    for r in srcs:
+        key = (r["en"] or "not matched to a module", r["de"] or "keinem Modul zugeordnet", r["module"] or "-")
+        groups.setdefault(key, []).append(r["addr"])
+    if srcs and all(r["module"] for r in srcs):
+        tail_en = " - what each one is: " + "; ".join(
+            "%s %s (%s)" % (", ".join(a), en, mod) for (en, de, mod), a in groups.items()) + " (liga_patch_sources.json)."
+        tail_de = " - was jede ist: " + "; ".join(
+            "%s %s (%s)" % (", ".join(a), de, mod) for (en, de, mod), a in groups.items()) + " (liga_patch_sources.json)."
+    else:
+        tail_en, tail_de = " - what they change in the animations: not read.", " - was sie an den Animationen ändern: nicht gelesen."
+    return ("Team-Liga: %d of %d instructions of %s differ in the Liga game (code_abgleich.json, run lauf_s_20261103): %s%s"
+            % (rows["abweichend"], rows["befehle_gesamt"], fn, "; ".join(p[0] for p in parts), tail_en),
+            "Team-Liga: %d von %d Befehlen von %s weichen im Liga-Spiel ab (code_abgleich.json, Lauf lauf_s_20261103): %s%s"
+            % (rows["abweichend"], rows["befehle_gesamt"], fn, "; ".join(p[1] for p in parts), tail_de))
 # the knight's rider while walking or running: updateUnits @ 00579300 lines 663-681 - imageIDUnk = gfxNumber (the same number in
 # the rider file), + 0x80 for an even unit number that runs at a target unit in the last 16 steps of its path, + 0x270 for an odd
 # unit number (key, offset, rider add, EN head, EN title, DE title, EN what, DE what)

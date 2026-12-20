@@ -122,7 +122,7 @@ def main(funcs, liga_path):
                   "they man it at once; with fewer, they come out and stand next to the engine (code: order to man it, the engine "
                   "counts 0 crew). An engine with fewer engineers than it needs does nothing - except as cover (shield); a siege "
                   "tower lets its engineers jump out when it docks, then 4 stand there (Daniel 06.12.2026 18:15, from playing). "
-                  "Code read for the catapult; the other engines have their own functions (not read one by one).",
+                  "The other tents work the same way - their OpenSHC functions compared line by line with the catapult's (UpdateTrebutchetBuilding @ 0041f7c0, UpdateSiegeTowerBuilding @ 0041fc90, UpdateBatteringRamBuilding @ 00420120, UpdateShieldBuilding @ 004205b0, UpdateFireBallistaBuilding @ 0041e240): only the crew differs - trebuchet 3, siege tower and battering ram 4, portable shield 1, fire ballista 2 (OpenSHC SECR constants) - and for trebuchet, ram, siege tower and shield the engineers that come out stand on 16 fixed spots around the engine, from a random start spot onward in order; trebuchet and fire ballista also report themselves to the AI's siege plan (generateSiegeCreationInformation), and catapult and fire ballista switch the AI behaviour of their crew (type 0x16 to 0x15).",
                   "Die Kette: 1. Baumeister anwählen, 2. im Einheiten-Fenster das Belagerungsgerät wählen (Baumenü-Gruppe 61, "
                   "M_MAPPER_ENGINEER_BUILD), 3. das Belagerungszelt setzen - die Baustelle, 4. die Baumeister laufen von selbst ins Zelt, "
                   "oder man schickt sie hinein (Daniel: höchstens so viele, wie das Gerät braucht, weniger geht auch), 5. bei jedem "
@@ -131,8 +131,7 @@ def main(funcs, liga_path):
                   "braucht (Katapult: 2), bedienen sie es sofort; sind es weniger, kommen sie heraus und stehen neben dem Gerät (Code: "
                   "Auftrag „bemannen“, das Gerät zählt 0 Mann). Ein Gerät mit weniger Baumeistern als nötig tut nichts - außer als "
                   "Deckung (Schild); ein Belagerungsturm lässt beim Andocken seine Baumeister herausspringen, dann stehen dort 4 "
-                  "(Daniel 06.12.2026 18:15, aus dem Spiel). Code gelesen beim Katapult; die anderen Geräte haben eigene Funktionen "
-                  "(nicht einzeln gelesen)."),
+                  "(Daniel 06.12.2026 18:15, aus dem Spiel). Die anderen Zelte arbeiten genauso – ihre OpenSHC-Funktionen Zeile für Zeile mit der des Katapults verglichen (UpdateTrebutchetBuilding @ 0041f7c0, UpdateSiegeTowerBuilding @ 0041fc90, UpdateBatteringRamBuilding @ 00420120, UpdateShieldBuilding @ 004205b0, UpdateFireBallistaBuilding @ 0041e240): nur die Mannschaft ist anders – Tribok 3, Belagerungsturm und Sturmbock 4, Tragbarer Schild 1, Feuerballiste 2 (OpenSHC-Konstanten SECR) –, und bei Tribok, Sturmbock, Belagerungsturm und Schild stellen sich die herauskommenden Baumeister auf 16 feste Plätze um das Gerät, ab einem zufälligen Startplatz der Reihe nach; Tribok und Feuerballiste melden sich außerdem beim Belagerungsplan der KI (generateSiegeCreationInformation), und Katapult und Feuerballiste schalten das KI-Verhalten ihrer Mannschaft um (Art 0x16 auf 0x15)."),
         "tower": ("On towers: placed from the build menu (military sub menu, group 14) onto a tower; engineers man it.",
                   "Auf Türmen: aus dem Baumenü (Militär-Untermenü, Gruppe 14) auf einen Turm gesetzt; Baumeister bedienen es."),
     }

@@ -64,7 +64,7 @@
   {
    "what": "big building pictures (help / info), English file names",
    "where": "gfx/ST03_Woodcutters_Hut.tgx ... (53 ST*.tgx of 473 files in gfx/)",
-   "how": "ls gfx; not read yet"
+   "how": "ls gfx; the building panel loads it by building type from the table BuildingTgxSketchArray (108 entries; MenuView_BuildingAndStatusMenu_Prepare @ 00446c00, OpenSHC lines 85-87)"
   },
   {
    "what": "names shown in the game",

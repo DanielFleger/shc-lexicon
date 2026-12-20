@@ -249,8 +249,8 @@
     {
      "what_en": "digging",
      "what_de": "Ausheben",
-     "en": "marks the tiles; who digs and how fast: not read yet",
-     "de": "markiert die Felder; wer gräbt und wie schnell: noch nicht gelesen",
+     "en": "marks the tiles; units with the moat-digging mark dig them - archer, spearman, pikeman, maceman, engineer, slave (part 13: OpenSHC); one dig animation takes 64 ticks (pikeman 60) and 4 of them dig out a tile (see these units)",
+     "de": "markiert die Felder; ausgehoben werden sie von Einheiten mit der Graben-Marke – Bogenschütze, Lanzenträger, Pikenier, Streitkolbenkämpfer, Baumeister, Sklave (Teil 13: OpenSHC); ein Grab-Durchgang dauert 64 Takte (Pikenier 60), 4 davon heben ein Feld aus (siehe diese Einheiten)",
      "src": "-"
     }
    ]
@@ -305,8 +305,8 @@
     {
      "what_en": "effect",
      "what_de": "Wirkung",
-     "en": "not read on this page yet",
-     "de": "auf dieser Seite noch nicht gelesen",
+     "en": "archers and Arabian bows standing near it shoot burning arrows (missile 0x5b) and can light pitch ditches (0x5d); without it they cannot (see the archers; UpdateCrusaderArcher @ 0055a800 lines 456-507)",
+     "de": "Bogenschützen und arabische Bogenschützen in ihrer Nähe schießen Brandpfeile (Geschoss 0x5b) und können Pechgräben anzünden (0x5d); ohne sie geht das nicht (siehe die Bogenschützen; UpdateCrusaderArcher @ 0055a800 Zeilen 456-507)",
      "src": "-"
     }
    ]
@@ -347,8 +347,8 @@
     {
      "what_en": "effect",
      "what_de": "Wirkung",
-     "en": "not read yet (fear factor?)",
-     "de": "noch nicht gelesen (Angstfaktor?)",
+     "en": "only decoration, no fear factor: it is a map entity, not a building, and no code besides placing, drawing, following the wall height and removing uses it (OpenSHC: 8 files, 20.12.2026)",
+     "de": "nur Schmuck, kein Angstfaktor: Er ist ein Kartenobjekt, kein Gebäude, und außer Setzen, Zeichnen, Folgen der Mauerhöhe und Entfernen nutzt ihn kein Code (OpenSHC: 8 Dateien, 20.12.2026)",
      "src": "-"
     }
    ]

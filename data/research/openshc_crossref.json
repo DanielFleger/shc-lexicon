@@ -2,7 +2,7 @@
  "_about": "Functions cited in data/research/shc_wiki/*.json (pattern '@ 00xxxxxx') and their OpenSHC re-implementation, taken from OpenSHC's own status file (nothing is built here). identical = status 'Reimplemented' at 100.0%; identical_with_note = 100.0% but the status carries a note (Pending, 'counted: only ...', or a build switch); near = source exists, compiler output still differs (mostly register choice); missing = a function without OpenSHC source; data = the address is no function in the Ghidra export (a data table). Not counted: addresses cited in other forms ('0x00412360', 'export 00444410', '\"address\": \"004c6d60\"', 'name' fields) - at least 39 more.",
  "openshc_commit": "011380812",
  "counts": {
-  "identical": 328,
+  "identical": 334,
   "near": 51,
   "identical_with_note": 34,
   "data": 3
@@ -2083,6 +2083,18 @@
    "kind": "identical"
   },
   {
+   "address": "00458740",
+   "lexicon_files": [
+    "storage.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/isResourceTypeTradeable.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
    "address": "004589e0",
    "lexicon_files": [
     "funfacts_rules.json"
@@ -2646,6 +2658,18 @@
    "kind": "identical"
   },
   {
+   "address": "0049d640",
+   "lexicon_files": [
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/isUnitConfinedToWallsOrKeep.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
    "address": "004a1230",
    "lexicon_files": [
     "code_only_types.json"
@@ -2837,7 +2861,8 @@
    "address": "004c62c0",
    "lexicon_files": [
     "game_rules.json",
-    "popularity_rules.json"
+    "popularity_rules.json",
+    "storage.json"
    ],
    "openshc_match": "98.5%",
    "openshc_status": "Asm differs: the playerSlotID restore takes eax and is scheduled ahead of the hintRevealed[4..7] store, the original loads hintRevealed[4..7] into eax first and the slot ID into ecx; restore statement orders measured, none moves it",
@@ -3139,6 +3164,18 @@
     "src/OpenSHC/AI/AICState/aiRecruitUnits.cpp"
    ],
    "kind": "near"
+  },
+  {
+   "address": "004d3f20",
+   "lexicon_files": [
+    "openshc_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/aiAssignMoatDiggers.cpp"
+   ],
+   "kind": "identical"
   },
   {
    "address": "004d4680",
@@ -3817,6 +3854,18 @@
    "kind": "identical_with_note"
   },
   {
+   "address": "005111d0",
+   "lexicon_files": [
+    "openshc_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/findNearestFriendlyMoatTileForDigging.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
    "address": "005116e0",
    "lexicon_files": [
     "sight_terrain_rules.json"
@@ -4235,7 +4284,8 @@
   {
    "address": "00531000",
    "lexicon_files": [
-    "eye_catalog.json"
+    "eye_catalog.json",
+    "openshc_rules.json"
    ],
    "openshc_match": "100.0%",
    "openshc_status": "Reimplemented",
@@ -4289,6 +4339,7 @@
    "address": "00532460",
    "lexicon_files": [
     "fire_rules.json",
+    "openshc_rules.json",
     "spread_rules.json"
    ],
    "openshc_match": "100.0%",
@@ -4376,6 +4427,18 @@
    "kind": "identical"
   },
   {
+   "address": "005345a0",
+   "lexicon_files": [
+    "openshc_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/findEligibleUnitByTimeAndLocation.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
    "address": "005346d0",
    "lexicon_files": [
     "popularity_rules.json"
@@ -4414,6 +4477,7 @@
   {
    "address": "0053b8e0",
    "lexicon_files": [
+    "openshc_rules.json",
     "sight_terrain_rules.json",
     "tunnel_rules.json"
    ],
@@ -4433,6 +4497,18 @@
    "openshc_status": "Reimplemented",
    "openshc_source": [
     "src/OpenSHC/Map/Units/UnitsState/getEnemyUnitIDNearby.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0053d3d0",
+   "lexicon_files": [
+    "openshc_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/setDestinationForUnit.cpp"
    ],
    "kind": "identical"
   },
@@ -4661,6 +4737,7 @@
   {
    "address": "0054a7b0",
    "lexicon_files": [
+    "openshc_rules.json",
     "sight_terrain_rules.json"
    ],
    "openshc_match": "78.2%",
@@ -4675,6 +4752,7 @@
    "lexicon_files": [
     "de.json",
     "eye_catalog.json",
+    "openshc_rules.json",
     "sight_terrain_rules.json",
     "unit_ranges.json"
    ],
@@ -5242,6 +5320,7 @@
     "de.json",
     "disease_rules.json",
     "melee_rules.json",
+    "openshc_rules.json",
     "popularity_rules.json",
     "sight_terrain_rules.json",
     "tunnel_rules.json"

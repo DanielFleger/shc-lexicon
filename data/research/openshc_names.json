@@ -1,0 +1,2121 @@
+{
+ "_about": "Placeholder names in data/research/shc_wiki/*.json (Ghidra export) and what OpenSHC calls the same field (same structure, same byte offset) or function (same address). named = OpenSHC gives a real name, not another placeholder. kind: new_name = OpenSHC has a different, real name; same_name = both sources use the same real name; unnamed = OpenSHC has no real name either. Short forms such as field419 are matched to the export's field419_0x... . A name is a hint, not a proof of meaning; meanings that the lexicon takes over are checked in the code and written into the rule files.",
+ "openshc_commit": "011380812",
+ "names": [
+  {
+   "lexicon_name": "ConsiderHavingABreakNowUnk",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "function",
+     "address": "00530c40",
+     "name": "ConsiderHavingABreakNow",
+     "file": "src/OpenSHC/Map/Units/ConsiderHavingABreakNow.cpp"
+    }
+   ],
+   "kind": "same_name",
+   "named": false
+  },
+  {
+   "lexicon_name": "DAT_SomeSpriteArray1",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x9bcc",
+     "name": "HovelSpriteIDs",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "DAT_SomeUnitStatMatrix4",
+   "lexicon_files": [
+    "openshc_rules.json",
+    "units.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "UnitPropertiesDefinedData",
+     "offset": "0x74f4",
+     "name": "SomeUnitStatMatrix4",
+     "file": "src/OpenSHC/Map/Units/UnitPropertiesDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "DAT_SomeUnitStatMatrix5",
+   "lexicon_files": [
+    "openshc_rules.json",
+    "units.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "UnitPropertiesDefinedData",
+     "offset": "0x78b4",
+     "name": "SomeUnitStatMatrix5",
+     "file": "src/OpenSHC/Map/Units/UnitPropertiesDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "GDI_USE_PIXEL_MOUSE_HIT_CHECKUnk",
+   "lexicon_files": [
+    "enum_gmdataindex.json"
+   ],
+   "openshc": [
+    {
+     "kind": "enum",
+     "enum": "GmDataIndex",
+     "value": 1073741824,
+     "name": "GDI_USE_PIXEL_MOUSE_HIT_CHECK",
+     "file": "src/OpenSHC/Rendering/Enums/GmDataIndex.hpp"
+    }
+   ],
+   "kind": "same_name",
+   "named": false
+  },
+  {
+   "lexicon_name": "L2_STONES_OR_DRIVEN_SANDUnk",
+   "lexicon_files": [
+    "eye_catalog.json"
+   ],
+   "openshc": [
+    {
+     "kind": "enum",
+     "enum": "Logic2",
+     "value": 64,
+     "name": "L2_STONES_OR_DUNES",
+     "file": "src/OpenSHC/Map/LogicHelpers/Logic2.hpp"
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "L_CRENEL_VARIATIONUnk",
+   "lexicon_files": [
+    "eye_catalog.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "enum",
+     "enum": "Logic1",
+     "value": 4194304,
+     "name": "L_CRENEL_MERLON",
+     "file": "src/OpenSHC/Map/LogicHelpers/Logic1.hpp"
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "L_DEFAULT_EARTH_OR_TEXTURE",
+   "lexicon_files": [
+    "eye_catalog.json"
+   ],
+   "openshc": [
+    {
+     "kind": "enum",
+     "enum": "Logic1",
+     "value": 32768,
+     "name": "L_DEFAULT_EARTH_OR_TEXTURE",
+     "file": "src/OpenSHC/Map/LogicHelpers/Logic1.hpp"
+    }
+   ],
+   "kind": "same_name",
+   "named": false
+  },
+  {
+   "lexicon_name": "L_MOAT_DUG_OR_PLANNED",
+   "lexicon_files": [
+    "eye_catalog.json"
+   ],
+   "openshc": [
+    {
+     "kind": "enum",
+     "enum": "Logic1",
+     "value": 16384,
+     "name": "L_MOAT_DUG_OR_PLANNED",
+     "file": "src/OpenSHC/Map/LogicHelpers/Logic1.hpp"
+    }
+   ],
+   "kind": "same_name",
+   "named": false
+  },
+  {
+   "lexicon_name": "L_STOCKPILEUnk",
+   "lexicon_files": [
+    "eye_catalog.json"
+   ],
+   "openshc": [
+    {
+     "kind": "enum",
+     "enum": "Logic1",
+     "value": 2,
+     "name": "L_STOCKPILE",
+     "file": "src/OpenSHC/Map/LogicHelpers/Logic1.hpp"
+    }
+   ],
+   "kind": "same_name",
+   "named": false
+  },
+  {
+   "lexicon_name": "L_WALL_OR_GATEHOUSE",
+   "lexicon_files": [
+    "eye_catalog.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "enum",
+     "enum": "Logic1",
+     "value": 256,
+     "name": "L_WALL_OR_GATEHOUSE",
+     "file": "src/OpenSHC/Map/LogicHelpers/Logic1.hpp"
+    }
+   ],
+   "kind": "same_name",
+   "named": false
+  },
+  {
+   "lexicon_name": "MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk",
+   "lexicon_files": [
+    "building_properties.json",
+    "code_only_types.json"
+   ],
+   "openshc": [
+    {
+     "kind": "function",
+     "address": "004348d0",
+     "name": "MenuItemActionHandler_InGameMenu_UnitSelectionAndControls",
+     "file": "src/OpenSHC/UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_UnitSelectionAndControls.cpp"
+    }
+   ],
+   "kind": "same_name",
+   "named": false
+  },
+  {
+   "lexicon_name": "RenderPeasantMenu_CurrentActionUnk",
+   "lexicon_files": [
+    "lore_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "function",
+     "address": "0043cc30",
+     "name": "RenderUnitCurrentActionText",
+     "file": "src/OpenSHC/UI/BuildingMenus/RenderUnitCurrentActionText.cpp"
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "TT_APPLEUnk",
+   "lexicon_files": [
+    "fire_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "enum",
+     "enum": "TreeType",
+     "value": 15,
+     "name": "TT_TREE_APPLE",
+     "file": "src/OpenSHC/Map/Trees/TreeType.hpp"
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "UpdateBadBuildingCessPitOrDancingBearUnk",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "function",
+     "address": "00418f70",
+     "name": "UpdateCessPitBeehivePondOrBearCave",
+     "file": "src/OpenSHC/Map/Buildings/UpdateCessPitBeehivePondOrBearCave.cpp"
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "averagePopulationGrowthUnk",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x2b08",
+     "name": "averageAvailablePeasants",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field117_0x11cf4",
+   "lexicon_files": [
+    "melee_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "UnitPropertiesDefinedData",
+     "offset": "0x11cf4",
+     "name": "meleeSearchSlotsByFacing",
+     "file": "src/OpenSHC/Map/Units/UnitPropertiesDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field118_0x12054",
+   "lexicon_files": [
+    "melee_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "UnitPropertiesDefinedData",
+     "offset": "0x12054",
+     "name": "meleeSlotHeightNeighbours",
+     "file": "src/OpenSHC/Map/Units/UnitPropertiesDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field139",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x6ae4",
+     "name": "DrawBridgeAnimationFrames1",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field139_0x6ae4"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field140",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x6b04",
+     "name": "DrawBridgeAnimationFrames2",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field140_0x6b04"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field141",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x6b28",
+     "name": "GateHouseLargeAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field141_0x6b28"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field142",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x6b44",
+     "name": "GateHouseOverlayAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field142_0x6b44"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field147",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Unit",
+     "offset": "0x2c4",
+     "name": "stateBeforeUpdate",
+     "file": "src/OpenSHC/Map/Units/Unit.hpp",
+     "note": ""
+    },
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x715c",
+     "name": "StablesAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field147_0x2c4",
+    "field147_0x715c"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field148",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x73e0",
+     "name": "OilSmelterAnimationFrames1",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field148_0x73e0"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field149",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x7414",
+     "name": "OilSmelterAnimationFrames2",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field149_0x7414"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field150",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x7464",
+     "name": "OilSmelterAnimationFrames3",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field150_0x7464"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field151",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x7494",
+     "name": "OilSmelterAnimationFrames4",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field151_0x7494"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field152",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x74c4",
+     "name": "OilSmelterAnimationFrames5",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field152_0x74c4"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field153",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x74f4",
+     "name": "OilSmelterAnimationFrames6",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field153_0x74f4"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field154",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x7524",
+     "name": "OilSmelterAnimationFrames7",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field154_0x7524"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field155",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x7554",
+     "name": "OilSmelterAnimationFrames8",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field155_0x7554"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field156",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x7584",
+     "name": "OilSmelterAnimationFrames9",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field156_0x7584"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field157",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x75ac",
+     "name": "OilSmelterAnimationFrames10",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field157_0x75ac"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field158",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x75fc",
+     "name": "BadBuildingGallowsAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field158_0x75fc"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field159",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x7624",
+     "name": "BadBuildingStocksAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field159_0x7624"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field160",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x766c",
+     "name": "BadBuildingDungeonAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field160_0x766c"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field161",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x76bc",
+     "name": "BadBuildingDunkingStoolAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field161_0x76bc"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field162",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x7768",
+     "name": "BadBuildingGibbetAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field162_0x7768"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field163",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x778c",
+     "name": "BadBuildingBurningStakeAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field163_0x778c"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field164",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x77e4",
+     "name": "BadBuildingStretchingRackAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field164_0x77e4"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field165",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x7884",
+     "name": "BadBuildingChoppingBlockAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field165_0x7884"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field166",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x794c",
+     "name": "DogCageAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field166_0x794c"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field167",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x7974",
+     "name": "GoodBuildingMaypoleAnimationFrames1",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field167_0x7974"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field168",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x79c4",
+     "name": "GoodBuildingMaypoleAnimationFrames2",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field168_0x79c4"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field169",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x7a14",
+     "name": "GoodBuildingDancingBearAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field169_0x7a14"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field177",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x7e1c",
+     "name": "SharedOverlayAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field177_0x7e1c"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field179_0x7e8c",
+   "lexicon_files": [
+    "entrances.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x7e8c",
+     "name": "SurroundingTileOffsetsSize1",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field17_0x1774",
+   "lexicon_files": [
+    "entrances.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x1774",
+     "name": "BuildingBlocksDiagonalPathing",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field191_0x89cc",
+   "lexicon_files": [
+    "entrances.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x89cc",
+     "name": "SurroundingTileOffsetsSize13",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field20_0x38",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Building",
+     "offset": "0x38",
+     "name": "extraAnimationSprite1",
+     "file": "src/OpenSHC/Map/Buildings/Building.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field230_0x288",
+   "lexicon_files": [
+    "observations_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Building",
+     "offset": "0x288",
+     "name": "suppressDestroyRefund",
+     "file": "src/OpenSHC/Map/Buildings/Building.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field241",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Building",
+     "offset": "0x298",
+     "name": "dairyProductionStage",
+     "file": "src/OpenSHC/Map/Buildings/Building.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field241_0x298"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field276",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Unit",
+     "offset": "0x3d2",
+     "name": "meleeAttackPending",
+     "file": "src/OpenSHC/Map/Units/Unit.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field276_0x3d2"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field28",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Building",
+     "offset": "0x58",
+     "name": "animationTickCounter",
+     "file": "src/OpenSHC/Map/Buildings/Building.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field28_0x58"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field28_0x58",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Building",
+     "offset": "0x58",
+     "name": "animationTickCounter",
+     "file": "src/OpenSHC/Map/Buildings/Building.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field29",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Building",
+     "offset": "0x5c",
+     "name": "extraOverlayImage1",
+     "file": "src/OpenSHC/Map/Buildings/Building.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field29_0x5c"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field3176",
+   "lexicon_files": [
+    "fire_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "MapAndTimeState",
+     "offset": "0x27c8",
+     "name": "burningTreeCount",
+     "file": "src/OpenSHC/Game/State/MapAndTimeState.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field3176_0x27c8"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field34_0x18e074",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingsState",
+     "offset": "0x18e074",
+     "name": "miscDisplayLayersRebuilt",
+     "file": "src/OpenSHC/Map/Buildings/BuildingsState.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field413_0xa04c",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0xa04c",
+     "name": "SpawnUnitProperties",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field414",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0xa38c",
+     "name": "DrawBridgeAnimationFrames",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field414_0xa38c"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field416_0x83a8",
+   "lexicon_files": [
+    "tunnel_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "AnimationFrameData",
+     "offset": "0x83a8",
+     "name": "batteringRamRam",
+     "file": "src/OpenSHC/Map/AnimationFrameData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field417",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0xa53c",
+     "name": "KillingPitAnimationFrames1",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field417_0xa53c"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field418",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0xa5a4",
+     "name": "KillingPitAnimationFrames2",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field418_0xa5a4"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field419",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0xa73c",
+     "name": "Tower2BatchedSpriteTiles",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field419_0xa73c"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field420",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0xa77c",
+     "name": "Tower3BatchedSpriteTiles",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field420_0xa77c"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field421",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0xa7dc",
+     "name": "Tower4And5BatchedSpriteTiles",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field421_0xa7dc"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field58_0x8c",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Entity",
+     "offset": "0x8c",
+     "name": "totalFlightDistance",
+     "file": "src/OpenSHC/Map/Entities/Entity.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field645_0x2174",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x2174",
+     "name": "drunkardCount",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field65_0x7634",
+   "lexicon_files": [
+    "openshc_rules.json",
+    "units.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "UnitPropertiesDefinedData",
+     "offset": "0x7634",
+     "name": "field_0x7634",
+     "file": "src/OpenSHC/Map/Units/UnitPropertiesDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "field66",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "BuildingDefinedData",
+     "offset": "0x50c0",
+     "name": "BlacksmithsWorkshopAnimationFrames5",
+     "file": "src/OpenSHC/Map/Buildings/BuildingDefinedData.hpp",
+     "note": ""
+    },
+    {
+     "kind": "field",
+     "struct": "Building",
+     "offset": "0xbe",
+     "name": "renderBlendStrength",
+     "file": "src/OpenSHC/Map/Buildings/Building.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field66_0x50c0",
+    "field66_0xbe"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field66_0x7774",
+   "lexicon_files": [
+    "openshc_rules.json",
+    "units.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "UnitPropertiesDefinedData",
+     "offset": "0x7774",
+     "name": "field_0x7774",
+     "file": "src/OpenSHC/Map/Units/UnitPropertiesDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "field67_0x90",
+   "lexicon_files": [
+    "openshc_rules.json",
+    "tactics_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Unit",
+     "offset": "0x90",
+     "name": "isLargeUnit",
+     "file": "src/OpenSHC/Map/Units/Unit.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field695",
+   "lexicon_files": [
+    "game_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x229c",
+     "name": "skirmishPoints",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "resolved_from": [
+    "field695_0x229c"
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "field71_0x212",
+   "lexicon_files": [
+    "eye_catalog.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Tribe",
+     "offset": "0x212",
+     "name": "attackTargetIsRabbit",
+     "file": "src/OpenSHC/Map/Units/Tribe.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "findSomeSuitableLocationUnk",
+   "lexicon_files": [
+    "entrances.json",
+    "map_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "function",
+     "address": "004a1d30",
+     "name": "isEnemyStructureWithinDistance",
+     "file": "src/OpenSHC/Map/Navigation/PathFindingState/isEnemyStructureWithinDistance.cpp"
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "findSuitableSpawnLocationUnk",
+   "lexicon_files": [
+    "entrances.json"
+   ],
+   "openshc": [
+    {
+     "kind": "function",
+     "address": "00497b80",
+     "name": "findLinkageBasedPathThroughFreeTiles",
+     "file": "src/OpenSHC/Map/Navigation/PathFindingState/findLinkageBasedPathThroughFreeTiles.cpp"
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "isEnemyTooCloseUnk",
+   "lexicon_files": [
+    "map_rules.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "function",
+     "address": "004a15b0",
+     "name": "isEnemyUnitWithinDistance",
+     "file": "src/OpenSHC/Map/Navigation/PathFindingState/isEnemyUnitWithinDistance.cpp"
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "isSelectable_OR_matchTime",
+   "lexicon_files": [
+    "funfacts_rules.json",
+    "melee_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Unit",
+     "offset": "0x2a4",
+     "name": "isSelectable_OR_matchTime",
+     "file": "src/OpenSHC/Map/Units/Unit.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "same_name",
+   "named": false
+  },
+  {
+   "lexicon_name": "linkageBetweenHorseUnitAndStableUnk",
+   "lexicon_files": [
+    "recruit_tables.json"
+   ],
+   "openshc": [
+    {
+     "kind": "function",
+     "address": "00459930",
+     "name": "takeHorseFromStableForUnit",
+     "file": "src/OpenSHC/Game/GameStateStructures/takeHorseFromStableForUnit.cpp"
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "nonInteractiveCitizenCountUnk",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x217c",
+     "name": "nonInteractiveCitizenCount",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "same_name",
+   "named": false
+  },
+  {
+   "lexicon_name": "pathfindingForAttacksUnk",
+   "lexicon_files": [
+    "entrances.json"
+   ],
+   "openshc": [
+    {
+     "kind": "function",
+     "address": "004a75b0",
+     "name": "collectBuildingAttackDestinations",
+     "file": "src/OpenSHC/Map/Navigation/PathFindingState/collectBuildingAttackDestinations.cpp"
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "someBinaryAlgFunctionPathFinding",
+   "lexicon_files": [
+    "observations_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "function",
+     "address": "0049d640",
+     "name": "isUnitConfinedToWallsOrKeep",
+     "file": "src/OpenSHC/Map/Navigation/PathFindingState/isUnitConfinedToWallsOrKeep.cpp"
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "someCount04",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x538",
+     "name": "someCount04",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "someCount31",
+   "lexicon_files": [
+    "ai_rules.json",
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x39be",
+     "name": "raisedDrawbridgeCount",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "someCount40",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x216c",
+     "name": "largestPopularityChangeReason",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "someCount48",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x22ac",
+     "name": "eventPlagueCountdown",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "someCount49",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x22ae",
+     "name": "eventLionsCountdown",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "someCount50",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x22b0",
+     "name": "eventBanditsCountdown",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "someCount51",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x22b2",
+     "name": "eventFireCountdown",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "someCount52",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x22b4",
+     "name": "eventMarriageCountdown",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "someCount53",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x22b6",
+     "name": "eventJesterCountdown",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "someCount60",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x22c4",
+     "name": "eventPlagueHealerActivity",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "someCountdown01",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "PlayerData",
+     "offset": "0x392c",
+     "name": "goodsDeliveryDelay",
+     "file": "src/OpenSHC/Game/Player/PlayerData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "someUnitStat4",
+   "lexicon_files": [
+    "openshc_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Unit",
+     "offset": "0x36e",
+     "name": "someUnitStat4",
+     "file": "src/OpenSHC/Map/Units/Unit.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "tracePathToFriendlyDefensesAndReturnTileUnk",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc": [
+    {
+     "kind": "function",
+     "address": "004a16c0",
+     "name": "findReachableTileNextToFriendlyDefense",
+     "file": "src/OpenSHC/Map/Navigation/PathFindingState/findReachableTileNextToFriendlyDefense.cpp"
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "unknown001",
+   "lexicon_files": [
+    "ai_lords.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "AICSpecification",
+     "offset": "0x4",
+     "name": "unknown001",
+     "file": "src/OpenSHC/AI/AIC/AICSpecification.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "unknown002",
+   "lexicon_files": [
+    "ai_lords.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "AICSpecification",
+     "offset": "0x8",
+     "name": "unknown002",
+     "file": "src/OpenSHC/AI/AIC/AICSpecification.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "unknown003",
+   "lexicon_files": [
+    "ai_lords.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "AICSpecification",
+     "offset": "0xc",
+     "name": "unknown003",
+     "file": "src/OpenSHC/AI/AIC/AICSpecification.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "unknown004",
+   "lexicon_files": [
+    "ai_lords.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "AICSpecification",
+     "offset": "0x10",
+     "name": "unknown004",
+     "file": "src/OpenSHC/AI/AIC/AICSpecification.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "unknown005",
+   "lexicon_files": [
+    "ai_lords.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "AICSpecification",
+     "offset": "0x14",
+     "name": "unknown005",
+     "file": "src/OpenSHC/AI/AIC/AICSpecification.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "unknown011",
+   "lexicon_files": [
+    "ai_lords.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "AICSpecification",
+     "offset": "0x2c",
+     "name": "unknown011",
+     "file": "src/OpenSHC/AI/AIC/AICSpecification.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "unknown072",
+   "lexicon_files": [
+    "ai_lords.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "AICSpecification",
+     "offset": "0x120",
+     "name": "unknown072",
+     "file": "src/OpenSHC/AI/AIC/AICSpecification.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "unknown073",
+   "lexicon_files": [
+    "ai_lords.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "AICSpecification",
+     "offset": "0x124",
+     "name": "unknown073",
+     "file": "src/OpenSHC/AI/AIC/AICSpecification.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "unknown1",
+   "lexicon_files": [
+    "units.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "GMFileHeaderColorpalette",
+     "offset": "0x4",
+     "name": "unknown1",
+     "file": "src/OpenSHC/IO/Graphics/GMFileHeaderColorpalette.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "unknown2",
+   "lexicon_files": [
+    "units.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "GMFileHeaderColorpalette",
+     "offset": "0x8",
+     "name": "unknown2",
+     "file": "src/OpenSHC/IO/Graphics/GMFileHeaderColorpalette.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "unknown3",
+   "lexicon_files": [
+    "units.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "GMFileHeaderColorpalette",
+     "offset": "0x10",
+     "name": "unknown3",
+     "file": "src/OpenSHC/IO/Graphics/GMFileHeaderColorpalette.hpp",
+     "note": ""
+    },
+    {
+     "kind": "field",
+     "struct": "MissionAestheticsDefinedData",
+     "offset": "0x1344",
+     "name": "unknown3",
+     "file": "src/OpenSHC/Game/MissionAestheticsDefinedData.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "unnamed",
+   "named": false
+  },
+  {
+   "lexicon_name": "unknownTestAgainst0_1",
+   "lexicon_files": [
+    "funfacts_rules.json",
+    "melee_rules.json",
+    "openshc_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Unit",
+     "offset": "0x32c",
+     "name": "isStalked",
+     "file": "src/OpenSHC/Map/Units/Unit.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "unknownTestAgainst0_2",
+   "lexicon_files": [
+    "eye_catalog.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Unit",
+     "offset": "0x358",
+     "name": "isHidden",
+     "file": "src/OpenSHC/Map/Units/Unit.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "updatePathLinkageLayerBasedOnBuildingsUnk",
+   "lexicon_files": [
+    "castle_parts.json",
+    "entrances.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "function",
+     "address": "004999c0",
+     "name": "computePathLinkageAtTile",
+     "file": "src/OpenSHC/Map/Navigation/PathFindingState/computePathLinkageAtTile.cpp"
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  },
+  {
+   "lexicon_name": "velocityUnk",
+   "lexicon_files": [
+    "disease_rules.json"
+   ],
+   "openshc": [
+    {
+     "kind": "field",
+     "struct": "Entity",
+     "offset": "0x96",
+     "name": "launchVelocity",
+     "file": "src/OpenSHC/Map/Entities/Entity.hpp",
+     "note": ""
+    }
+   ],
+   "kind": "new_name",
+   "named": true
+  }
+ ]
+}

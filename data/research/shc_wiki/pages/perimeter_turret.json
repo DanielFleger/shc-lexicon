@@ -93,7 +93,7 @@
    }
   ],
   "anim_gm1": null,
-  "note": "Code: decompiled_castle.c (C:). UpdateTower2 @ 0041e870 (C:1976-2097): each update: animation on, owner's flag, up to 8 damage pictures by health (9 - health x 9 / max health, 8 at most; places picked from the building's fireRelatedRNG1); every 40 updates it works out its entrance and exit for the map orientation (computeBuildingEntranceFlagsForOrientations); while those flags are set it shows the door pictures 0x51 (exit) and 0x5a (entrance); while the global field field34_0x18e074 is set it clears bit 0x10 of the MiscDisplayLayer on its tiles and sets it again on the tiles listed in table field419 for the map orientation (meaning not read) (4x4 tiles).",
+  "note": "Code: decompiled_castle.c (C:). UpdateTower2 @ 0041e870 (C:1976-2097): each update: animation on, owner's flag, up to 8 damage pictures by health (9 - health x 9 / max health, 8 at most; places picked from the building's fireRelatedRNG1); every 40 updates it works out its entrance and exit for the map orientation (computeBuildingEntranceFlagsForOrientations); while those flags are set it shows the door pictures 0x51 (exit) and 0x5a (entrance); while the global field field34_0x18e074 (OpenSHC: miscDisplayLayersRebuilt) is set it clears bit 0x10 of the MiscDisplayLayer on its tiles and sets it again on the tiles listed in table field419 for the map orientation (OpenSHC: bit 0x10 is MD_BATCHED_SPRITES and the tables are Tower2BatchedSpriteTiles, Tower3BatchedSpriteTiles and Tower4And5BatchedSpriteTiles - the tiles whose pictures the tower draws as one batch) (4x4 tiles).",
   "production": [],
   "liga_delivery": [],
   "blocks": [],

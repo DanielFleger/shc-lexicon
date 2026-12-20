@@ -937,7 +937,7 @@ def property_rows(rec, c, cost_text, cost_text_de):
             + "<br>" + ui("A part that does not fit into the store any more is lost (only a sound plays).",
                           "Ein Teil, der nicht mehr ins Lager passt, verfällt (es kommt nur ein Ton).") + src(
                 "%d %% of every cost part, rounded down: MenuItemActionHandler_BuildMenu_DeleteAction @ 004387d0 line 103, "
-                "ClickDestroyBuilding @ 00481f40 lines 83-88 (only while field230_0x288 is 0 - its meaning not read), "
+                "ClickDestroyBuilding @ 00481f40 lines 83-88 (only while field230_0x288 is 0 - OpenSHC calls it suppressDestroyRefund: placeBuilding @ 005162d0 lines 307-310 sets it on a woodcutter's hut placed while the player had no woodcutter's hut and less wood than one costs, so the free hut gives nothing back), "
                 "giveBackResourceForDestroyedBuilding @ 00421d70 (processResourceGain FALSE -> playSFXNoSpaceInTheStockPile)" % half))
             + "<br>" + liga + ("<br>" + ui(
                 "Team-Liga: ClickDestroyBuilding has a UCP fix in the running game (o_fix_rapid_deletion_bug, jump at 0x0048201b).",
@@ -986,13 +986,13 @@ def order_rows(b, keep_names):
         "%d places (%s). Only for a human player's mouse order - AI orders do not pass this check. Full (%d own units on its "
         "tiles): the cursor refuses the order. At least half full (half rounded down): refused when more units are selected than "
         "twice the free places - not all kinds are counted (see the check's lines 57-77); Assassins (UT_A_ASSASSIN, game text 8/318) alone may still go when the "
-        "target is reachable for them. Less than half full: this check does not limit the order (whether all then fit: not read)."
+        "target is reachable for them. Less than half full: this check does not limit the order (all of them go; up there they spread to empty tiles of the building and otherwise stay stacked, see the next sentence)."
         % (n, b["order_places_from"], n),
         "%d Plätze (%s). Nur beim Mausbefehl eines Menschen - KI-Befehle laufen nicht durch diese Prüfung. Voll (%d eigene "
         "Einheiten auf seinen Feldern): der Mauszeiger lehnt den Befehl ab. Mindestens halb voll (Hälfte abgerundet): abgelehnt, "
         "wenn mehr Einheiten ausgewählt sind als doppelt so viele wie freie Plätze - nicht alle Arten werden mitgezählt (siehe "
         "Zeilen 57-77 der Prüfung); Meuchelmörder (UT_A_ASSASSIN, Spieltext 8/318) allein dürfen trotzdem hin, wenn das Ziel für sie erreichbar ist. Weniger als halb "
-        "voll: diese Prüfung begrenzt den Befehl nicht (ob dann alle Platz finden: nicht gelesen)." % (
+        "voll: diese Prüfung begrenzt den Befehl nicht (alle gehen hin; oben verteilen sie sich auf leere Felder des Gebäudes und bleiben sonst gestapelt, siehe den nächsten Satz)." % (
             n, b["order_places_from"].replace("fixed", "fest").replace("for", "für").replace("tiles", "Felder"), n)) + spread + src_]]
 
 

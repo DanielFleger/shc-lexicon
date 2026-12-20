@@ -283,7 +283,7 @@
   "goods_entry": 113,
   "win": 128,
   "lose": 129,
-  "source": "cr.tex 199/106-125; renderer 004c01b0 shows group 199 for the buttons 0x6a-0x7d, buttons 111, 112, 113 and 123 all show text 113 (renderer lines 57-65); a second text, lines 66-84, only when a table entry is set (its meaning: not read); handler 004b9620 lines 85-105; checked only in GM_SOLITARY (processSingleplayerEvents @ 004c31a0 lines 61-62)"
+  "source": "cr.tex 199/106-125; renderer 004c01b0 shows group 199 for the buttons 0x6a-0x7d, buttons 111, 112, 113 and 123 all show text 113 (renderer lines 57-65); the buttons swap their text by the stored switches - 126 Active / 127 Inactive by the condition's on switch, 104 Any of these / 105 All of these by the event's any-or-all switch, and the Win Timer row only while one of the conditions 1, 4, 5, 6, 7, 17, 20, 21, 22 or 23 is on (OpenSHC MenuItemRenderFunction_NewEventCondition_Main.cpp lines 62-99); handler 004b9620 lines 85-105; checked only in GM_SOLITARY (processSingleplayerEvents @ 004c31a0 lines 61-62)"
  },
  "troops_rule": {
   "en": "Start troops in a skirmish: each player gets the counts of the table below for his lord and the game type, times a per-cent value by advantage - humans 150 / 125 / 100 / 75 / 50 %, computer lords 50 / 75 / 100 / 125 / 150 % (advantage 1-5), rounded down. They do not come at once: every 201 calls of the reinforcement routine (on the Extreme trail every 51) each player gets a group of at most 9 at his campground; in multiplayer only after the no-attack time. Laddermen (place 7) never come in a skirmish.",

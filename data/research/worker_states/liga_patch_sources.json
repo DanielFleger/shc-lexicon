@@ -1,0 +1,890 @@
+{
+ "UpdateFireBallistaBuilding": [
+  {
+   "addr": "0041e35a",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateCatapultBuilding": [
+  {
+   "addr": "0041f4ca",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateTrebutchetBuilding": [
+  {
+   "addr": "0041f8d7",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateSiegeTowerBuilding": [
+  {
+   "addr": "0041fda7",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateBatteringRamBuilding": [
+  {
+   "addr": "00420237",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateShieldBuilding": [
+  {
+   "addr": "004206c4",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateHealer": [
+  {
+   "addr": "00540440",
+   "module": "ucp2-legacy-2.15.1 port/o_healer.lua:32",
+   "en": "the apothecary's healer seeks out wounded units (o_healer)",
+   "de": "der Heiler der Apotheke sucht Verwundete auf (o_healer)"
+  },
+  {
+   "addr": "00540441",
+   "module": "ucp2-legacy-2.15.1 port/o_healer.lua:32",
+   "en": "the apothecary's healer seeks out wounded units (o_healer)",
+   "de": "der Heiler der Apotheke sucht Verwundete auf (o_healer)"
+  },
+  {
+   "addr": "00540442",
+   "module": "ucp2-legacy-2.15.1 port/o_healer.lua:32",
+   "en": "the apothecary's healer seeks out wounded units (o_healer)",
+   "de": "der Heiler der Apotheke sucht Verwundete auf (o_healer)"
+  },
+  {
+   "addr": "00540443",
+   "module": "ucp2-legacy-2.15.1 port/o_healer.lua:32",
+   "en": "the apothecary's healer seeks out wounded units (o_healer)",
+   "de": "der Heiler der Apotheke sucht Verwundete auf (o_healer)"
+  },
+  {
+   "addr": "00540444",
+   "module": "ucp2-legacy-2.15.1 port/o_healer.lua:32",
+   "en": "the apothecary's healer seeks out wounded units (o_healer)",
+   "de": "der Heiler der Apotheke sucht Verwundete auf (o_healer)"
+  },
+  {
+   "addr": "00540750",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00540752",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00540758",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "0054086c",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateInnkeeper": [
+  {
+   "addr": "00541350",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateBatteringRam": [
+  {
+   "addr": "0054624c",
+   "module": "rebalancer-1.1.3 init.lua:76 ram_damage_addr+2",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  }
+ ],
+ "UpdateFletcher": [
+  {
+   "addr": "0054de74",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "0054de75",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "0054de76",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "0054e389",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateTunneler": [
+  {
+   "addr": "0054f2de",
+   "module": "rebalancer-1.1.3 init.lua:59 tunneller_building_melee_addr-53",
+   "en": "melee damage per hit to walls (wallDamage)",
+   "de": "Nahkampfschaden je Schlag an Mauern (wallDamage)"
+  },
+  {
+   "addr": "0054f318",
+   "module": "rebalancer-1.1.3 init.lua:59 tunneller_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "0054f31b",
+   "module": "rebalancer-1.1.3 init.lua:59 tunneller_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  }
+ ],
+ "UpdateHunter": [
+  {
+   "addr": "00550287",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateQuarryWorker": [
+  {
+   "addr": "00550fc1",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00550fc3",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateWheatFarmer": [
+  {
+   "addr": "00552b45",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00552b46",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateDairyFarmer": [
+  {
+   "addr": "00554923",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateBaker": [
+  {
+   "addr": "00555d55",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00555f5a",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00555f5b",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateBrewer": [
+  {
+   "addr": "00556cc9",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00556cca",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00556cd1",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdatePoleTurner": [
+  {
+   "addr": "005577d5",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "005577d6",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "005577dd",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateBlacksmith": [
+  {
+   "addr": "00558424",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00558425",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00558426",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateArmorer": [
+  {
+   "addr": "0055924f",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00559250",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00559257",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateTanner": [
+  {
+   "addr": "00559c6e",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00559c7a",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "0055a10e",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "0055a10f",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "0055a110",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "0055a111",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateCrusaderArcher": [
+  {
+   "addr": "0055abf9",
+   "module": "rebalancer-1.1.3 init.lua:214 scan_range_addr_archer",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "0055ac2a",
+   "module": "rebalancer-1.1.3 init.lua:214 scan_range_addr_archer",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "0055ac40",
+   "module": "rebalancer-1.1.3 init.lua:214 scan_range_addr_archer",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "0055b1b9",
+   "module": "rebalancer-1.1.3 init.lua:60 archer_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "0055b1bc",
+   "module": "rebalancer-1.1.3 init.lua:60 archer_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  },
+  {
+   "addr": "0055bb79",
+   "module": "ucp2-legacy-2.15.1 port/ai_fix_crusader_archers_pitch.lua:24",
+   "en": "AI fix for archers and pitch (ai_fix_crusader_archers_pitch)",
+   "de": "KI-Fix für Bogenschützen und Pech (ai_fix_crusader_archers_pitch)"
+  }
+ ],
+ "UpdateCrossbowman": [
+  {
+   "addr": "0055c938",
+   "module": "rebalancer-1.1.3 init.lua:218 scan_range_addr_xbow",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "0055c94e",
+   "module": "rebalancer-1.1.3 init.lua:218 scan_range_addr_xbow",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "0055cdf7",
+   "module": "rebalancer-1.1.3 init.lua:356-364 crossbow_building_melee_addr-12",
+   "en": "fixed rewrite of the crossbowman's damage to buildings (init.lua lines 356-364)",
+   "de": "fester Umbau des Schadens des Armbrustschützen an Gebäuden (init.lua Zeilen 356-364)"
+  },
+  {
+   "addr": "0055cdf9",
+   "module": "rebalancer-1.1.3 init.lua:356-364 crossbow_building_melee_addr-12",
+   "en": "fixed rewrite of the crossbowman's damage to buildings (init.lua lines 356-364)",
+   "de": "fester Umbau des Schadens des Armbrustschützen an Gebäuden (init.lua Zeilen 356-364)"
+  },
+  {
+   "addr": "0055ce00",
+   "module": "rebalancer-1.1.3 init.lua:356-364 crossbow_building_melee_addr-12",
+   "en": "fixed rewrite of the crossbowman's damage to buildings (init.lua lines 356-364)",
+   "de": "fester Umbau des Schadens des Armbrustschützen an Gebäuden (init.lua Zeilen 356-364)"
+  },
+  {
+   "addr": "0055ce03",
+   "module": "rebalancer-1.1.3 init.lua:356-364 crossbow_building_melee_addr-12",
+   "en": "fixed rewrite of the crossbowman's damage to buildings (init.lua lines 356-364)",
+   "de": "fester Umbau des Schadens des Armbrustschützen an Gebäuden (init.lua Zeilen 356-364)"
+  },
+  {
+   "addr": "0055ce05",
+   "module": "rebalancer-1.1.3 init.lua:356-364 crossbow_building_melee_addr-12",
+   "en": "fixed rewrite of the crossbowman's damage to buildings (init.lua lines 356-364)",
+   "de": "fester Umbau des Schadens des Armbrustschützen an Gebäuden (init.lua Zeilen 356-364)"
+  },
+  {
+   "addr": "0055d567",
+   "module": "rebalancer-1.1.3 init.lua:219 scan_range_addr_xbow_2",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  }
+ ],
+ "UpdateSpearman": [
+  {
+   "addr": "0055e044",
+   "module": "running-units-1.0.2 units/spearmen.lua:67",
+   "en": "running: jumps straight to the running sheet 0x81 (module running-units)",
+   "de": "Rennen: springt direkt zum Renn-Blatt 0x81 (Modul running-units)"
+  },
+  {
+   "addr": "0055e3a3",
+   "module": "rebalancer-1.1.3 init.lua:62 spearman_building_melee_addr-36",
+   "en": "melee damage per hit to walls (wallDamage)",
+   "de": "Nahkampfschaden je Schlag an Mauern (wallDamage)"
+  },
+  {
+   "addr": "0055e3cc",
+   "module": "rebalancer-1.1.3 init.lua:62 spearman_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "0055e3cf",
+   "module": "rebalancer-1.1.3 init.lua:62 spearman_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  }
+ ],
+ "UpdatePikeman": [
+  {
+   "addr": "0055f864",
+   "module": "rebalancer-1.1.3 init.lua:64 pikeman_building_melee_addr-55",
+   "en": "melee damage per hit to walls (wallDamage)",
+   "de": "Nahkampfschaden je Schlag an Mauern (wallDamage)"
+  },
+  {
+   "addr": "0055f8a0",
+   "module": "rebalancer-1.1.3 init.lua:64 pikeman_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "0055f8a3",
+   "module": "rebalancer-1.1.3 init.lua:64 pikeman_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  }
+ ],
+ "UpdateMaceman": [
+  {
+   "addr": "00560b4f",
+   "module": "running-units-1.0.2 units/macemen.lua:50",
+   "en": "running: jumps straight to the running sheet 0x81 (module running-units)",
+   "de": "Rennen: springt direkt zum Renn-Blatt 0x81 (Modul running-units)"
+  },
+  {
+   "addr": "00560e7f",
+   "module": "rebalancer-1.1.3 init.lua:63 maceman_building_melee_addr-46",
+   "en": "melee damage per hit to walls (wallDamage)",
+   "de": "Nahkampfschaden je Schlag an Mauern (wallDamage)"
+  },
+  {
+   "addr": "00560eb2",
+   "module": "rebalancer-1.1.3 init.lua:63 maceman_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "00560eb5",
+   "module": "rebalancer-1.1.3 init.lua:63 maceman_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  }
+ ],
+ "UpdateSwordsman": [
+  {
+   "addr": "005620e9",
+   "module": "rebalancer-1.1.3 init.lua:65 swordsman_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "005620ec",
+   "module": "rebalancer-1.1.3 init.lua:65 swordsman_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  }
+ ],
+ "UpdateKnight": [
+  {
+   "addr": "00562fd8",
+   "module": "rebalancer-1.1.3 init.lua:66 knight_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "00562fdb",
+   "module": "rebalancer-1.1.3 init.lua:66 knight_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  }
+ ],
+ "UpdateMinerIronFetcher": [
+  {
+   "addr": "00566136",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00566138",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "0056613e",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "005662fe",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "00566305",
+   "module": null,
+   "en": null,
+   "de": null
+  },
+  {
+   "addr": "0056630d",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateMonk": [
+  {
+   "addr": "00567b5b",
+   "module": "rebalancer-1.1.3 init.lua:75 monk_building_melee_addr-52",
+   "en": "melee damage per hit to walls (wallDamage)",
+   "de": "Nahkampfschaden je Schlag an Mauern (wallDamage)"
+  }
+ ],
+ "UpdateMangonel": [
+  {
+   "addr": "0056a4d0",
+   "module": "rebalancer-1.1.3 init.lua:226 scan_range_addr_mango",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "0056a5b0",
+   "module": "rebalancer-1.1.3 init.lua:227 scan_range_addr_towerbal_1",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  }
+ ],
+ "UpdateLord": [
+  {
+   "addr": "0056d6bf",
+   "module": "rebalancer-1.1.3 init.lua:67 lord_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "0056d6c2",
+   "module": "rebalancer-1.1.3 init.lua:67 lord_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  },
+  {
+   "addr": "0056d86b",
+   "module": "ucp2-legacy-2.15.1 port/u_fix_lord_animation_stuck_movement.lua:24",
+   "en": "fix for a lord stuck in an animation (u_fix_lord_animation_stuck_movement)",
+   "de": "Fix für einen Burgherrn, der in einer Animation hängt (u_fix_lord_animation_stuck_movement)"
+  },
+  {
+   "addr": "0056e142",
+   "module": "ucp2-legacy-2.15.1 port/u_fix_lord_animation_stuck_movement.lua:22",
+   "en": "fix for a lord stuck in an animation (u_fix_lord_animation_stuck_movement)",
+   "de": "Fix für einen Burgherrn, der in einer Animation hängt (u_fix_lord_animation_stuck_movement)"
+  },
+  {
+   "addr": "0056e149",
+   "module": "ucp2-legacy-2.15.1 port/u_fix_lord_animation_stuck_movement.lua:22",
+   "en": "fix for a lord stuck in an animation (u_fix_lord_animation_stuck_movement)",
+   "de": "Fix für einen Burgherrn, der in einer Animation hängt (u_fix_lord_animation_stuck_movement)"
+  }
+ ],
+ "UpdateBallista": [
+  {
+   "addr": "0056ee24",
+   "module": "rebalancer-1.1.3 init.lua:228 scan_range_addr_towerbal_2",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  }
+ ],
+ "UpdateCageDog": [
+  {
+   "addr": "0056fb6c",
+   "module": null,
+   "en": null,
+   "de": null
+  }
+ ],
+ "UpdateArabianArcher": [
+  {
+   "addr": "005705ac",
+   "module": "rebalancer-1.1.3 init.lua:215 scan_range_addr_arabbow_1",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "005705fe",
+   "module": "rebalancer-1.1.3 init.lua:215 scan_range_addr_arabbow_1",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "00570677",
+   "module": "rebalancer-1.1.3 init.lua:231 arabbow_rally_running_addr",
+   "en": "running to the rally point is switched off (writes to stateBasedSpeed removed)",
+   "de": "Rennen zum Sammelpunkt abgeschaltet (Schreibbefehle auf stateBasedSpeed entfernt)"
+  },
+  {
+   "addr": "00570b61",
+   "module": "rebalancer-1.1.3 init.lua:68 arabbow_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "00570b64",
+   "module": "rebalancer-1.1.3 init.lua:68 arabbow_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  },
+  {
+   "addr": "0057150d",
+   "module": "rebalancer-1.1.3 init.lua:216 scan_range_addr_arabbow_2",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  }
+ ],
+ "UpdateSlave": [
+  {
+   "addr": "00571ff6",
+   "module": "running-units-1.0.2 units/slaves.lua:50",
+   "en": "running: jumps straight to the running sheet 0x81 (module running-units)",
+   "de": "Rennen: springt direkt zum Renn-Blatt 0x81 (Modul running-units)"
+  },
+  {
+   "addr": "0057239c",
+   "module": "rebalancer-1.1.3 init.lua:69 slave_building_melee_addr+14",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  }
+ ],
+ "UpdateSlinger": [
+  {
+   "addr": "00572fe9",
+   "module": "rebalancer-1.1.3 init.lua:220 scan_range_addr_slinger_1",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "00572fff",
+   "module": "rebalancer-1.1.3 init.lua:220 scan_range_addr_slinger_1",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "00573082",
+   "module": "rebalancer-1.1.3 init.lua:232 slinger_rally_running_addr",
+   "en": "running to the rally point is switched off (writes to stateBasedSpeed removed)",
+   "de": "Rennen zum Sammelpunkt abgeschaltet (Schreibbefehle auf stateBasedSpeed entfernt)"
+  },
+  {
+   "addr": "00573182",
+   "module": "running-units-1.0.2 units/slingers.lua:50",
+   "en": "running: jumps straight to the running sheet 0x81 (module running-units)",
+   "de": "Rennen: springt direkt zum Renn-Blatt 0x81 (Modul running-units)"
+  },
+  {
+   "addr": "005734f7",
+   "module": "rebalancer-1.1.3 init.lua:70 slinger_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "005734fa",
+   "module": "rebalancer-1.1.3 init.lua:70 slinger_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  },
+  {
+   "addr": "005737a3",
+   "module": "rebalancer-1.1.3 init.lua:221 scan_range_addr_slinger_2",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "00573e12",
+   "module": "rebalancer-1.1.3 init.lua:222 scan_range_addr_slinger_3",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  }
+ ],
+ "UpdateAssassin": [
+  {
+   "addr": "00574629",
+   "module": "rebalancer-1.1.3 init.lua:233 assassin_rally_running_addr",
+   "en": "running to the rally point is switched off (writes to stateBasedSpeed removed)",
+   "de": "Rennen zum Sammelpunkt abgeschaltet (Schreibbefehle auf stateBasedSpeed entfernt)"
+  },
+  {
+   "addr": "00574a99",
+   "module": "rebalancer-1.1.3 init.lua:71 assassin_building_melee_addr-52",
+   "en": "melee damage per hit to walls (wallDamage)",
+   "de": "Nahkampfschaden je Schlag an Mauern (wallDamage)"
+  },
+  {
+   "addr": "00574ad2",
+   "module": "rebalancer-1.1.3 init.lua:71 assassin_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "00574ad5",
+   "module": "rebalancer-1.1.3 init.lua:71 assassin_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  }
+ ],
+ "UpdateArabianSwordsman": [
+  {
+   "addr": "0057612b",
+   "module": "rebalancer-1.1.3 init.lua:74 arabsword_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "0057612e",
+   "module": "rebalancer-1.1.3 init.lua:74 arabsword_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  }
+ ],
+ "UpdateFireThrower": [
+  {
+   "addr": "00576b59",
+   "module": "rebalancer-1.1.3 init.lua:223 scan_range_addr_firethrower_1",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "00576b6f",
+   "module": "rebalancer-1.1.3 init.lua:223 scan_range_addr_firethrower_1",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "00576bf2",
+   "module": "rebalancer-1.1.3 init.lua:234 firethrower_rally_running_addr",
+   "en": "running to the rally point is switched off (writes to stateBasedSpeed removed)",
+   "de": "Rennen zum Sammelpunkt abgeschaltet (Schreibbefehle auf stateBasedSpeed entfernt)"
+  },
+  {
+   "addr": "00577017",
+   "module": "rebalancer-1.1.3 init.lua:72 firethrower_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "0057701a",
+   "module": "rebalancer-1.1.3 init.lua:72 firethrower_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  },
+  {
+   "addr": "005772ec",
+   "module": "rebalancer-1.1.3 init.lua:212 range_split_addr12",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "005772ee",
+   "module": "rebalancer-1.1.3 init.lua:212 range_split_addr12",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  }
+ ],
+ "UpdateFireBallista": [
+  {
+   "addr": "00577dc2",
+   "module": "rebalancer-1.1.3 init.lua:224 scan_range_addr_fbal_1",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "00577e01",
+   "module": "rebalancer-1.1.3 init.lua:224 scan_range_addr_fbal_1",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "00577e8a",
+   "module": "rebalancer-1.1.3 init.lua:1581-1597 (write at an offset)",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "00578797",
+   "module": "rebalancer-1.1.3 init.lua:225 scan_range_addr_fbal_2",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  }
+ ],
+ "UpdateHorseArcher": [
+  {
+   "addr": "0057acae",
+   "module": "rebalancer-1.1.3 init.lua:217 scan_range_addr_horse_archer",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "0057ad87",
+   "module": "rebalancer-1.1.3 init.lua:1581-1597 (write at an offset)",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "0057af36",
+   "module": "rebalancer-1.1.3 init.lua:1581-1597 (write at an offset)",
+   "en": "attack and scan range",
+   "de": "Angriffs- und Suchreichweite"
+  },
+  {
+   "addr": "0057b1e2",
+   "module": "rebalancer-1.1.3 init.lua:73 horsearcher_building_melee_addr+6",
+   "en": "melee damage per hit to fortifications (fortificationDamage)",
+   "de": "Nahkampfschaden je Schlag an Befestigungen (fortificationDamage)"
+  },
+  {
+   "addr": "0057b1e5",
+   "module": "rebalancer-1.1.3 init.lua:73 horsearcher_building_melee_addr+9",
+   "en": "melee damage per hit to buildings (buildingDamage)",
+   "de": "Nahkampfschaden je Schlag an Gebäuden (buildingDamage)"
+  }
+ ]
+}

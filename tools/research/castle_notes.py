@@ -23,10 +23,8 @@ NOTES = {
         "someCountdown01 des Besitzers 0 ist - OpenSHC nennt ihn goodsDeliveryDelay: Er wird auf 160 gesetzt, wenn der Besitzer einen Burgherrn tötet und dessen Waren erbeutet, und zählt danach in resetCountsAndStatistics wieder herunter) holt sie je ein Stück der Start-Waffen und -Rüstungen des Szenarios - Bogen, Armbrust, Speer, Pike, Streitkolben, "
         "Schwert, Lederrüstung, Metallrüstung - in die Waffenkammer, solange eine Waffenkammer Platz hat (getArmoryIDIfSpaceLeft)."),
     "Barracks": (
-        "UpdateBarracks @ 00411480 (C:39-73): adds itself to the buildings an AI can attack (addBuildingToTargetableBuildings) and adds 10 to the owner's counter someCount04 (meaning not "
-        "read); " + FLAG_EN + ". Recruiting is not part of this function.",
-        "UpdateBarracks @ 00411480 (C:39-73): trägt sich in die Gebäude ein, die eine KI angreifen kann (addBuildingToTargetableBuildings), und zählt 10 auf den Zähler someCount04 des Besitzers (Bedeutung "
-        "nicht gelesen); " + FLAG_DE + ". Das Anwerben steht nicht in dieser Funktion."),
+        "UpdateBarracks @ 00411480 (C:39-73): adds itself to the buildings an AI can attack (addBuildingToTargetableBuildings) and adds 10 to the owner's counter someCount04 (no reader found by name: the export has only these three writers - barracks, mercenary post, outpost - and OpenSHC also only resets it); " + FLAG_EN + ". Recruiting is not part of this function.",
+        "UpdateBarracks @ 00411480 (C:39-73): trägt sich in die Gebäude ein, die eine KI angreifen kann (addBuildingToTargetableBuildings), und zählt 10 auf den Zähler someCount04 des Besitzers (kein Leser per Namen gefunden: Der Export kennt nur diese drei Schreiber – Unterkünfte, Söldnerposten, Außenposten –, und OpenSHC setzt ihn nur zurück); " + FLAG_DE + ". Das Anwerben steht nicht in dieser Funktion."),
     "Mercenary post": (
         "UpdateMercenaryPost @ 004113c0 (C:2-36): like the barracks, with 5 instead of 10 on someCount04; " + FLAG_EN + ". Recruiting is not "
         "part of this function.",
@@ -113,14 +111,15 @@ NOTES = {
         "floodMoatUnderRemovedBuilding (C:1628-1640). 1 raising: table field139, FX_DRAWBRIDGE_RAISING at step 1, FX_DRAWBRIDGE_RAISED at step "
         "24, then 2 up. 2 up: on the lower command (11) it goes to 3. 3 lowering: table field140, FX_DRAWBRIDGE_CONTROL at step 1, "
         "FX_DRAWBRIDGE_LOWERING at step 5 and FX_DRAWBRIDGE_LOWERED at step 28 (C:1736-1740); at the end 0 again and createWaterForDrawBridge (C:1712-1715). While it "
-        "is not down each update adds 1 to the owner's counter someCount31 (meaning not read).",
+        "is not down each update adds 1 to the owner's counter someCount31 (OpenSHC: raisedDrawbridgeCount - the statistics pass sets it back to 0; once a week a computer player with a count above 0 skips the clean-up that removes its unreachable buildings and units, see the AI rules).",
         "UpdateDrawBridge @ 00417b90 (C:1595-1772), vier Zustände: 0 unten - ihr Bild nach eigener Richtung minus Kartendrehung (Tabelle field414) und die Fahne "
         "des Besitzers; beim Befehl zum Hochziehen (drawbridgeState2 = 10) und wenn keine Einheit auf den Feldern steht, die ihre 5x5-Maske markiert (isUnitBlockingSizeFiveFootprint), geht sie auf 1 "
         "und ruft floodMoatUnderRemovedBuilding (C:1628-1640). 1 hochziehen: Tabelle field139, FX_DRAWBRIDGE_RAISING bei Schritt 1, "
         "FX_DRAWBRIDGE_RAISED bei Schritt 24, dann 2 oben. 2 oben: beim Befehl zum Herunterlassen (11) geht sie auf 3. 3 herunterlassen: "
         "Tabelle field140, FX_DRAWBRIDGE_CONTROL bei Schritt 1, FX_DRAWBRIDGE_LOWERING bei Schritt 5 und FX_DRAWBRIDGE_LOWERED bei Schritt 28 (C:1736-1740); am Ende "
         "wieder 0 und createWaterForDrawBridge (C:1712-1715). Solange sie nicht unten ist, zählt jeder Durchlauf 1 auf den Zähler someCount31 "
-        "des Besitzers (Bedeutung nicht gelesen)."),
+        "des Besitzers (OpenSHC: raisedDrawbridgeCount – der Statistik-Durchlauf setzt ihn wieder auf 0; einmal je Woche überspringt ein "
+        "Computerspieler mit einem Zähler über 0 das Aufräumen, das seine unerreichbaren Gebäude und Einheiten entfernt, siehe KI-Regeln)."),
     "Oil smelter": (
         "UpdateOilSmelter @ 00415e80 (C:942-1285), a state machine: 0 -> 2 -> 3 heating (table field148 on the pictures from 33 on, until the "
         "counter field66 set to 31 runs out - the 32nd update) -> 4 boiling (table field149; at step 28 one oil is added to the smelter's stock, resourcePitch) -> 5 cooling (table "
@@ -143,12 +142,12 @@ ONTOP_EN = "every 100 updates it checks whether units stand on its tiles (hasUni
 ONTOP_DE = "alle 100 Durchläufe prüft er, ob Einheiten auf seinen Feldern stehen (hasUnitsOntop)"
 DOORS_EN = ("every 40 updates it works out its entrance and exit for the map orientation (computeBuildingEntranceFlagsForOrientations); "
             "while those flags are set it shows the door pictures 0x51 (exit) and 0x5a (entrance); while the global field "
-            "field34_0x18e074 is set it clears bit 0x10 of the MiscDisplayLayer on its tiles and sets it again on the tiles listed in table %s "
-            "for the map orientation (meaning not read)")
+            "field34_0x18e074 (OpenSHC: miscDisplayLayersRebuilt) is set it clears bit 0x10 of the MiscDisplayLayer on its tiles and sets it again on the tiles listed in table %s "
+            "for the map orientation (OpenSHC: bit 0x10 is MD_BATCHED_SPRITES and the tables are Tower2BatchedSpriteTiles, Tower3BatchedSpriteTiles and Tower4And5BatchedSpriteTiles - the tiles whose pictures the tower draws as one batch)")
 DOORS_DE = ("alle 40 Durchläufe ermittelt er Eingang und Ausgang für die Kartendrehung (computeBuildingEntranceFlagsForOrientations); "
             "solange diese Merker gesetzt sind, zeigt er die Türbilder 0x51 (Ausgang) und 0x5a (Eingang); solange das globale Feld "
-            "field34_0x18e074 gesetzt ist, löscht er auf seinen Feldern Bit 0x10 der MiscDisplayLayer und setzt es wieder auf den Feldern aus "
-            "Tabelle %s je Kartendrehung (Bedeutung nicht gelesen)")
+            "field34_0x18e074 (OpenSHC: miscDisplayLayersRebuilt) gesetzt ist, löscht er auf seinen Feldern Bit 0x10 der MiscDisplayLayer und setzt es wieder auf den Feldern aus "
+            "Tabelle %s je Kartendrehung (OpenSHC: Bit 0x10 heißt MD_BATCHED_SPRITES, die Tabellen Tower2BatchedSpriteTiles, Tower3BatchedSpriteTiles und Tower4And5BatchedSpriteTiles – die Felder, deren Bilder der Turm in einem Zug zeichnet)")
 NOTES["Look out Tower"] = (
     "UpdateTower1 @ 00418c80 (C:1773-1879): " + TOWER_EN + "; " + ONTOP_EN + " (3x3); roof picture 0x7c, or 0x7e while units stood on the "
     "tower at the last check (hasUnitsOntop, C:1873-1875).",

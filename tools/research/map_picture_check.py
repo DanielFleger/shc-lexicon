@@ -61,11 +61,10 @@ def main(game):
             de = "das bestätigte Kartenbild zeigt das Gebäude in Betrieb: visuallyActiveSpriteIDOffsets[%d] = %d (updateBuildingGraphicsLayer Zeilen 216-231, 261-266); das Startbild des Codes zeigt es untätig" % (bt, act + 1)
         elif d == WORKSHOP_SHIFT:
             en = ("the confirmed map picture (+%d) shows the same workshop in another picture set (by eye: from the other side; the code does not say so) - %d = 4 x 8 x 4 fits the variation-8 branch of "
-                  "updateBuildingGraphicsLayer (lines 253-270); which variation a placed workshop gets was not read. In use it draws "
+                  "updateBuildingGraphicsLayer (lines 253-270); which variation a placed workshop gets depends on the walls along it: every 256 ticks it checks its four sides for wall tiles (not stairs or stockpile) - a side fully against a wall gives that direction, two such sides the corner between them, none gives 8, the normal set (determineBuildingPlacementRotation @ 004fa000, called from each workshop's update, OpenSHC UpdateArmorersWorkshop.cpp lines 39-44). In use it draws "
                   "visuallyActiveSpriteIDOffsets[%d] = %d (roof off, worker visible)" % (d, d, bt, active[bt]))
             de = ("das bestätigte Kartenbild (+%d) zeigt dieselbe Werkstatt in einem anderen Bildsatz (nach Augenschein von der anderen Seite; der Code sagt das nicht) - %d = 4 x 8 x 4 passt zum Zweig "
-                  "Variante 8 von updateBuildingGraphicsLayer (Zeilen 253-270); welche Variante eine gesetzte Werkstatt bekommt, ist "
-                  "nicht gelesen. In Betrieb zeichnet sie visuallyActiveSpriteIDOffsets[%d] = %d (Dach ab, Arbeiter sichtbar)" % (d, d, bt, active[bt]))
+                  "Variante 8 von updateBuildingGraphicsLayer (Zeilen 253-270); welche Variante eine gesetzte Werkstatt bekommt, hängt an den Mauern neben ihr: Alle 256 Takte prüft sie ihre vier Seiten auf Mauerfelder (keine Treppen und kein Lager) – liegt eine Seite ganz an einer Mauer, gibt das diese Richtung, bei zwei solchen Seiten die Ecke dazwischen, ohne Mauer 8, den normalen Satz (determineBuildingPlacementRotation @ 004fa000, aufgerufen aus dem Ablauf jeder Werkstatt, OpenSHC UpdateArmorersWorkshop.cpp Zeilen 39-44). In Betrieb zeichnet sie visuallyActiveSpriteIDOffsets[%d] = %d (Dach ab, Arbeiter sichtbar)" % (d, d, bt, active[bt]))
         elif name == "Garden" and d in variants["gardenVariations"]:
             k = variants["gardenVariations"].index(d)
             en = "the confirmed map picture is garden variant %d (gardenVariations[%d] = %d, setupBuildingData lines 67-70)" % (k + 1, k, d)
@@ -78,12 +77,14 @@ def main(game):
             en = "the ditch has 8 pictures (pitch_ditches #0-#7); the code starts at #0, Daniel chose #3 on 05.09.2026 (VillageStudio)"
             de = "der Graben hat 8 Bilder (pitch_ditches #0-#7); der Code beginnt bei #0, Daniel hat am 05.09.2026 #3 gewählt (VillageStudio)"
         elif s.get("bt_name") in ("BT_GATEHOUSESMALL", "BT_GATEHOUSELARGE"):
-            en = ("a gatehouse draws one of its own picture sets per passage direction and gate state (gfxOffset2 / gfxOffset3 / "
-                  "gfxOffset, updateBuildingGraphicsLayer lines 134-162); the table's start picture is #%d, the confirmed one (#%d) is "
-                  "the north-south passage Daniel corrected on 05.09.2026; which state each set shows was not read" % (code["start"], conf["start"]))
-            de = ("ein Torhaus zeichnet je Durchfahrtsrichtung und Torzustand eigene Bildsätze (gfxOffset2 / gfxOffset3 / gfxOffset, "
-                  "updateBuildingGraphicsLayer Zeilen 134-162); das Startbild der Tabelle ist #%d, das bestätigte (#%d) ist die "
-                  "Nord-Süd-Durchfahrt, die Daniel am 05.09.2026 berichtigt hat; welchen Zustand jeder Satz zeigt, ist nicht gelesen" % (code["start"], conf["start"]))
+            en = ("a gatehouse draws one of four picture sets - by passage direction (its variation; with the map turned east or west the two swap) "
+                  "and by view: spriteID / gfxOffset2 in the normal view, gfxOffset / gfxOffset3 while the player has the buildings lowered "
+                  "(isViewFullyRaised 0; updateBuildingGraphicsLayer @ 00506370, OpenSHC lines 26-32 and 119-145); the table's start picture is #%d, the confirmed one (#%d) is "
+                  "the north-south passage Daniel corrected on 05.09.2026" % (code["start"], conf["start"]))
+            de = ("ein Torhaus zeichnet einen von vier Bildsätzen – nach Durchfahrtsrichtung (seine Variante; bei Kartendrehung nach Ost oder West tauschen die beiden) "
+                  "und nach Ansicht: spriteID / gfxOffset2 in der normalen Ansicht, gfxOffset / gfxOffset3, solange der Spieler die Gebäude abgesenkt hat "
+                  "(isViewFullyRaised 0; updateBuildingGraphicsLayer @ 00506370, OpenSHC Zeilen 26-32 und 119-145); das Startbild der Tabelle ist #%d, das bestätigte (#%d) ist die "
+                  "Nord-Süd-Durchfahrt, die Daniel am 05.09.2026 berichtigt hat" % (code["start"], conf["start"]))
         elif name == "Shrine":
             en = "the confirmed picture #1056 is statue variant 2 by the code (statueVariations, getSpriteID @ 00409f50); the page uses the code's shrine #%d" % code["start"]
             de = "das bestätigte Bild #1056 ist laut Code Statuen-Fassung 2 (statueVariations, getSpriteID @ 00409f50); die Seite nimmt den Schrein des Codes #%d" % code["start"]

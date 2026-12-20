@@ -108,8 +108,8 @@
    "code": "checkBuildingCanBePlacedHere @ 005037b0 lines 783-786"
   },
   {
-   "en": "Olive trees, date palms, coconut palms and cherry palms (tree kinds 1-4; the names follow the order of the editor buttons - which button carries which name was not read) and kind 15 block building for a human; the computer may build over them in a skirmish (not in the campaign). Desert shrubs (kinds 5-14 and 16-19) do not block.",
-   "de": "Olivenbäume, Dattelpalmen, Kokospalmen und Kirschpalmen (Baumarten 1-4; die Namen folgen der Reihenfolge der Editor-Knöpfe - welcher Knopf welchen Namen trägt, ist nicht gelesen) und Art 15 versperren dem Menschen den Bau; der Computer darf im Gefecht darüber bauen (nicht in der Kampagne). Wüstensträucher (Arten 5-14 und 16-19) versperren nichts.",
+   "en": "Olive trees, date palms, coconut palms and cherry palms (tree kinds 1-4; OpenSHC names them TT_TREE_OLIVE, TT_TREE_DATE, TT_TREE_COCONUT and TT_TREE_CHERRY in this order, and kind 15 TT_TREE_APPLE) and kind 15 block building for a human; the computer may build over them in a skirmish (not in the campaign). Desert shrubs (kinds 5-14 and 16-19) do not block.",
+   "de": "Olivenbäume, Dattelpalmen, Kokospalmen und Kirschpalmen (Baumarten 1-4; OpenSHC nennt sie in dieser Reihenfolge TT_TREE_OLIVE, TT_TREE_DATE, TT_TREE_COCONUT und TT_TREE_CHERRY, und Art 15 TT_TREE_APPLE) und Art 15 versperren dem Menschen den Bau; der Computer darf im Gefecht darüber bauen (nicht in der Kampagne). Wüstensträucher (Arten 5-14 und 16-19) versperren nichts.",
    "code": "isBuildingPlacementAllowedAtTile @ 004f9a60 lines 142-171; names cr.tex 8/169-173; mapUITreeTypeToLogicalTreeType @ 004f1a60 (0x28-0x2b -> 1-4, 0x82-0x8b -> 5-14, 0x99-0x9c -> 16-19)"
   },
   {

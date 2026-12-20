@@ -115,7 +115,7 @@
   }
  ],
  "anim_gm1": null,
- "note": "Code: decompiled_castle.c (C:). UpdateBarracks @ 00411480 (C:39-73): adds itself to the buildings an AI can attack (addBuildingToTargetableBuildings) and adds 10 to the owner's counter someCount04 (meaning not read); outside game mode GM_SOLITARY it waves the owner's flag (table field177). Recruiting is not part of this function.",
+ "note": "Code: decompiled_castle.c (C:). UpdateBarracks @ 00411480 (C:39-73): adds itself to the buildings an AI can attack (addBuildingToTargetableBuildings) and adds 10 to the owner's counter someCount04 (no reader found by name: the export has only these three writers - barracks, mercenary post, outpost - and OpenSHC also only resets it); outside game mode GM_SOLITARY it waves the owner's flag (table field177). Recruiting is not part of this function.",
  "production": [],
  "liga_delivery": [],
  "blocks": [],

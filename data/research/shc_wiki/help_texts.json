@@ -1617,7 +1617,7 @@
     "Arabischer Bogen",
     "Diese Einheiten ähneln ihren europäischen Pendants und sind billig anzuheuern. Arabische Einheiten können vom Söldnerposten aus angeheuert werden."
    ],
-   "source": "help/crusader_help.hlp section chimp70_Arabian_Bow.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - how the game opens it: not read)"
+   "source": "help/crusader_help.hlp section chimp70_Arabian_Bow.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - the unit panel looks up the help file by unit type in this array (MenuView_BuildingAndStatusMenu_Prepare @ 00446c00, OpenSHC lines 235-239); for types 70 and above it reads past the end into the video list (ChimpBikArray: empty, then .bik names), so no help file opens, and none of the 3668 strings in the export names this section)"
   },
   "71": {
    "section": "chimp71_Slave.hlp",
@@ -1629,7 +1629,7 @@
     "Sklave",
     "Sklaven sind die billigsten Einheiten im Spiel. Sie sind mit einer gezündeten Fackel bewaffnet und können Eure Burg bis auf die Grundmauern reduzieren, wenn sie ihre Verteidigung durchbrechen. Arabische Einheiten können vom Söldnerposten aus angeheuert werden."
    ],
-   "source": "help/crusader_help.hlp section chimp71_Slave.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - how the game opens it: not read)"
+   "source": "help/crusader_help.hlp section chimp71_Slave.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - the unit panel looks up the help file by unit type in this array (MenuView_BuildingAndStatusMenu_Prepare @ 00446c00, OpenSHC lines 235-239); for types 70 and above it reads past the end into the video list (ChimpBikArray: empty, then .bik names), so no help file opens, and none of the 3668 strings in the export names this section)"
   },
   "72": {
    "section": "chimp72_Slinger.hlp",
@@ -1641,7 +1641,7 @@
     "Schleuderschütze",
     "Schleuderschützen sind die billigste Distanzeinheit im Spiel. Diese Einheiten feuern kleine Steine auf ihre Angreifer. Sie richten nur wenig Schaden an und verfügen nur über eine kurze Reichweite. Arabische Einheiten können vom Söldnerposten aus angeheuert werden."
    ],
-   "source": "help/crusader_help.hlp section chimp72_Slinger.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - how the game opens it: not read)"
+   "source": "help/crusader_help.hlp section chimp72_Slinger.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - the unit panel looks up the help file by unit type in this array (MenuView_BuildingAndStatusMenu_Prepare @ 00446c00, OpenSHC lines 235-239); for types 70 and above it reads past the end into the video list (ChimpBikArray: empty, then .bik names), so no help file opens, and none of the 3668 strings in the export names this section)"
   },
   "73": {
    "section": "chimp73_Assassin.hlp",
@@ -1653,7 +1653,7 @@
     "Meuchelmörder",
     "Diese Einheiten können einen Greifhaken verwenden, um einen gegnerischen Wall empor zu klettern, und sind nützlich im Einnehmen gegnerischer Torhäuser. Arabische Einheiten können vom Söldnerposten aus angeheuert werden."
    ],
-   "source": "help/crusader_help.hlp section chimp73_Assassin.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - how the game opens it: not read)"
+   "source": "help/crusader_help.hlp section chimp73_Assassin.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - the unit panel looks up the help file by unit type in this array (MenuView_BuildingAndStatusMenu_Prepare @ 00446c00, OpenSHC lines 235-239); for types 70 and above it reads past the end into the video list (ChimpBikArray: empty, then .bik names), so no help file opens, and none of the 3668 strings in the export names this section)"
   },
   "74": {
    "section": "chimp74_Horse_Archer.hlp",
@@ -1665,7 +1665,7 @@
     "Berittener Bogenschütze",
     "Diese schnellen berittenen Bogenschützen sind den Europäern ein großer Dorn im Auge. Da sie feuern können, während sie in Bewegung sind, können sie den Gegner leicht umzingeln. Arabische Einheiten können vom Söldnerposten aus angeheuert werden."
    ],
-   "source": "help/crusader_help.hlp section chimp74_Horse_Archer.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - how the game opens it: not read)"
+   "source": "help/crusader_help.hlp section chimp74_Horse_Archer.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - the unit panel looks up the help file by unit type in this array (MenuView_BuildingAndStatusMenu_Prepare @ 00446c00, OpenSHC lines 235-239); for types 70 and above it reads past the end into the video list (ChimpBikArray: empty, then .bik names), so no help file opens, and none of the 3668 strings in the export names this section)"
   },
   "75": {
    "section": "chimp75_Arabian_Swordman.hlp",
@@ -1677,7 +1677,7 @@
     "Arabischer Schwertkämpfer",
     "Da diese Einheiten nicht so gut gerüstet sind wie ihre europäischen Pendants, sind sie ein wenig schneller. Arabische Einheiten können vom Söldnerposten aus angeheuert werden."
    ],
-   "source": "help/crusader_help.hlp section chimp75_Arabian_Swordman.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - how the game opens it: not read)"
+   "source": "help/crusader_help.hlp section chimp75_Arabian_Swordman.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - the unit panel looks up the help file by unit type in this array (MenuView_BuildingAndStatusMenu_Prepare @ 00446c00, OpenSHC lines 235-239); for types 70 and above it reads past the end into the video list (ChimpBikArray: empty, then .bik names), so no help file opens, and none of the 3668 strings in the export names this section)"
   },
   "76": {
    "section": "chimp76_Fire_Thrower.hlp",
@@ -1689,7 +1689,7 @@
     "Feuerwerfer",
     "Diese Einheiten werfen entzündete Granaten mit griechischem Feuer auf den Gegner und fügen sowohl Gebäuden als auch Truppen Schaden zu. Arabische Einheiten können vom Söldnerposten aus angeheuert werden."
    ],
-   "source": "help/crusader_help.hlp section chimp76_Fire_Thrower.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - how the game opens it: not read)"
+   "source": "help/crusader_help.hlp section chimp76_Fire_Thrower.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - the unit panel looks up the help file by unit type in this array (MenuView_BuildingAndStatusMenu_Prepare @ 00446c00, OpenSHC lines 235-239); for types 70 and above it reads past the end into the video list (ChimpBikArray: empty, then .bik names), so no help file opens, and none of the 3668 strings in the export names this section)"
   },
   "77": {
    "section": "chimp77_Fire_Ballista.hlp",
@@ -1701,7 +1701,7 @@
     "Feuerballiste",
     "Die arabische Feuerballiste ähnelt der europäischen befestigten Balliste. Sie sind außerordentlich genau und hervorragend im Angriff gegen feindliche Einheiten, da sie mit einem Schuss gleich mehrere Einheiten ausschalten können. Die brennenden Speere, die sie feuern, können auch die wirtschaftlichen Gebäude des Feindes zerstören, richten jedoch keinen Schaden an Verteidigungsstrukturen an."
    ],
-   "source": "help/crusader_help.hlp section chimp77_Fire_Ballista.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - how the game opens it: not read)"
+   "source": "help/crusader_help.hlp section chimp77_Fire_Ballista.hlp (number from the section name; DAT_ChimpHelpArray ends at 69 - the unit panel looks up the help file by unit type in this array (MenuView_BuildingAndStatusMenu_Prepare @ 00446c00, OpenSHC lines 235-239); for types 70 and above it reads past the end into the video list (ChimpBikArray: empty, then .bik names), so no help file opens, and none of the 3668 strings in the export names this section)"
   }
  }
 }

@@ -29,6 +29,26 @@ LABELS = [
     ("DAT_UNIT_CLIMB", "counts as climbing for path finding (unitCanClimb)", "zählt als kletternd für die Wegsuche (unitCanClimb)", None, None),
     ("DAT_NotBlessableUnits", "cannot be blessed (1 = yes)", "kann nicht gesegnet werden (1 = ja)", None, None),
     ("DAT_UNIT_MOVABLE", "takes group move and attack orders", "nimmt Gruppen-Lauf- und Angriffsbefehle an", None, None),
+    # the eight tables below were "further code tables (meaning not read)" until 20.12.2026; meanings from OpenSHC, each checked in
+    # the Ghidra export (Daniel 20.12.2026: "alle luecken einfuellen ... namen und erklaerungen einfach als zweite quelle nehmen")
+    ("DAT_SPRITE_ID", "picture set of the unit (copied into the unit as its sprite, setUnitValues line 18)",
+     "Bildsatz der Einheit (wird als ihr Sprite in die Einheit kopiert, setUnitValues Zeile 18)", None, None),
+    ("DAT_GRAPHIC_SIZE", "drawing size class 1-4 (the renderer treats 3 and 4 as large)",
+     "Zeichengröße 1-4 (der Zeichner behandelt 3 und 4 als groß)", None, None),
+    ("DAT_COMPUTER_MANAGED", "counts every tick towards the player's working people (currentPopulation_2; the workforce = this minus the free peasants, computePopulationStatistics @ 0045af30 line 39; 1 = yes: peasants and workers)",
+     "zählt in jedem Takt zu den arbeitenden Leuten des Spielers (currentPopulation_2; Arbeitskräfte = dieser Wert minus die freien Bauern, computePopulationStatistics @ 0045af30 Zeile 39; 1 = ja: Bauern und Arbeiter)", None, None),
+    ("DAT_COMPUTER_CONTROLLED", "bound to a workplace: if it is switched off or gone, the unit turns back into a peasant (1 = yes)",
+     "an einen Arbeitsplatz gebunden: ist der abgeschaltet oder weg, wird die Einheit wieder Bauer (1 = ja)", None, None),
+    ("DAT_SomeUnitStatMatrix4", "moat mark: a computer player sends only units with it to dig (never archers or crossbowmen), and a unit with it standing on a dig tile does not stop the digging, for every player (1 = yes, see part 13: OpenSHC)",
+     "Graben-Marke: Ein Computerspieler schickt nur Einheiten mit ihr zum Ausheben (nie Bogen- oder Armbrustschützen), und eine Einheit mit ihr auf einem Grabfeld hält das Ausheben nicht auf, für jeden Spieler (1 = ja, siehe Teil 13: OpenSHC)", None, None),
+    ("field65_0x7634", "large unit, takes up the tiles around it (OpenSHC isLargeUnit; 1 = yes)",
+     "große Einheit, belegt die Felder um sich herum (OpenSHC isLargeUnit; 1 = ja)", None, None),
+    ("field66_0x7774", "animal or townsfolk mark: no harm in a killing pit, special melee rules (OpenSHC isStalked; 1 = yes)",
+     "Tier- oder Stadtvolk-Marke: kein Schaden im Mörderloch, eigene Nahkampf-Regeln (OpenSHC isStalked; 1 = ja)",
+     "meleeImmunity", lambda v: int(bool(v))),
+    ("DAT_SomeUnitStatMatrix5", "lord, lady and jester skip it when they walk to one of their own units (1 = skipped)",
+     "Burgherr, Burgfräulein und Barde übergehen sie, wenn sie zu einer eigenen Einheit gehen (1 = übergangen)",
+     "jesterUnfriendly", lambda v: int(bool(v))),
 ]
 NAMED_BY_REBALANCER = {"DAT_SomeUnitStatMatrix5": "jesterUnfriendly", "field66_0x7774": "meleeImmunity"}
 SIEGE = {39, 40, 41, 58, 59, 60, 61, 77}  # source: processEntityDamageToUnit @ 00531920 bVar8 types (checker 06.12.2026)
@@ -42,21 +62,21 @@ _WARN_EN = "at most every 30 seconds of real time"  # time: UpdateAssassin @ 005
 _WARN_DE = "höchstens alle 30 Sekunden echter Zeit"  # time: UpdateAssassin @ 005744d0 line 625, 30000 < timeGetTime() difference in ms
 _DIG = ("digs and fills moats: each full dig animation adds 1 to the tile's progress, at 4 the tile is dug out (height 0, moat "
         "bit 0x40000000); filling takes 1 off per animation, at 0 the tile is land again (height 8). It stops when another unit "
-        "stands on the tile. How long one dig animation takes was not read. Team-Liga: the fix o_fix_moat_digging_unit_disappearing "
-        "is loaded (ucp3.log 30.11.2026; what it changes was not read)",
+        "stands on the tile, unless that unit has the moat mark (see the unit tables). One dig animation (table digMoat, 16 steps x 4 ticks) lasts 64 ticks, for the pikeman 60 (pikemanDigMoat, 15 steps), so 4 of them dig out a tile; filling (the animation labelled Dig in this lexicon) takes 64 ticks per step of progress, 48 for spearman and slave, 60 for the pikeman (advanceMoatDigProgress / removeMoat branches of the six Update functions, OpenSHC; tables in data_dump.txt at 0x1dd0 and 0x1238). Team-Liga: the fix o_fix_moat_digging_unit_disappearing "
+        "is loaded (ucp3.log 30.11.2026; what it changes: each tick the game checks the units whose slot number modulo 16 equals a random remainder, and a unit on a tile with no path connection and without the tile bit L_MOAT, whose move flag is not 1, on a tile without a building or with a normal building that is no gatehouse and no drawbridge, not already disappearing, at least 1000 ticks old and no siege tower, disappears - the lord is set back on his way to the keep instead (updateUnits, OpenSHC; STUR_MIN_AGE_TICKS); the fix hooks the move-flag check at 0x57953b and lets a unit in state 125 through as if the flag were 1 - state 125 is filling a moat (OpenSHC US_FILL_MOAT; the export calls it US_DIG), so a unit filling a moat is never removed there, while a digging unit (state 124) is not covered (o_fix_moat_digging_unit_disappearing.lua, ucp2-legacy 2.15.1, read 20.12.2026))",
         "hebt Gräben aus und schüttet sie zu: jeder volle Grab-Durchgang zählt 1 auf den Fortschritt des Felds, bei 4 ist das Feld "
         "ausgehoben (Höhe 0, Graben-Bit 0x40000000); Zuschütten nimmt je Durchgang 1 weg, bei 0 ist das Feld wieder Land (Höhe 8). "
-        "Steht eine andere Einheit auf dem Feld, bricht sie ab. Wie lange ein Grab-Durchgang dauert, ist nicht gelesen. Team-Liga: "
-        "der Fix o_fix_moat_digging_unit_disappearing ist geladen (ucp3.log 30.11.2026; was er ändert, ist nicht gelesen)")
+        "Steht eine andere Einheit auf dem Feld, bricht sie ab, außer diese Einheit hat die Graben-Marke (siehe die Einheiten-Tabellen). Ein Grab-Durchgang (Tabelle digMoat, 16 Schritte x 4 Takte) dauert 64 Takte, beim Pikenier 60 (pikemanDigMoat, 15 Schritte); 4 davon heben ein Feld aus. Zuschütten (die Animation, die in diesem Lexikon „Dig“ heißt) braucht 64 Takte je Fortschritt, bei Lanzenträger und Sklave 48, beim Pikenier 60 (Zweige advanceMoatDigProgress / removeMoat der sechs Update-Funktionen, OpenSHC; Tabellen in data_dump.txt bei 0x1dd0 und 0x1238). Team-Liga: "
+        "der Fix o_fix_moat_digging_unit_disappearing ist geladen (ucp3.log 30.11.2026; was er ändert: Das Spiel prüft je Takt die Einheiten, deren Platznummer modulo 16 einen zufälligen Rest trifft, und eine Einheit auf einem Feld ohne Wegverbindung und ohne das Feld-Bit L_MOAT, deren Bewegungs-Marke nicht 1 ist, auf einem Feld ohne Gebäude oder mit einem gewöhnlichen Gebäude, das weder Torhaus noch Zugbrücke ist, die nicht schon verschwindet, mindestens 1000 Takte alt und kein Belagerungsturm ist, verschwindet – der Burgherr wird stattdessen wieder auf den Weg zum Bergfried gesetzt (updateUnits, OpenSHC; STUR_MIN_AGE_TICKS); der Fix hängt sich bei 0x57953b in die Prüfung der Bewegungs-Marke und lässt eine Einheit im Zustand 125 durch, als stünde die Marke auf 1 – Zustand 125 ist das Zuschütten eines Grabens (OpenSHC US_FILL_MOAT; der Export nennt ihn US_DIG), eine zuschüttende Einheit wird dort also nie entfernt, eine grabende (Zustand 124) deckt er nicht ab (o_fix_moat_digging_unit_disappearing.lua, ucp2-legacy 2.15.1, gelesen 20.12.2026))")
 _SRC_DIG = ("advanceMoatDigProgress @ 00500500 lines 13-27, removeMoat @ 005113f0 lines 12-32, called from %s; advanceMoatDigProgress is called only by these 6 (6 calls in "
             "the exe, counted 17.12.2026), removeMoat also by ClickDestroy at 0x48276f, the player's delete")
 _PITCH_ORDER = ("lights pitch ditches on the player's order: the group order to light pitch goes only to Archers and Arabian bows "
-                "of the group (whether a brazier is needed for it was not read). The game's own lighting: in a skirmish only an "
+                "of the group (a brazier is needed: only when one is near does the archer shoot the pitch-lighting arrow, otherwise an ordinary arrow that lights nothing - UpdateCrusaderArcher @ 0055a800 lines 456-507, isBrazierNearby). The game's own lighting: in a skirmish only an "
                 "AI's Arabian bow that stands near a brazier and whose target stands on the pitch ditch (base game); the "
                 "automatic search for the nearest archer within about 50 tiles runs only outside skirmish, multiplayer, editor "
                 "and Siege That",
                 "zündet auf Befehl des Spielers Pechgräben an: der Gruppenbefehl, Pech anzuzünden, geht nur an Bogenschützen und "
-                "arabische Bogenschützen der Gruppe (ob dafür eine Kohlenpfanne nötig ist, ist nicht gelesen). Von selbst zündet "
+                "arabische Bogenschützen der Gruppe (eine Kohlenpfanne ist nötig: Nur wenn eine in der Nähe steht, schießt der Bogenschütze den Pech-Pfeil, sonst einen gewöhnlichen Pfeil, der nichts anzündet – UpdateCrusaderArcher @ 0055a800 Zeilen 456-507, isBrazierNearby). Von selbst zündet "
                 "im Gefecht nur ein arabischer Bogenschütze einer KI, der nahe an einer Kohlenpfanne steht und dessen Ziel auf dem "
                 "Pechgraben steht (Grundspiel); die automatische Suche nach dem nächsten Bogenschützen in etwa 50 Feldern läuft "
                 "nur außerhalb von Gefecht, Mehrspieler, Editor und Siege That")
@@ -80,9 +100,9 @@ SPECIALS = {
     71: [_DIG + (_SRC_DIG % "UpdateSlave @ 00571c00 lines 278, 355",)],
     70: [_PITCH_ORDER + (_SRC_PITCH,),
          ("near a brazier it shoots a different missile kind: 0x5b instead of the normal arrow, 0x5d when lighting pitch "
-          "(the code gives these kinds no name; that they burn was not read)",
+          "(OpenSHC names them ET_FIRE_ARROW and ET_FIRE_ARROW_LIGHT_PITCH; both fly as an ordinary arrow marked as burning - spawnProjectileEntity sets the burning flag and rng_2 = 1 or 2, OpenSHC spawnProjectileEntity.cpp lines 118-141)",
           "nahe an einer Kohlenpfanne schießt er eine andere Geschossart: 0x5b statt des normalen Pfeils, 0x5d beim Pech-Anzünden "
-          "(der Code gibt diesen Arten keinen Namen; dass sie brennen, ist nicht gelesen)",
+          "(OpenSHC nennt sie ET_FIRE_ARROW und ET_FIRE_ARROW_LIGHT_PITCH; beide fliegen als gewöhnlicher Pfeil mit Brand-Marke – spawnProjectileEntity setzt die Brand-Kennung und rng_2 = 1 oder 2, OpenSHC spawnProjectileEntity.cpp Zeilen 118-141)",
           "UpdateArabianArcher @ 00570400 lines 389-402")],
     73: [("climbs walls with a hook: throws it (three throw animations: height difference below 70, below 160, above), climbs "
            "until it has done (height difference - 35) climbing steps, then walks on along the top. The owner of the wall hears a "
@@ -356,17 +376,15 @@ def points(liga_path, h):
             + "<p>%s</p>%s" % (ui(
                 "Range against units: a shooter reaches a unit when the flat distance in tiles is within its range "
                 "(dx² + dy² ≤ range²) - standing higher does not reach further. Height counts for the free flight path "
-                "(computeLineOfSightDistance @ 00402e20, not read here), for a value the code sets when the two stand more than 70 "
-                "height units apart (jugglerCount, lines 156-164; what it changes is not read) and for the damage above. Units "
+                "(computeLineOfSightDistance @ 00402e20, see part 13: Sight, the line-of-sight check), for a value the code sets when the two stand more than 70 "
+                "height units apart (jugglerCount = the aim height: it picks whether the shooter's aim-up, level or aim-down pictures play, see the shooters' animations) and for the damage above. Units "
                 "without an entry of their own (%s, %s) take the archer's range in the base game; the Team-Liga gives them their "
-                "own. Shots at buildings, walls and the ground are checked elsewhere (not read here)." % (names(70)[0], names(74)[0]),
+                "own. Shots at buildings, walls and the ground: see part 13, Shots (where they land, whom they hit)." % (names(70)[0], names(74)[0]),
                 "Reichweite gegen Einheiten: ein Schütze erreicht eine Einheit, wenn der Abstand in Feldern auf ebener Karte in "
                 "seiner Reichweite liegt (dx² + dy² ≤ Reichweite²) - wer höher steht, schießt nicht weiter. Die Höhe "
-                "zählt für die freie Flugbahn (computeLineOfSightDistance @ 00402e20, hier nicht gelesen), für einen Wert, den "
-                "der Code setzt, wenn beide mehr als 70 Höheneinheiten auseinander stehen (jugglerCount, Zeilen 156-164; was er "
-                "bewirkt, ist nicht gelesen), und für den Schaden oben. Einheiten ohne eigenen Eintrag (%s, %s) nehmen im "
-                "Grundspiel die Reichweite des Bogenschützen; die Team-Liga gibt ihnen eigene. Schüsse auf Gebäude, Mauern "
-                "und Boden prüft anderer Code (hier nicht gelesen)." % (names(70)[1], names(74)[1])),
+                "zählt für die freie Flugbahn (computeLineOfSightDistance @ 00402e20, siehe Teil 13: Sicht, die Sichtlinien-Prüfung), für einen Wert, den "
+                "der Code setzt, wenn beide mehr als 70 Höheneinheiten auseinander stehen (jugglerCount = die Zielhöhe: Sie wählt, ob der Schütze die Bilder für nach oben, gerade oder nach unten zielen zeigt, siehe die Animationen der Schützen), und für den Schaden oben. Einheiten ohne eigenen Eintrag (%s, %s) nehmen im "
+                "Grundspiel die Reichweite des Bogenschützen; die Team-Liga gibt ihnen eigene. Schüsse auf Gebäude, Mauern und Boden: siehe Teil 13, Schüsse (wo sie landen, wen sie treffen)." % (names(70)[1], names(74)[1])),
                 src("acquireShootTarget @ 0054b0d0 lines 55-127, 156-164, 305; Liga: rebalancer templates.lua range_split_asm1")))})
     # how fast units walk on which ground (stage D; calculateUnitMovementSpeed @ 0052f7e0, read 06.12.2026 and held against the
     # measured walking model src/selfaware/services/laufmodell.py, docs/plans/alt_20261104/Wissensregister.md L190, Wissensregister S120 / S129)
@@ -406,15 +424,15 @@ def points(liga_path, h):
                "gemessen: jede 8. Bewegung, Wissensregister S120)."),
             ui("Uphill: the unit's climb height follows the ground in steps, each step up adds to the speed level (table). The run-up "
                "value counts down by one per step (updateUnits lines 556-562); while it is not 0 a knight does not run (UpdateKnight "
-               "@ 00562aa0 lines 166-177; the same check stands in the move step of spearmen, macemen, monks, laddermen, archers, Arabian archers and slingers, and tunnelers and woodcutters test it too - movementRunUpTime searched in all functions 17.12.2026). Downhill adds nothing, but going down 1-3 "
+               "@ 00562aa0 lines 166-177; the same check stands in the move step of spearmen, macemen, monks, laddermen, archers, Arabian archers and slingers, and tunnelers and woodcutters test it too - movementRunUpTime searched in all functions 17.12.2026; Team-Liga: for spearmen, macemen, slingers and slaves whose table entry says run, the running-units hook jumps past this check). Downhill adds nothing, but going down 1-3 "
                "keeps the previous value and water or mud surcharges are added on top of it (lines 107, 156-191). Tiles with "
-               "LogicLayer bit 0x800000 skip the height rule and the group speed (lines 54, 152-154; meaning of the bit not read).",
+               "LogicLayer bit 0x800000 skip the height rule and the group speed (lines 54, 152-154; the bit is L_CLIMBABLE, the tile of a placed ladder, see part 13).",
                "Bergauf: die Steighöhe der Einheit folgt dem Boden in Stufen, jede Stufe nach oben erhöht die Tempostufe "
                "(Tabelle). Der Anlauf-Wert zählt je Schritt um eins herunter (updateUnits Zeilen 556-562); solange er nicht 0 ist, "
-               "rennt ein Ritter nicht (UpdateKnight @ 00562aa0 Zeilen 166-177; dieselbe Prüfung steht im Laufschritt von Lanzenträgern, Streitkolbenkämpfern, Mönchen, Leiterträgern, Bogenschützen, arabischen Bogenschützen und Schleuderschützen, auch Tunnelbauer und Holzfäller fragen sie ab - movementRunUpTime in allen Funktionen gesucht 17.12.2026). "
+               "rennt ein Ritter nicht (UpdateKnight @ 00562aa0 Zeilen 166-177; dieselbe Prüfung steht im Laufschritt von Lanzenträgern, Streitkolbenkämpfern, Mönchen, Leiterträgern, Bogenschützen, arabischen Bogenschützen und Schleuderschützen, auch Tunnelbauer und Holzfäller fragen sie ab - movementRunUpTime in allen Funktionen gesucht 17.12.2026; Team-Liga: bei Lanzenträgern, Streitkolbenkämpfern, Schleuderschützen und Sklaven, deren Tabellen-Eintrag rennen sagt, springt der running-units-Haken an dieser Prüfung vorbei). "
                "Bergab kommt nichts dazu, aber 1-3 abwärts behält den vorigen Wert, und Aufschläge für Wasser oder "
                "Schlamm kommen obendrauf (Zeilen 107, 156-191). Felder mit LogicLayer-Bit 0x800000 überspringen die Höhenregel "
-               "und das Gruppentempo (Zeilen 54, 152-154; Bedeutung des Bits nicht gelesen)."),
+               "und das Gruppentempo (Zeilen 54, 152-154; das Bit ist L_CLIMBABLE, das Feld einer angelegten Leiter, siehe Teil 13)."),
             ui("Water (LogicLayer 0x20000000, unless the MacroLayer says 1 there, or a dug moat 0x40000000): +3, then +4, from the "
                "third update +6. After leaving water or mud, +3 lasts until the wetness is gone (it drops by 8 per update). Bit "
                "0x200000 (mud by Wissensregister S129): +2 (lines 156-191).",
@@ -466,13 +484,12 @@ def points(liga_path, h):
         "<h4>%s</h4>%s%s" % (
             ui("Damage that does not come from units: fire and traps", "Schaden, der nicht von Einheiten kommt: Feuer und Fallen"),
             ui("Fire on a tile hurts every unit on that tile at every game tick (table below) - half only for fire a fire thrower "
-               "laid and the fire spreading from it (fireIntensity 1); not on tiles with LogicLayer bits 0xba7001b1 (meaning not "
-               "read). A unit that burns to death becomes a Burning Person (siege engines too), animals a burning animal; the lord "
+               "laid and the fire spreading from it (fireIntensity 1); not on tiles with LogicLayer bits 0xba7001b1 (OpenSHC names: L_SEA, L_BORDER, L_BORDER_EDGE, L_ROCKY, L_WALL_OR_GATEHOUSE, L_RIVER, L_FORD, L_CRENEL_MERLON, L_FARM_FIELD_HOP, L_FARM_FIELD_DAIRY, L_KEEP_NON_MANOR_HOUSE, L_MARSH, L_OIL). A unit that burns to death becomes a Burning Person (siege engines too), animals a burning animal; the lord "
                "dies in his own way (processFireDamageToUnit @ 00532460 lines 21-91; UpdateFirethrowEntity @ 00405b70 line 18; "
                "UpdateFireEntity @ 00405680 lines 215-221, every tick through updateEntities from processGameTick line 136).",
                "Feuer auf einem Feld schadet jeder Einheit auf diesem Feld bei jedem Spieltakt (Tabelle unten) - die Hälfte nur bei "
                "Feuer, das ein Feuerwerfer gelegt hat, und dem, was davon weiterbrennt (fireIntensity 1); nicht auf Feldern mit "
-               "LogicLayer-Bits 0xba7001b1 (Bedeutung nicht gelesen). Wer verbrennt, wird zur Brennenden Person (auch "
+               "LogicLayer-Bits 0xba7001b1 (OpenSHC-Namen: L_SEA, L_BORDER, L_BORDER_EDGE, L_ROCKY, L_WALL_OR_GATEHOUSE, L_RIVER, L_FORD, L_CRENEL_MERLON, L_FARM_FIELD_HOP, L_FARM_FIELD_DAIRY, L_KEEP_NON_MANOR_HOUSE, L_MARSH, L_OIL). Wer verbrennt, wird zur Brennenden Person (auch "
                "Belagerungsgeräte), Tiere zum brennenden Tier; der Burgherr stirbt auf eigene Weise (processFireDamageToUnit @ "
                "00532460 Zeilen 21-91; UpdateFirethrowEntity @ 00405b70 Zeile 18; UpdateFireEntity @ 00405680 Zeilen 215-221, "
                "jeden Takt über updateEntities aus processGameTick Zeile 136)."),
@@ -601,40 +618,40 @@ def points(liga_path, h):
                "@ 0049c690 auf; findClosestEnemyByAreaAndRange @ 00537c10 Zeilen 28-38; Liga: castle.dog_trigger_threshold, "
                "units.powerLevel)." % (liga_dog or "-")),
             ui("The order \"Release the dogs.\" (cr.tex 210/1): the cage forgets its 4 dogs and 4 new dogs appear at its corners; "
-               "the old ones keep running. Whether 8 dogs then belong to the cage was not read. A cage without any dog disappears "
+               "the old ones keep running. Then 4 dogs belong to the cage, not 8: it has 4 slots, and the order empties them and fills them with the 4 new dogs (ReleaseDogs2 @ 00466430 lines 21-26; OpenSHC ActionReleaseDogs.cpp), so the old dogs are no longer listed, though they still carry the cage as their workplace; if a spawn fails, fewer than 4 are listed. A cage without any dog disappears "
                "without rubble (ReleaseDogs2 @ 00466430 lines 19-79; UpdateDogCage @ 00420a30 lines 20-54).",
                "Der Knopf „Lasst die Hunde los!“ (cr.tex 210/1): der Zwinger vergisst seine 4 Hunde, und an seinen Ecken erscheinen "
-               "4 neue; die alten laufen weiter. Ob danach 8 Hunde zum Zwinger gehören, ist nicht gelesen. Ein Zwinger ohne Hund "
+               "4 neue; die alten laufen weiter. Danach gehören 4 Hunde zum Zwinger, nicht 8: Er hat 4 Plätze, und der Befehl leert sie und belegt sie mit den 4 neuen Hunden (ReleaseDogs2 @ 00466430 Zeilen 21-26; OpenSHC ActionReleaseDogs.cpp), die alten stehen also in keiner Liste mehr, tragen den Zwinger aber weiter als Arbeitsplatz; misslingt ein Erzeugen, stehen weniger als 4 darin. Ein Zwinger ohne Hund "
                "verschwindet ohne Schutt (ReleaseDogs2 @ 00466430 Zeilen 19-79; UpdateDogCage @ 00420a30 Zeilen 20-54)."),
             ui("Collapsing towers and gatehouses hurt everyone on them: when one is destroyed, every unit on its tiles loses half "
-               "of its full health (Look out Tower: a quarter), the lord too; whoever drops to 0 dies. Units on a wall that loses "
-               "height: not read. Burning Person and burning animals do no damage and light nothing (processDamageToUnitsOnBuilding "
+               "of its full health (Look out Tower: a quarter), the lord too; whoever drops to 0 dies. Units on a wall that loses height: the wall damage code lowers the tile and, once it is down, clears its wall bits and fires on it, but touches no unit standing on it (processDamageToBuilding @ 00516b80, OpenSHC lines 444-465) - the damage itself hurts nobody; what later happens to a unit left on a tile without wall bits is not read. Burning Person and burning animals do no damage and light nothing (processDamageToUnitsOnBuilding "
                "@ 004106d0 lines 30-40, called from processDamageToBuilding @ 00516b80 lines 298, 332, 342-376 and from "
                "processEntityDamageToBuildingCollateral @ 00517790 lines 205, 263, 274; UpdateBurningMan @ 0053bc20, UpdateBurningAnimal1 / 2).",
                "Einstürzende Türme und Torhäuser verletzen alle darauf: wird eines zerstört, verliert jede Einheit auf seinen Feldern "
                "die Hälfte ihrer vollen Lebenspunkte (Wachturm: ein Viertel), auch der Burgherr; wer auf 0 fällt, stirbt. "
-               "Einheiten auf einer Mauer, die an Höhe verliert: nicht gelesen. Brennende Person und brennende Tiere machen keinen "
+               "Einheiten auf einer Mauer, die an Höhe verliert: Der Mauerschaden senkt das Feld und löscht, wenn es unten ist, seine Mauer-Bits und Feuer darauf, fasst aber keine Einheit an, die darauf steht (processDamageToBuilding @ 00516b80, OpenSHC Zeilen 444-465) – der Schaden selbst verletzt niemanden; was danach mit einer Einheit auf einem Feld ohne Mauer-Bits geschieht, ist nicht gelesen. Brennende Person und brennende Tiere machen keinen "
                "Schaden und zünden nichts an (processDamageToUnitsOnBuilding @ 004106d0 Zeilen 30-40, gerufen aus "
                "processDamageToBuilding @ 00516b80 Zeilen 298, 332, 342-376 und aus "
                "processEntityDamageToBuildingCollateral @ 00517790 Zeilen 205, 263, 274; UpdateBurningMan @ 0053bc20, UpdateBurningAnimal1 / 2)."),
             ui("Who fights at all is a switch per kind (DAT_UNIT_CAN_MELEE): without it a unit never starts a melee fight and never "
                "hits back. The Lord has it. The Lady does not; she walks to chapel, church, cathedral and garden, in 4 of 8 throws "
-               "to another unit instead. The Jester has it in the base game and hits enemies next to him; in the Team-Liga not "
-               "(meleeEngage false), and there UpdateJester is replaced, so his Liga walk was not read. The Drunkard has the switch too, Liga meleeEngage false; his update function is not replaced "
+               "to another unit instead (Team-Liga: the healer option hooks that unit search, and while its switch is 1 the Lady and the Lord get the healer's search - see the apothecary; code read, not tried in the game). The Jester has it in the base game and hits enemies next to him; in the Team-Liga not "
+               "(meleeEngage false), and his walk there is the base game's: the 15 changed instructions in UpdateJester are all hooks of the healer option o_healer (ucp2-legacy 2.15.1), and at each of its 7 spots the jester runs the original work and only the apothecary's healer, who borrows the jester's walking code, branches off (o_healer.lua and disassembly of the 7 spots, read 20.12.2026; ebx stays 0 from 0056e1aa on, so the distance check stays 5). The Drunkard has the switch too, Liga meleeEngage false; his update function is not replaced "
                "(UpdateLady @ 00543dc0 lines 77-121; UpdateJester @ 0056e190 lines 81-95, 332-354; Liga: liga_ai.json, "
-               "code_abgleich.json 0056e190).",
+               "code_abgleich.json 0056e190; o_healer.lua).",
                "Wer überhaupt kämpft, ist ein Schalter je Art (DAT_UNIT_CAN_MELEE): ohne ihn beginnt eine Einheit nie einen Nahkampf "
                "und schlägt nie zurück. Der Burgherr hat ihn. Das Burgfräulein nicht; es geht zu Kapelle, Kirche, Kathedrale und "
-               "Garten, in 4 von 8 Würfen stattdessen zu einer anderen Einheit. Der Barde hat ihn im Grundspiel und schlägt Feinde "
-               "neben sich; in der Team-Liga nicht (meleeEngage false), und dort ist UpdateJester ersetzt, sein Weg in der Liga ist "
-               "also nicht gelesen. Der Betrunkene hat den Schalter auch, Liga meleeEngage false; seine Update-Funktion ist nicht ersetzt (UpdateLady @ 00543dc0 Zeilen 77-121; UpdateJester @ 0056e190 Zeilen "
-               "81-95, 332-354; Liga: liga_ai.json, code_abgleich.json 0056e190)."),
+               "Garten, in 4 von 8 Würfen stattdessen zu einer anderen Einheit (Team-Liga: Die Heiler-Option hängt sich in diese Einheiten-Suche, und solange ihr Schalter 1 ist, bekommen Burgfräulein und Burgherr die Suche des Heilers - siehe Apotheke; Code gelesen, im Spiel nicht ausprobiert). Der Barde hat ihn im Grundspiel und schlägt Feinde "
+               "neben sich; in der Team-Liga nicht (meleeEngage false), und sein Weg ist dort der des Grundspiels: Die 15 geänderten Befehle in UpdateJester sind alle Haken der Heiler-Option o_healer (ucp2-legacy 2.15.1), "
+               "und an jeder ihrer 7 Stellen tut der Barde die ursprüngliche Arbeit; nur der Heiler der Apotheke, der den Laufweg des Barden mitbenutzt, zweigt ab "
+               "(o_healer.lua und Disassembly der 7 Stellen, gelesen 20.12.2026; ebx bleibt ab 0056e1aa 0, der Abstand bleibt also 5). Der Betrunkene hat den Schalter auch, Liga meleeEngage false; seine Update-Funktion ist nicht ersetzt (UpdateLady @ 00543dc0 Zeilen 77-121; UpdateJester @ 0056e190 Zeilen "
+               "81-95, 332-354; Liga: liga_ai.json, code_abgleich.json 0056e190; o_healer.lua)."),
             ui("Wild animals: only the lion has the switch, so it bites any unit next to it. It also hunts: a hunger counter of "
                "the whole pack decides - from 10 to under 3,000 deer, rabbits and cows within 25 tiles, from 3,000 other units "
                "within 50 tiles, when a map event or countdown sets the pack's flag within 200; after a bite the counter starts at 0 "
                "and the lion waits 1,000 calls (the counter rises by 1 per pack update and by 1 per idle lion, and jumps from above 7,999 to "
                "4,000: updateLionWolfTribeBehavior @ 0052b110 lines 16-22, UpdateLion lines 355-356). The player hears a warning (General_Warning17.wav) " + _WOLF_EN + " - only when the lion has just struck "
-               "a unit of his (UpdateLion lines 170-191: the attacked unit belongs to the player; whether eating a peasant counts: not read). Camel, deer, rabbit, cow, crow and seagull "
+               "a unit of his (UpdateLion lines 170-191: the attacked unit belongs to the player - only the owner is checked, so his peasants count too). Camel, deer, rabbit, cow, crow and seagull "
                "have no switch (UpdateLion @ 0056b0e0 lines 170-192, 347-388; findClosestAnimalStoreResult lines 31-58; "
                "updateLionWolfTribeBehavior @ 0052b110).",
                "Wilde Tiere: nur der Löwe hat den Schalter, er beißt also jede Einheit neben sich. Außerdem jagt er: ein Hungerzähler "
@@ -642,7 +659,7 @@ def points(liga_path, h):
                "Einheiten in 50 Feldern, wenn ein Kartenereignis oder ein Countdown den Merker des Rudels setzt, in 200; nach einem "
                "Biss beginnt der Zähler bei 0, und der Löwe wartet 1.000 Aufrufe (der Zähler steigt um 1 je Rudel-Durchlauf und um 1 je untätigem Löwen und "
                "springt über 7.999 auf 4.000: updateLionWolfTribeBehavior @ 0052b110 Zeilen 16-22, UpdateLion Zeilen 355-356). Der Spieler hört eine Warnung (General_Warning17.wav) " + _WOLF_DE + " - nur, "
-               "wenn der Löwe gerade eine Einheit von ihm geschlagen hat (UpdateLion Zeilen 170-191: die angegriffene Einheit gehört dem Spieler; ob das Fressen eines Bauern zählt: nicht gelesen). Kamel, "
+               "wenn der Löwe gerade eine Einheit von ihm geschlagen hat (UpdateLion Zeilen 170-191: die angegriffene Einheit gehört dem Spieler – geprüft wird nur der Besitzer, seine Bauern zählen also auch). Kamel, "
                "Hirsch, Hase, Kuh, Krähe und Möwe haben keinen Schalter (UpdateLion @ 0056b0e0 Zeilen 170-192, 347-388; "
                "findClosestAnimalStoreResult Zeilen 31-58; updateLionWolfTribeBehavior @ 0052b110)."),
             ui("Workers who fight back: only %d kinds have the switch (table). All others never hit back: %s; traders and their "
@@ -741,6 +758,15 @@ def points(liga_path, h):
                     rows.append([ui(l_en, l_de), mv(str(val), str(lg[lkey]) if lkey in lg else None)
                                  + ("<br>" + ui(*more) if more else "")
                                  + src("%s; liga_ai.json units[%s].%s" % (where, u["liga_name"], lkey))])
+                elif lkey == "powerLevel" and lkey in lg:
+                    # rebalancer 1.1.3 writes powerLevel only for the names in military_ground_unit_names (constants.lua lines
+                    # 190-211, init.lua lines 807-810); trebuchet and mangonel are not among them (read 20.12.2026; the list has 20 names,
+                    # the power table in the exe itself was not read)
+                    rows.append([ui(l_en, l_de), mv("no slot", str(lg[lkey]), "", "kein Platz")
+                                 + "<br>" + ui("this type is not in the rebalancer's list for the power table, so it never writes the Liga value: it has no effect",
+                                               "diese Art steht nicht in der Liste des Rebalancers für die Stärke-Tabelle, er schreibt den Liga-Wert also nie: er wirkt nicht")
+                                 + src("rebalancer-1.1.3 constants.lua military_ground_unit_names lines 190-211, init.lua lines 807-810; "
+                                       "liga_ai.json units[%s].%s" % (u["liga_name"], lkey))])
                 elif lkey in lg:
                     rows.append([ui(l_en, l_de), mv("in the code, not read here", str(lg[lkey]), "", "im Code, hier nicht gelesen")
                                  + src("liga_ai.json units[%s].%s" % (u["liga_name"], lkey))])
@@ -795,17 +821,18 @@ def points(liga_path, h):
                 rows.append([ui("what he can do", "was er kann"), ui(
                     "builds siege engines (see the chain at the siege engines), mans siege engines, mangonel and tower ballista "
                     "(order UIT_MAN_SIEGE_EQUIPMENT); with a pot from the oil smelter he becomes the engineer with oil (own editor "
-                    "button) - what he does with it: not read on this page yet",
+                    "button) - with it he throws boiling oil (missile ET_BOILING_OIL) at a target tile at picture 7 of his throw and then walks back to the oil smelter for a new pot (UpdateEngineer @ 00564250 lines 775-780; OpenSHC UpdateEngineer.cpp lines 1000-1029)",
                     "baut Belagerungsgeräte (siehe die Kette bei den Belagerungsgeräten), bemannt Belagerungsgeräte, Mange und "
                     "Balliste (Auftrag UIT_MAN_SIEGE_EQUIPMENT); mit einem Topf aus dem Pechkessel wird er zum Baumeister mit Pech "
-                    "(eigener Editor-Knopf) - was er damit macht: auf dieser Seite noch nicht gelesen")
+                    "(eigener Editor-Knopf) - damit wirft er kochendes Öl (Geschoss ET_BOILING_OIL) bei Bild 7 seines Wurfs auf ein Zielfeld und geht danach zum Pechkessel zurück, um einen neuen Topf zu holen (UpdateEngineer @ 00564250 Zeilen 775-780; OpenSHC UpdateEngineer.cpp Zeilen 1000-1029)")
                     + src("UpdateCatapultBuilding @ 0041f3b0 line 95; editor button M_MAPPER_PEOPLE_ENGINEERS_POTS")])
             for s_en, s_de, s_src in SPECIALS.get(t, []):
                 rows.append([ui("special ability", "Sonderfähigkeit"), ui(s_en, s_de) + src(s_src)])
             other = {NAMED_BY_REBALANCER.get(k, k): v for k, v in u["values"].items() if k not in {x[0] for x in LABELS}}
-            rows.append([ui("further code tables (meaning not read; two named after the rebalancer)",
-                            "weitere Code-Tabellen (Bedeutung nicht gelesen; zwei nach dem rebalancer benannt)"),
-                         "<code>%s</code>" % esc(", ".join("%s %s" % (k, v) for k, v in other.items()))])
+            if other:
+                rows.append([ui("further code tables (meaning not read; two named after the rebalancer)",
+                                "weitere Code-Tabellen (Bedeutung nicht gelesen; zwei nach dem rebalancer benannt)"),
+                             "<code>%s</code>" % esc(", ".join("%s %s" % (k, v) for k, v in other.items()))])
             hu = help_u.get(str(t)) or {}
             if hu.get("en"):
                 helpbox = "<details class='helpbox'><summary>%s</summary><p>%s</p>%s</details>" % (
@@ -846,14 +873,13 @@ def points(liga_path, h):
                         "@ 0044fbf0 lines 24-34; player = the unit's owner, e.g. UpdateCrossbowman @ 0055c7b0 lines 32, 44). Default "
                         "table at 0x00ab7e30 in Stronghold Crusader.exe: 0, 1, 3, 4, 2, 6, 5, 7, 8 - player 1 gets palette 2, 2 palette "
                         "3, 3 palette 4, 4 palette 1, 5 palette 6, 6 palette 5, 7 palette 7, 8 palette 8. Game starts and menus set "
-                        "the table back to it; whether the lobby's colour choice writes there: not read.",
+                        "the table back to it, and nothing else writes it apart from a swap of players 1 and 2 at a single-player start and in the map editor (LaunchSinglePlayerGameUnk @ 0042c620, MenuItemActionHandler_MapEditorProperties_MainButtons @ 00443070) - of the 27 export functions that name the table, the others only copy the default table in; no other write was found, so a player's colour follows his slot.",
                         "Spielerfarben: Die Streifen nutzen Palette 2 - mit der Grundtabelle die von Spieler 1. Das Spiel nimmt "
                         "Palette SEC_PlayerSlotUnitColor[Spieler] aus der eigenen Bilddatei der Einheit, vorher sind Spieler 1 und 4 "
                         "vertauscht (renderUnitAnimationUnk @ 0044fbf0 Zeilen 24-34; Spieler = Besitzer der Einheit, z. B. "
                         "UpdateCrossbowman @ 0055c7b0 Zeilen 32, 44). Grundtabelle an 0x00ab7e30 in Stronghold Crusader.exe: 0, 1, "
                         "3, 4, 2, 6, 5, 7, 8 - Spieler 1 bekommt Palette 2, 2 Palette 3, 3 Palette 4, 4 Palette 1, 5 Palette 6, 6 "
-                        "Palette 5, 7 Palette 7, 8 Palette 8. Spielstarts und Menüs setzen die Tabelle darauf zurück; ob die "
-                        "Farbwahl in der Lobby dort schreibt: nicht gelesen.")
+                        "Palette 5, 7 Palette 7, 8 Palette 8. Spielstarts und Menüs setzen die Tabelle darauf zurück, und sonst schreibt nur ein Tausch von Spieler 1 und 2 beim Einzelspieler-Start und im Karteneditor hinein (LaunchSinglePlayerGameUnk @ 0042c620, MenuItemActionHandler_MapEditorProperties_MainButtons @ 00443070) – die übrigen der 27 Funktionen im Export, die die Tabelle nennen, kopieren nur die Grundtabelle hinein; ein anderer Schreibzugriff fand sich nicht, die Farbe eines Spielers folgt also seinem Platz.")
                 for nk in ("climb_note", "hand_note", "liga_note"):
                     cn = unit_draft.get(str(t), {}).get(nk)
                     if cn:

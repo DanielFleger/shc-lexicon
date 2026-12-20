@@ -505,7 +505,7 @@
     "group_de": "Bergfried",
     "how_en": "the lord, the lady and the jester belong to the keep; peasants wait at the campground",
     "how_de": "Burgherr, Burgfräulein und Barde gehören zum Bergfried; Bauern warten am Lagerfeuer",
-    "source": "updateLordLadyJesterAndGhostUnits (not read line by line)"
+    "source": "updateLordLadyJesterAndGhostUnits @ 0040fc40: a missing lord is spawned at the campground, the lady and the jester only when the map switches them on (isLadyEnabled / isJesterEnabled); in single player the ghost appears at the player's first shrine once he has 40 people, and without a keep the court dies; peasants come from processPeasantSpawnAndDespawnCycle - OpenSHC, 20.12.2026"
    }
   },
   "2": {
@@ -620,7 +620,7 @@
     "group_de": "Wilde Tiere und Brennende",
     "how_en": "placed on the map or set on fire",
     "how_de": "auf der Karte gesetzt oder angezündet",
-    "source": "not read line by line"
+    "source": "deer, lions and rabbits: spawnDeerLionOrRabbit @ 00525f20, called by their herds' updates, and createAnimal for those placed on the map; burning man and burning animals: fire damage turns a unit into them (processFireDamageToUnit @ 00532460); crows and seagulls: no spawn of the unit types 48/49 found; seagulls also exist as map entities (createSeagull @ 00406650) - whether those are these units was not checked - OpenSHC, 20.12.2026"
    }
   },
   "3": {
@@ -4705,7 +4705,7 @@
     "group_de": "Stadtvolk",
     "how_en": "people and animals of the town (hovel, inn, fair, farms)",
     "how_de": "Leute und Tiere der Stadt (Hütte, Schenke, Fest, Höfe)",
-    "source": "not read line by line"
+    "source": "mother and child: spawnMotherOrChild @ 00458280, chickens: spawnChicken @ 004580c0 (both called every tick from processSingleTimeTick); drunkards: spawnDrunkard @ 00459490, called by the inn; cows: UpdateDairyFarm; juggler and fire eater: the scenario event 'traveling fair' (processSingleplayerEvents @ 004c31a0) - OpenSHC, 20.12.2026"
    }
   },
   "36": {
@@ -5803,7 +5803,7 @@
     "group_de": "Wilde Tiere und Brennende",
     "how_en": "placed on the map or set on fire",
     "how_de": "auf der Karte gesetzt oder angezündet",
-    "source": "not read line by line"
+    "source": "deer, lions and rabbits: spawnDeerLionOrRabbit @ 00525f20, called by their herds' updates, and createAnimal for those placed on the map; burning man and burning animals: fire damage turns a unit into them (processFireDamageToUnit @ 00532460); crows and seagulls: no spawn of the unit types 48/49 found; seagulls also exist as map entities (createSeagull @ 00406650) - whether those are these units was not checked - OpenSHC, 20.12.2026"
    }
   },
   "45": {
@@ -5918,7 +5918,7 @@
     "group_de": "Wilde Tiere und Brennende",
     "how_en": "placed on the map or set on fire",
     "how_de": "auf der Karte gesetzt oder angezündet",
-    "source": "not read line by line"
+    "source": "deer, lions and rabbits: spawnDeerLionOrRabbit @ 00525f20, called by their herds' updates, and createAnimal for those placed on the map; burning man and burning animals: fire damage turns a unit into them (processFireDamageToUnit @ 00532460); crows and seagulls: no spawn of the unit types 48/49 found; seagulls also exist as map entities (createSeagull @ 00406650) - whether those are these units was not checked - OpenSHC, 20.12.2026"
    }
   },
   "46": {
@@ -6033,7 +6033,7 @@
     "group_de": "Wilde Tiere und Brennende",
     "how_en": "placed on the map or set on fire",
     "how_de": "auf der Karte gesetzt oder angezündet",
-    "source": "not read line by line"
+    "source": "deer, lions and rabbits: spawnDeerLionOrRabbit @ 00525f20, called by their herds' updates, and createAnimal for those placed on the map; burning man and burning animals: fire damage turns a unit into them (processFireDamageToUnit @ 00532460); crows and seagulls: no spawn of the unit types 48/49 found; seagulls also exist as map entities (createSeagull @ 00406650) - whether those are these units was not checked - OpenSHC, 20.12.2026"
    }
   },
   "47": {
@@ -6148,7 +6148,7 @@
     "group_de": "Wilde Tiere und Brennende",
     "how_en": "placed on the map or set on fire",
     "how_de": "auf der Karte gesetzt oder angezündet",
-    "source": "not read line by line"
+    "source": "deer, lions and rabbits: spawnDeerLionOrRabbit @ 00525f20, called by their herds' updates, and createAnimal for those placed on the map; burning man and burning animals: fire damage turns a unit into them (processFireDamageToUnit @ 00532460); crows and seagulls: no spawn of the unit types 48/49 found; seagulls also exist as map entities (createSeagull @ 00406650) - whether those are these units was not checked - OpenSHC, 20.12.2026"
    }
   },
   "48": {
@@ -6263,7 +6263,7 @@
     "group_de": "Wilde Tiere und Brennende",
     "how_en": "placed on the map or set on fire",
     "how_de": "auf der Karte gesetzt oder angezündet",
-    "source": "not read line by line"
+    "source": "deer, lions and rabbits: spawnDeerLionOrRabbit @ 00525f20, called by their herds' updates, and createAnimal for those placed on the map; burning man and burning animals: fire damage turns a unit into them (processFireDamageToUnit @ 00532460); crows and seagulls: no spawn of the unit types 48/49 found; seagulls also exist as map entities (createSeagull @ 00406650) - whether those are these units was not checked - OpenSHC, 20.12.2026"
    }
   },
   "49": {
@@ -6378,7 +6378,7 @@
     "group_de": "Wilde Tiere und Brennende",
     "how_en": "placed on the map or set on fire",
     "how_de": "auf der Karte gesetzt oder angezündet",
-    "source": "not read line by line"
+    "source": "deer, lions and rabbits: spawnDeerLionOrRabbit @ 00525f20, called by their herds' updates, and createAnimal for those placed on the map; burning man and burning animals: fire damage turns a unit into them (processFireDamageToUnit @ 00532460); crows and seagulls: no spawn of the unit types 48/49 found; seagulls also exist as map entities (createSeagull @ 00406650) - whether those are these units was not checked - OpenSHC, 20.12.2026"
    }
   },
   "50": {
@@ -6608,7 +6608,7 @@
     "group_de": "Stadtvolk",
     "how_en": "people and animals of the town (hovel, inn, fair, farms)",
     "how_de": "Leute und Tiere der Stadt (Hütte, Schenke, Fest, Höfe)",
-    "source": "not read line by line"
+    "source": "mother and child: spawnMotherOrChild @ 00458280, chickens: spawnChicken @ 004580c0 (both called every tick from processSingleTimeTick); drunkards: spawnDrunkard @ 00459490, called by the inn; cows: UpdateDairyFarm; juggler and fire eater: the scenario event 'traveling fair' (processSingleplayerEvents @ 004c31a0) - OpenSHC, 20.12.2026"
    }
   },
   "52": {
@@ -6960,7 +6960,7 @@
     "group_de": "Bergfried",
     "how_en": "the lord, the lady and the jester belong to the keep; peasants wait at the campground",
     "how_de": "Burgherr, Burgfräulein und Barde gehören zum Bergfried; Bauern warten am Lagerfeuer",
-    "source": "updateLordLadyJesterAndGhostUnits (not read line by line)"
+    "source": "updateLordLadyJesterAndGhostUnits @ 0040fc40: a missing lord is spawned at the campground, the lady and the jester only when the map switches them on (isLadyEnabled / isJesterEnabled); in single player the ghost appears at the player's first shrine once he has 40 people, and without a keep the court dies; peasants come from processPeasantSpawnAndDespawnCycle - OpenSHC, 20.12.2026"
    }
   },
   "55": {
@@ -7091,7 +7091,7 @@
     "group_de": "Bergfried",
     "how_en": "the lord, the lady and the jester belong to the keep; peasants wait at the campground",
     "how_de": "Burgherr, Burgfräulein und Barde gehören zum Bergfried; Bauern warten am Lagerfeuer",
-    "source": "updateLordLadyJesterAndGhostUnits (not read line by line)"
+    "source": "updateLordLadyJesterAndGhostUnits @ 0040fc40: a missing lord is spawned at the campground, the lady and the jester only when the map switches them on (isLadyEnabled / isJesterEnabled); in single player the ghost appears at the player's first shrine once he has 40 people, and without a keep the court dies; peasants come from processPeasantSpawnAndDespawnCycle - OpenSHC, 20.12.2026"
    }
   },
   "56": {
@@ -7206,7 +7206,7 @@
     "group_de": "Bergfried",
     "how_en": "the lord, the lady and the jester belong to the keep; peasants wait at the campground",
     "how_de": "Burgherr, Burgfräulein und Barde gehören zum Bergfried; Bauern warten am Lagerfeuer",
-    "source": "updateLordLadyJesterAndGhostUnits (not read line by line)"
+    "source": "updateLordLadyJesterAndGhostUnits @ 0040fc40: a missing lord is spawned at the campground, the lady and the jester only when the map switches them on (isLadyEnabled / isJesterEnabled); in single player the ghost appears at the player's first shrine once he has 40 people, and without a keep the court dies; peasants come from processPeasantSpawnAndDespawnCycle - OpenSHC, 20.12.2026"
    }
   },
   "57": {
@@ -7324,7 +7324,7 @@
     "group_de": "Bergfried",
     "how_en": "the lord, the lady and the jester belong to the keep; peasants wait at the campground",
     "how_de": "Burgherr, Burgfräulein und Barde gehören zum Bergfried; Bauern warten am Lagerfeuer",
-    "source": "updateLordLadyJesterAndGhostUnits (not read line by line)"
+    "source": "updateLordLadyJesterAndGhostUnits @ 0040fc40: a missing lord is spawned at the campground, the lady and the jester only when the map switches them on (isLadyEnabled / isJesterEnabled); in single player the ghost appears at the player's first shrine once he has 40 people, and without a keep the court dies; peasants come from processPeasantSpawnAndDespawnCycle - OpenSHC, 20.12.2026"
    }
   },
   "58": {
@@ -7964,7 +7964,7 @@
     "group_de": "Stadtvolk",
     "how_en": "people and animals of the town (hovel, inn, fair, farms)",
     "how_de": "Leute und Tiere der Stadt (Hütte, Schenke, Fest, Höfe)",
-    "source": "not read line by line"
+    "source": "mother and child: spawnMotherOrChild @ 00458280, chickens: spawnChicken @ 004580c0 (both called every tick from processSingleTimeTick); drunkards: spawnDrunkard @ 00459490, called by the inn; cows: UpdateDairyFarm; juggler and fire eater: the scenario event 'traveling fair' (processSingleplayerEvents @ 004c31a0) - OpenSHC, 20.12.2026"
    }
   },
   "63": {
@@ -8079,7 +8079,7 @@
     "group_de": "Stadtvolk",
     "how_en": "people and animals of the town (hovel, inn, fair, farms)",
     "how_de": "Leute und Tiere der Stadt (Hütte, Schenke, Fest, Höfe)",
-    "source": "not read line by line"
+    "source": "mother and child: spawnMotherOrChild @ 00458280, chickens: spawnChicken @ 004580c0 (both called every tick from processSingleTimeTick); drunkards: spawnDrunkard @ 00459490, called by the inn; cows: UpdateDairyFarm; juggler and fire eater: the scenario event 'traveling fair' (processSingleplayerEvents @ 004c31a0) - OpenSHC, 20.12.2026"
    }
   },
   "64": {
@@ -8194,7 +8194,7 @@
     "group_de": "Stadtvolk",
     "how_en": "people and animals of the town (hovel, inn, fair, farms)",
     "how_de": "Leute und Tiere der Stadt (Hütte, Schenke, Fest, Höfe)",
-    "source": "not read line by line"
+    "source": "mother and child: spawnMotherOrChild @ 00458280, chickens: spawnChicken @ 004580c0 (both called every tick from processSingleTimeTick); drunkards: spawnDrunkard @ 00459490, called by the inn; cows: UpdateDairyFarm; juggler and fire eater: the scenario event 'traveling fair' (processSingleplayerEvents @ 004c31a0) - OpenSHC, 20.12.2026"
    }
   },
   "65": {
@@ -8309,7 +8309,7 @@
     "group_de": "Stadtvolk",
     "how_en": "people and animals of the town (hovel, inn, fair, farms)",
     "how_de": "Leute und Tiere der Stadt (Hütte, Schenke, Fest, Höfe)",
-    "source": "not read line by line"
+    "source": "mother and child: spawnMotherOrChild @ 00458280, chickens: spawnChicken @ 004580c0 (both called every tick from processSingleTimeTick); drunkards: spawnDrunkard @ 00459490, called by the inn; cows: UpdateDairyFarm; juggler and fire eater: the scenario event 'traveling fair' (processSingleplayerEvents @ 004c31a0) - OpenSHC, 20.12.2026"
    }
   },
   "66": {
@@ -8424,7 +8424,7 @@
     "group_de": "Stadtvolk",
     "how_en": "people and animals of the town (hovel, inn, fair, farms)",
     "how_de": "Leute und Tiere der Stadt (Hütte, Schenke, Fest, Höfe)",
-    "source": "not read line by line"
+    "source": "mother and child: spawnMotherOrChild @ 00458280, chickens: spawnChicken @ 004580c0 (both called every tick from processSingleTimeTick); drunkards: spawnDrunkard @ 00459490, called by the inn; cows: UpdateDairyFarm; juggler and fire eater: the scenario event 'traveling fair' (processSingleplayerEvents @ 004c31a0) - OpenSHC, 20.12.2026"
    }
   },
   "67": {
@@ -8670,7 +8670,7 @@
     "group_de": "Wilde Tiere und Brennende",
     "how_en": "placed on the map or set on fire",
     "how_de": "auf der Karte gesetzt oder angezündet",
-    "source": "not read line by line"
+    "source": "deer, lions and rabbits: spawnDeerLionOrRabbit @ 00525f20, called by their herds' updates, and createAnimal for those placed on the map; burning man and burning animals: fire damage turns a unit into them (processFireDamageToUnit @ 00532460); crows and seagulls: no spawn of the unit types 48/49 found; seagulls also exist as map entities (createSeagull @ 00406650) - whether those are these units was not checked - OpenSHC, 20.12.2026"
    }
   },
   "69": {
@@ -8785,7 +8785,7 @@
     "group_de": "Wilde Tiere und Brennende",
     "how_en": "placed on the map or set on fire",
     "how_de": "auf der Karte gesetzt oder angezündet",
-    "source": "not read line by line"
+    "source": "deer, lions and rabbits: spawnDeerLionOrRabbit @ 00525f20, called by their herds' updates, and createAnimal for those placed on the map; burning man and burning animals: fire damage turns a unit into them (processFireDamageToUnit @ 00532460); crows and seagulls: no spawn of the unit types 48/49 found; seagulls also exist as map entities (createSeagull @ 00406650) - whether those are these units was not checked - OpenSHC, 20.12.2026"
    }
   },
   "70": {

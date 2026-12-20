@@ -91,8 +91,8 @@
   },
   {
    "file": "small_stone_gatehouse/map_code.png",
-   "what": "code start picture: a gatehouse draws one of its own picture sets per passage direction and gate state (gfxOffset2 / gfxOffset3 / gfxOffset, updateBuildingGraphicsLayer lines 134-162); the table's start picture is #369, the confirmed one (#394) is the north-south passage Daniel corrected on 05.09.2026; which state each set shows was not read",
-   "what_de": "Startbild des Codes: ein Torhaus zeichnet je Durchfahrtsrichtung und Torzustand eigene Bildsätze (gfxOffset2 / gfxOffset3 / gfxOffset, updateBuildingGraphicsLayer Zeilen 134-162); das Startbild der Tabelle ist #369, das bestätigte (#394) ist die Nord-Süd-Durchfahrt, die Daniel am 05.09.2026 berichtigt hat; welchen Zustand jeder Satz zeigt, ist nicht gelesen",
+   "what": "code start picture: a gatehouse draws one of four picture sets - by passage direction (its variation; with the map turned east or west the two swap) and by view: spriteID / gfxOffset2 in the normal view, gfxOffset / gfxOffset3 while the player has the buildings lowered (isViewFullyRaised 0; updateBuildingGraphicsLayer @ 00506370, OpenSHC lines 26-32 and 119-145); the table's start picture is #369, the confirmed one (#394) is the north-south passage Daniel corrected on 05.09.2026",
+   "what_de": "Startbild des Codes: ein Torhaus zeichnet einen von vier Bildsätzen – nach Durchfahrtsrichtung (seine Variante; bei Kartendrehung nach Ost oder West tauschen die beiden) und nach Ansicht: spriteID / gfxOffset2 in der normalen Ansicht, gfxOffset / gfxOffset3, solange der Spieler die Gebäude abgesenkt hat (isViewFullyRaised 0; updateBuildingGraphicsLayer @ 00506370, OpenSHC Zeilen 26-32 und 119-145); das Startbild der Tabelle ist #369, das bestätigte (#394) ist die Nord-Süd-Durchfahrt, die Daniel am 05.09.2026 berichtigt hat",
    "source": "gm/tile_castle.gm1 #369",
    "w": 158,
    "h": 207

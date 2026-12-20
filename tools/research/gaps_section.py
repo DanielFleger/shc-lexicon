@@ -12,7 +12,9 @@ import os
 
 DATA = os.path.join("data", "research", "shc_wiki")
 FILES = {k: os.path.join(DATA, k + ".json") for k in ("sight_terrain_rules", "melee_rules", "tunnel_rules", "observations_rules",
-                                                      "eye_catalog", "spread_rules")}
+                                                      "eye_catalog", "spread_rules", "openshc_rules")}
+CROSSREF = os.path.join("data", "research", "openshc_crossref.json")
+NAMES = os.path.join("data", "research", "openshc_names.json")
 
 
 def load(key):
@@ -31,7 +33,7 @@ def open_list(items, h):
 
 
 def points(h):
-    """Six points, all in part 13."""
+    """Seven points, all in part 13."""
     ui = h["ui"]
     sight = load("sight_terrain_rules")
     body = "".join("<h3>%s</h3>%s" % (ui(s["title_en"], s["title_de"]), rule_list(s["rules"], h)) for s in sight["sections"])
@@ -84,4 +86,46 @@ def points(h):
                             + "<p>%s%s</p>" % (ui(eye["owners"]["en"], eye["owners"]["de"]), h["src"](eye["owners"]["source"])),
                             open_list(eye.get("open"), h), h["src"](FILES["eye_catalog"])),
                 "rat": ""})
+    out.append(openshc_point(h))
     return out
+
+
+def openshc_point(h):
+    """Second source: OpenSHC, a C++ re-implementation of the same exe (Daniel 20.12.2026: "alle lücken einfüllen und die ganzen
+    namen und erklärungen einfach als zweite quelle nehmen")."""
+    ui = h["ui"]
+    cross = json.load(io.open(CROSSREF, encoding="utf-8"))
+    names = json.load(io.open(NAMES, encoding="utf-8"))
+    rules = load("openshc_rules")
+    c = cross["counts"]
+    intro = ui("OpenSHC (github.com/sourcehold/OpenSHC) rebuilds Stronghold Crusader.exe in C++ and compares every function byte by byte "
+               "with the original. Of the %d code addresses this lexicon cites as '@ 00...', %d are functions OpenSHC rebuilt byte for "
+               "byte, %d more reach 100%% only with a note (still pending, or only with a build switch), %d are rebuilt but the machine "
+               "code still differs (mostly only in register choice), and %d are data tables. A "
+               "name from OpenSHC is a hint; what the lexicon says about a meaning is checked in the game code."
+               % (sum(c.values()), c.get("identical", 0), c.get("identical_with_note", 0), c.get("near", 0), c.get("data", 0)),
+               "OpenSHC (github.com/sourcehold/OpenSHC) baut Stronghold Crusader.exe in C++ nach und vergleicht jede Funktion Byte "
+               "für Byte mit dem Original. Von den %d Code-Adressen, die dieses Lexikon als „@ 00…“ nennt, hat OpenSHC %d Funktionen "
+               "byte-gleich nachgebaut, %d weitere erreichen 100 %% nur mit Vermerk (noch offen oder nur mit einem Bauschalter), %d sind "
+               "nachgebaut, aber der Maschinencode weicht noch ab (meist nur in der Registerwahl), und %d "
+               "sind Datentabellen. Ein Name aus OpenSHC ist ein Hinweis; was das Lexikon über eine Bedeutung sagt, ist im Spielcode "
+               "nachgeprüft." % (sum(c.values()), c.get("identical", 0), c.get("identical_with_note", 0), c.get("near", 0), c.get("data", 0)))
+    named = [r for r in names["names"] if r.get("kind") == "new_name"]
+    same = sum(1 for r in names["names"] if r.get("kind") == "same_name")
+    table = "".join("<tr><td><code>%s</code></td><td><code>%s</code></td><td><code>%s</code></td></tr>" % (
+        h["esc"](r["lexicon_name"]), h["esc"](", ".join(x["name"] for x in r["openshc"])), h["esc"](r["openshc"][0]["file"]))
+        for r in named)
+    body = ("<p>%s</p><h3>%s</h3>%s<h3>%s</h3><table><tr><th>%s</th><th>%s</th><th>%s</th></tr>%s</table><p>%s</p>%s" % (
+        intro, ui("Unit tables without a name", "Einheiten-Tabellen ohne Namen"), rule_list(rules["unit_tables"], h),
+        ui("Placeholder names and their OpenSHC names", "Platzhalter-Namen und ihre OpenSHC-Namen"),
+        ui("In this lexicon", "In diesem Lexikon"), ui("OpenSHC name", "Name in OpenSHC"), ui("OpenSHC file", "OpenSHC-Datei"), table,
+        ui("Of %d names this lexicon uses as placeholders, %d have a different, real name in OpenSHC (table), %d carry the "
+           "same name in both, and %d are unnamed in OpenSHC too."
+           % (len(names["names"]), len(named), same, len(names["names"]) - len(named) - same),
+           "Von %d Namen, die dieses Lexikon als Platzhalter führt, haben %d in OpenSHC einen anderen, echten Namen (Tabelle), %d "
+           "heißen in beiden gleich, und %d sind auch in OpenSHC ohne Namen."
+           % (len(names["names"]), len(named), same, len(names["names"]) - len(named) - same)),
+        h["src"]("%s; %s; %s; tools/research/openshc_crossref.py, openshc_names.py" % (FILES["openshc_rules"], CROSSREF, NAMES))))
+    return {"titel": "13. Second source: names and explanations from OpenSHC",
+            "hint": "openshc_rules.json, openshc_crossref.json, openshc_names.json (read 20.12.2026; tools/research/gaps_section.py)",
+            "html": body, "rat": ""}

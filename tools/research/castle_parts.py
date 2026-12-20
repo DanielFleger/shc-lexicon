@@ -241,7 +241,7 @@ def main(funcs, abgleich):
                 "abgelehnt, wenn die gemeinsame Graben-Tabelle des Spiels weniger als %d freie Einträge hat (getUnownedMoatCount)" % moat_min, moat_min_src),
             row("cost", "Kosten", "free; only in the %s mode gold per tile from the scenario budget" % sturm_en,
                 "kostenlos; nur im %s Gold je Feld aus dem Szenario-Budget" % sturm_de, "hasEnoughGoldForMoat @ 0040cac0"),
-            row("digging", "Ausheben", "marks the tiles; who digs and how fast: not read yet", "markiert die Felder; wer gräbt und wie schnell: noch nicht gelesen", "-"),
+            row("digging", "Ausheben", "marks the tiles; units with the moat-digging mark dig them - archer, spearman, pikeman, maceman, engineer, slave (part 13: OpenSHC); one dig animation takes 64 ticks (pikeman 60) and 4 of them dig out a tile (see these units)", "markiert die Felder; ausgehoben werden sie von Einheiten mit der Graben-Marke – Bogenschütze, Lanzenträger, Pikenier, Streitkolbenkämpfer, Baumeister, Sklave (Teil 13: OpenSHC); ein Grab-Durchgang dauert 64 Takte (Pikenier 60), 4 davon heben ein Feld aus (siehe diese Einheiten)", "-"),
         ]),
         part("M_MAPPER_ANTIMOAT", "ground marking", "Bodenmarkierung", [
             row("what", "was", "removes the moat marking (bit 0x4000) from tiles that are not dug yet (lower than %d); a dug moat stays as it is"
@@ -256,14 +256,14 @@ def main(funcs, abgleich):
                 "Daniel sagt keine Zinnen (S54) - offener Widerspruch", where(W, r"(uVar4 == 0)\) \|\| \(!bVar11\)")),
             row("cost", "Kosten", "free; only in the %s mode gold (getBuildingCost)" % sturm_en, "kostenlos; nur im %s Gold (getBuildingCost)" % sturm_de,
                 where(W, r"DAT_GameCommandParam4 == (ET_BRAZIER)")),
-            row("effect", "Wirkung", "not read on this page yet", "auf dieser Seite noch nicht gelesen", "-"),
+            row("effect", "Wirkung", "archers and Arabian bows standing near it shoot burning arrows (missile 0x5b) and can light pitch ditches (0x5d); without it they cannot (see the archers; UpdateCrusaderArcher @ 0055a800 lines 456-507)", "Bogenschützen und arabische Bogenschützen in ihrer Nähe schießen Brandpfeile (Geschoss 0x5b) und können Pechgräben anzünden (0x5d); ohne sie geht das nicht (siehe die Bogenschützen; UpdateCrusaderArcher @ 0055a800 Zeilen 456-507)", "-"),
         ]),
         part("M_MAPPER_HEADS", "object (not a building)", "Objekt (kein Gebäude)", [
             row("look", "Aussehen", "one of %d pictures, chosen at random for the next one" % heads_n, "eines von %d Bildern, zufällig für das nächste gewählt" % heads_n, heads_src),
             row("where", "wo", "any tile with a height >= 0 that has no 0x1000 display flag", "jedes Feld mit Höhe >= 0 ohne Anzeige-Kennzeichen 0x1000",
                 where(W, r"(GID_ANIM_HEADS)")),
             row("cost", "Kosten", "free", "kostenlos", "CommandSpawnEntity @ 004845b0"),
-            row("effect", "Wirkung", "not read yet (fear factor?)", "noch nicht gelesen (Angstfaktor?)", "-"),
+            row("effect", "Wirkung", "only decoration, no fear factor: it is a map entity, not a building, and no code besides placing, drawing, following the wall height and removing uses it (OpenSHC: 8 files, 20.12.2026)", "nur Schmuck, kein Angstfaktor: Er ist ein Kartenobjekt, kein Gebäude, und außer Setzen, Zeichnen, Folgen der Mauerhöhe und Entfernen nutzt ihn kein Code (OpenSHC: 8 Dateien, 20.12.2026)", "-"),
         ]),
     ]
     for mapper, n, en, de in (("M_MAPPER_FLAG_TYPE0", "9", "flag animation, small flag sound", "Flaggen-Animation, Ton kleine Flagge"),

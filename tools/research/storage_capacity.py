@@ -104,11 +104,12 @@ def main(funcs, exe_game, exe_liga, abgleich, types_json):
                 "rule_en": "Every stockpile place holds ONE good at a time; a place that already holds a good takes no other good. "
                 "A new piece goes to a place that already holds this good and is not full, else to an empty place. RT 5 and RT 8 are "
                 "named RT_PARTIALSTONE and RT_PARTIALPITCH in the code; the game text still calls them 'Animal skins' and 'Pitch' - "
-                "whether a piece of them is ever stored: not read.",
+                "RT 8 stands in for pitch in two places: the map's start goods for pitch are kept in the RT 8 slot and moved to pitch when the map loads (only while the events have left the start month and year unchanged), and whether pitch may be traded is read from RT 8's switch (OpenSHC loadMap @ 004c62c0, isResourceTypeTradeable @ 00458740) - the storage table maps both to the stockpile, but no code delivers either there: RT 5 is the tanner's hide, which he puts into his own workshop (3 at a time, one used per leather armour; UpdateTanner @ 005598d0, OpenSHC lines 122, 284, 348-351), and RT 8 only stands in for pitch in trade, gifts to allies, the ranking and the unit panel (all uses in OpenSHC, 20.12.2026).",
                 "rule_de": "Jeder Lagerplatz hält immer nur EINE Ware; ein Platz, der schon eine Ware hat, nimmt keine andere. Ein "
                 "neues Stück kommt auf einen Platz mit derselben Ware, der noch nicht voll ist, sonst auf einen leeren Platz. RT 5 und RT 8 "
-                "heißen im Code RT_PARTIALSTONE und RT_PARTIALPITCH; der Spieltext nennt sie noch 'Tierhäute' und 'Pech' - ob davon je "
-                "ein Stück gelagert wird: nicht gelesen.",
+                "heißen im Code RT_PARTIALSTONE und RT_PARTIALPITCH; der Spieltext nennt sie noch 'Tierhäute' und 'Pech' - RT 8 vertritt Pech an zwei Stellen: Die Startwaren der Karte für Pech liegen im Platz von RT 8 und werden beim Laden zu Pech (nur, solange die Ereignisse Startmonat und -jahr nicht verändert haben) "
+                "umgebucht, und ob Pech gehandelt werden darf, liest das Spiel am Schalter von RT 8 (OpenSHC loadMap @ 004c62c0, "
+                "isResourceTypeTradeable @ 00458740) – die Lager-Tabelle ordnet beide dem Warenlager zu, aber kein Code liefert sie dorthin: RT 5 ist die Tierhaut des Gerbers, die er in seine eigene Werkstatt legt (3 auf einmal, je Lederrüstung eine verbraucht; UpdateTanner @ 005598d0, OpenSHC Zeilen 122, 284, 348-351), und RT 8 vertritt Pech nur bei Handel, Geschenken an Verbündete, der Rangliste und im Einheitenfenster (alle Stellen in OpenSHC, 20.12.2026).",
                 "source": "DAT_StorageLimitResourceTypeArray (data_dump.txt); buildingHasSpaceForResource @ 0040be70; "
                 "computeResourceSumForBuilding @ 0040c130; getBuildingThatCanStoreThisResource @ 00422230",
             },

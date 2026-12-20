@@ -151,7 +151,7 @@
    {
     "en": "Only the fire watch puts out burning buildings (parade grounds and the campground go out by themselves, see above). He belongs to a well or water pot - the water pot has 3 of them - and looks for the nearest burning building of his own team that he can walk to (allies' buildings too); there is no range beyond that. He walks to its entrance and throws water.",
     "de": "Brennende Gebäude löscht nur die Feuerwache (Paradeplätze und das Lagerfeuer gehen von selbst aus, siehe oben). Sie gehört zu einem Brunnen oder Wassertrog - der Wassertrog hat 3 davon - und sucht das nächste brennende Gebäude des eigenen Teams, zu dem sie laufen kann (auch Gebäude von Verbündeten); eine Reichweite darüber hinaus gibt es nicht. Sie geht zu seinem Eingang und wirft Wasser.",
-    "code": "UpdateFireWatch @ 00543340 lines 75-92 and 151-206; findClosestReachableAlliedBuilding @ 00410b10 lines 17-49 (distance limit 1000, reachability check); workers of the water pot: 0040f9d0 lines 77-94 (the well: not read)"
+    "code": "UpdateFireWatch @ 00543340 lines 75-92 and 151-206; findClosestReachableAlliedBuilding @ 00410b10 lines 17-49 (distance limit 1000, reachability check); workers of the water pot: 0040f9d0 lines 77-94 (the well has one worker, so it takes the general one-worker path of the same function and gets one fire watch - OpenSHC processBuildingIDsNeedPeasantsQueue.cpp lines 23-29)"
    },
    {
     "en": "One throw puts the whole building out at once, and every building placed together with it (same uidWhenPlaced) too.",
