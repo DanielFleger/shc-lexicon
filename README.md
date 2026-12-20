@@ -27,5 +27,9 @@ regenerate them.
     py -3 tools/research/worker_knowledge_sheet.py <work.json> 2026-12-02
     py -3 tools/research/worker_knowledge_sheet.py page <work.json> docs/research/Worker_Knowledge.html
 
-Part 15 shows SamurAI's `worker_model.rs`; the build reads it from the Selfaware-AI checkout next to this repo
-(`SELFAWARE_AI_PATH`, default `../Selfaware-AI`).
+Part 15 shows SamurAI's formulas as code (`worker_model.rs`); the lexicon keeps a snapshot of it in
+`data/research/worker_states/worker_model.rs` (copied 20.12.2026 - it was never committed in Selfaware-AI).
+
+`data/research/enum_*.txt` are the OpenSHC enums the tools read (moved here from Selfaware-AI on 20.12.2026).
+`data/research/auge_plan/lauf_s_20261103/code_abgleich.json` and `daten_abgleich.txt` are snapshots of a
+Selfaware-AI run (03.11.2026, Team-Liga game against the base game); their generators stay in Selfaware-AI.

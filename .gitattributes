@@ -1,0 +1,11 @@
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.js text eol=lf
+
+# Match evidence and archived sources retain their repository bytes on every OS (taken over from Selfaware-AI,
+# 20.12.2026): a Windows checkout must not rewrite their line endings - SNAPSHOT_SHA256.json checks them byte by byte.
+/data/research/** -text -whitespace
+/tools/research/** -text -whitespace
+/docs/research/** -text
+/docs/plans/** -text

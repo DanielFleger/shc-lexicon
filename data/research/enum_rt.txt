@@ -1,0 +1,25 @@
+### ResourceType  /_HoldStrong/Game/Resources/ResourceType  (source: Desktop/Work/engine-knowledge/exports/reference/types.json, copied 02.12.2026)
+      1  RT_LOGS
+      2  RT_WOOD
+      3  RT_HOPS
+      4  RT_STONE
+      5  RT_PARTIALSTONE
+      6  RT_IRON
+      7  RT_PITCH
+      8  RT_PARTIALPITCH
+      9  RT_WHEAT
+     10  RT_BREAD
+     11  RT_CHEESE
+     12  RT_MEAT
+     13  RT_APPLE
+     14  RT_ALE
+     15  RT_GOLD
+     16  RT_FLOUR
+     17  RT_BOW
+     18  RT_CROSSBOW
+     19  RT_SPEAR
+     20  RT_PIKE
+     21  RT_MACE
+     22  RT_SWORD
+     23  RT_LEATHERARMOR
+     24  RT_IRONARMOR
