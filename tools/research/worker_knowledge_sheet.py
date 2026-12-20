@@ -1792,9 +1792,12 @@ def main(out, stamp):
         )
 
     # 15 the formulas as code (constants, Liga values, tests) - crates/samurai-kern/src/worker_model.rs verbatim
-    code = io.open(
-        os.path.join("crates", "samurai-kern", "src", "worker_model.rs"), encoding="utf-8"
-    ).read()
+    # The lexicon left Selfaware-AI on 20.12.2026; worker_model.rs stays SamurAI code and is read from its checkout.
+    samurai = os.environ.get("SELFAWARE_AI_PATH", os.path.join("..", "Selfaware-AI"))
+    model = os.path.join(samurai, "crates", "samurai-kern", "src", "worker_model.rs")
+    if not os.path.isfile(model):
+        raise SystemExit("part 15 needs %s - set SELFAWARE_AI_PATH to the Selfaware-AI checkout" % model)
+    code = io.open(model, encoding="utf-8").read()
     points.append(
         {
             "titel": "15. Formulas as code: worker_model.rs",
