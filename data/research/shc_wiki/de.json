@@ -9,6 +9,9 @@
   "pitch": 7,
   "gold": 15
  },
+  "own_words_retired": {
+   "re:(Löwe(n|(?![a-z]))|Löwin)": "taken back 20.12.2026: Crusader calls unit 45 a lion - map editor cr.tex group 8 entry 175 'Löwe' and the event texts ('Rottet die Löwen aus'); group 88 'Wolf' is the Stronghold 1 name. Daniel: 'was genau ist ein wolf in shc ich dachte man kann da nur löwen setzten?' - 'Ja, richtigstellen'"
+  },
   "own_words": {
   "_about": "Words we made up instead of the game's German names (cr.tex); worker_knowledge_sheet.py lists any of them found in the German page text in de_missing.json. Value = the game's name and where it stands.",
   "re:Speertr(ä|ae)ger": "Lanzenträger (unit 24, editor button text)",
@@ -33,8 +36,7 @@
   "Mangonel": "Mange (cr.tex 88/41)",
   "Turmballiste": "Balliste (cr.tex 88/61)",
   "Ausguckturm": "Wachturm (build menu text M_MAPPER_TOWER1)",
-  "re:Vögel": "Krähe, Möwe (cr.tex 88/48-49)",
-  "re:(Löwe(n|(?![a-z]))|Löwin)": "Wolf (cr.tex 88/45; the code calls it UpdateLion)"
+  "re:Vögel": "Krähe, Möwe (cr.tex 88/48-49)"
  },
  "keep": [
   "^[A-Z][A-Z0-9_]+ \\(\\d+\\)$",

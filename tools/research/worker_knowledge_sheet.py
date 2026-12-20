@@ -2039,7 +2039,11 @@ def render_page(sheet_json, out_html):
 
     committed = subprocess.run(["git", "show", "HEAD:data/research/shc_wiki/de.json"], capture_output=True, encoding="utf-8")
     if committed.returncode == 0:
-        lost = [k for k in json.loads(committed.stdout).get("own_words", {}) if not k.startswith("_") and k not in own]
+        # a key may leave only on purpose: listed in own_words_retired with its reason (20.12.2026: the lion rule was wrong)
+        retired = json.load(io.open(os.path.join("data", "research", "shc_wiki", "de.json"), encoding="utf-8")).get(
+            "own_words_retired", {})
+        lost = [k for k in json.loads(committed.stdout).get("own_words", {})
+                if not k.startswith("_") and k not in own and k not in retired]
         if lost:
             raise SystemExit("STOP: de.json own_words lost %d key(s) of the last commit: %s" % (len(lost), ", ".join(lost)))
     own_hits = []

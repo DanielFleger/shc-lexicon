@@ -15,17 +15,34 @@ import os
 UI_DIR = "shc_wiki/ui"  # relative to docs/research/ (the page's folder)
 
 
+# Unit names (group 88) still carry Stronghold 1's animals: entry 45 "Wolf" and 47 "Bear", while Crusader's own map editor
+# (group 8, entries 175 and 177) and its event texts call them lion and camel (the code: UT_LIONSHWOLF, UT_CAMELSHBEAR).
+# Daniel 20.12.2026: "was genau ist ein wolf in shc ich dachte man kann da nur löwen setzten?" - "Ja, richtigstellen".
+CRUSADER_ANIMAL_NAMES = {45: 175, 47: 177}  # source: cr.tex group 88 entries 45/47 vs group 8 entries 175/177 (read 20.12.2026)
+UNIT_NAME_GROUP = 88  # source: cr.tex group 88 = unit names by unit type
+EDITOR_GROUP = 8  # source: cr.tex group 8 = map editor buttons (174 Deer, 175 Lion, 176 Rabbit, 177 Camel)
+
+
 def cr_tex(path, start):
-    """Entries of a cr.tex group (250 uint32 group offsets, UTF-16 text, entries split by two zero characters)."""
+    """Entries of a cr.tex group (250 uint32 group offsets, UTF-16 text, entries split by two zero characters). In the unit
+    names (group 88) the lion and the camel get the names of Crusader's map editor instead of Stronghold 1's wolf and bear."""
     import struct
 
     b = open(path, "rb").read()
     offs = struct.unpack_from("<250I", b, 0)
-    return lambda g: (
-        b[start + 2 * offs[g] : start + 2 * offs[g + 1]]
-        .decode("utf-16-le", "replace")
-        .split("\0")[::2]
-    )
+
+    def group(g):
+        return b[start + 2 * offs[g] : start + 2 * offs[g + 1]].decode("utf-16-le", "replace").split("\0")[::2]
+
+    def entries(g):
+        items = group(g)
+        if g == UNIT_NAME_GROUP:
+            editor = group(EDITOR_GROUP)
+            for unit, button in CRUSADER_ANIMAL_NAMES.items():
+                items[unit] = editor[button]
+        return items
+
+    return entries
 
 
 def game_name(item, texts):
