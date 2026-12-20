@@ -168,8 +168,8 @@
    "code": "updateAIStrengthState @ 004d3320 lines 164-216; shareGoldAmongTeamMembers @ 004d05d0 lines 21-97; teamIsWeakRelativeToEnemy @ 004d0190 lines 13-20; 0x15: updateAIStrengthState line 195"
   },
   {
-   "en": "Short of supplies (hasNotEnoughSupplies, condition not read): it puts 20 wood on its buying list, feels weak, defends and tears buildings down step by step.",
-   "de": "Fehlen ihm Vorräte (hasNotEnoughSupplies, Bedingung nicht gelesen): er setzt 20 Holz auf die Einkaufsliste, fühlt sich schwach, verteidigt und reißt Schritt für Schritt Gebäude ab.",
+   "en": "Short of supplies (hasNotEnoughSupplies: no marketplace, less wood than a marketplace costs and no fully staffed woodcutter's hut; or no granary, less wood than a granary costs and at most one fully staffed woodcutter's hut; or no gold, no food and popularity 25 or less): it puts 20 wood on its buying list, feels weak, defends and tears buildings down step by step.",
+   "de": "Fehlen ihm Vorräte (hasNotEnoughSupplies: kein Marktplatz, weniger Holz, als ein Marktplatz kostet, und keine voll besetzte Holzfällerhütte; oder kein Kornspeicher, weniger Holz, als einer kostet, und höchstens eine voll besetzte Holzfällerhütte; oder kein Gold, keine Nahrung und Beliebtheit 25 oder weniger): er setzt 20 Holz auf die Einkaufsliste, fühlt sich schwach, verteidigt und reißt Schritt für Schritt Gebäude ab.",
    "code": "updateAIStrengthState @ 004d3320 lines 209-240"
   }
  ],

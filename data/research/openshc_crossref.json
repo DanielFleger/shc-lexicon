@@ -1,0 +1,5299 @@
+{
+ "_about": "Functions cited in data/research/shc_wiki/*.json (pattern '@ 00xxxxxx') and their OpenSHC re-implementation, taken from OpenSHC's own status file (nothing is built here). identical = status 'Reimplemented' at 100.0%; identical_with_note = 100.0% but the status carries a note (Pending, 'counted: only ...', or a build switch); near = source exists, compiler output still differs (mostly register choice); missing = a function without OpenSHC source; data = the address is no function in the Ghidra export (a data table). Not counted: addresses cited in other forms ('0x00412360', 'export 00444410', '\"address\": \"004c6d60\"', 'name' fields) - at least 39 more.",
+ "openshc_commit": "011380812",
+ "counts": {
+  "identical": 328,
+  "near": 51,
+  "identical_with_note": 34,
+  "data": 3
+ },
+ "functions": [
+  {
+   "address": "004011d0",
+   "lexicon_files": [
+    "tactics_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/EntityState/setProjectileTypeParameters.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004016e0",
+   "lexicon_files": [
+    "de.json",
+    "disease_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/EntityState/findNearestDiseaseCloudForHealer.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00401880",
+   "lexicon_files": [
+    "disease_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/EntityState/refreshPoisonCloudNearUnit.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00401ff0",
+   "lexicon_files": [
+    "disease_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/UpdateEntity_PoisonCloud.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00402e20",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "61.1%",
+   "openshc_status": "register allocation: the original never enregisters height (adds 10 in its parameter slot) and keeps clearance in ebp, x in esi and this in ecx through the prologue; ours gives height ebp/ebx in every stepping loop, which shifts clearance, x and the step values and changes the tail merging of the two height-check arms in each loop",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/EntityState/computeLineOfSightDistance.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004039f0",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/EntityState/deleteEntity.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00403a20",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/EntityState/initializeProjectileVelocities.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00404a10",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/EntityState/computeLineOfSightDistanceEitherDirection.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00404ae0",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "98.4%",
+   "openshc_status": "Asm differs: entityID and the constant 1 swap edi/ebp, and the targetX/targetY stores are scheduled later than in the original; no single statement move in the store block improves it",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/EntityState/spawnProjectileEntity.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00405130",
+   "lexicon_files": [
+    "code_only_types.json",
+    "fire_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented (counted: only the constant 0x10300131 is shown as an address label in ours)",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/IgniteBoilingOilFire.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "004052e0",
+   "lexicon_files": [
+    "fire_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (94.2% without)",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/IgniteFireAtMiniTile.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "004054e0",
+   "lexicon_files": [
+    "fire_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Pending",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/AFireSpreadFunction.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00405680",
+   "lexicon_files": [
+    "fire_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/UpdateFireEntity.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00407190",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "code_only_types.json",
+    "de.json",
+    "disease_rules.json",
+    "siege_rules.json",
+    "tactics_rules.json"
+   ],
+   "openshc_match": "90.9%",
+   "openshc_status": "brazier building load: the original keeps building short (movzx ecx; test cx, cx; movsx ecx, cx), ours as int loads with movsx and swaps tile/building registers, but the short form costs the round-robin pick that keeps the brazier height arms apart; mov eax, edi / mov edi, ebx shuffle in the two debris loops; register rotation in the gate-house loop",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/EntityState/processEntityHitBuildingOrUnit.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004087c0",
+   "lexicon_files": [
+    "disease_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Entities/EntityState/updateEntities.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00409370",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "mapper_types.json",
+    "recruit_tables.json",
+    "units.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/convertCommandBuildingTypeToBuildingType.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00409930",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/convertBuildingTypeToCommandBuildingType.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00409db0",
+   "lexicon_files": [
+    "building_properties.json",
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/getBuildingHeightForBuildingID.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00409f50",
+   "lexicon_files": [
+    "buildings_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/getSpriteID.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040a060",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/displayPopularityAndGoldPopups.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040a260",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/spawnDemolitionSmokeForBuilding.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040a400",
+   "lexicon_files": [
+    "code_only_types.json",
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/isFearFactorBuilding.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040a950",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/getEmptyBuildingCount.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040ac80",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/canNavigateToDefensiveBuilding.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040adb0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/findNextReachableDefensiveBuildingForPlayer.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040b090",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/pickARandomPositiveFearFactorBuilding.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040b260",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "code_only_types.json",
+    "de.json",
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/recomputeAllFearFactors.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040b540",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/removeSiegeBuildings.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040b5d0",
+   "lexicon_files": [
+    "code_only_types.json",
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/setBuildingInitialEntryTileTry.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040ba10",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/setupBuildingEntrancesOffset.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040bc40",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/computePerimeterTileOffset.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040be70",
+   "lexicon_files": [
+    "storage.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/buildingHasSpaceForResource.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040c060",
+   "lexicon_files": [
+    "storage.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/getArmoryIDIfSpaceLeft.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040c0d0",
+   "lexicon_files": [
+    "storage.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/computeArmoryRemainingCapacity.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040c130",
+   "lexicon_files": [
+    "storage.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/computeResourceSumForBuilding.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040c1a0",
+   "lexicon_files": [
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/hasLessWoodThanTheCostOfAWoodcuttersHutAndNoWoodcutters.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040c1f0",
+   "lexicon_files": [
+    "storage.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/getResourceSpace.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040cac0",
+   "lexicon_files": [
+    "castle_parts.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/hasEnoughGoldForMoat.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040cb90",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/isFarmTileReadyForWheatStageChange.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040cc30",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/growWheat.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040d120",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/setupBarracksCampgroundPositions.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040d400",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/setupMercenaryPostCampgroundPositions.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040e040",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/setupEngineersGuildParagroundPositions.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040e330",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/setupTunnelersGuildCampgroundPositions.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040ea00",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/setNewOnFarmDestination.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040ebf0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/growHops.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040f1e0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/setSignpostDataForBuildings.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0040f9d0",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/processBuildingIDsNeedPeasantsQueue.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00410200",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/getRequiredEngineerCountForSiegeBuilding.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00410320",
+   "lexicon_files": [
+    "siege_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/updateRepairCostAndReturnIfDamaged.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00410920",
+   "lexicon_files": [
+    "code_only_types.json",
+    "fire_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/getBuildingFlammabilityFactor.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004109f0",
+   "lexicon_files": [
+    "fire_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/extinguishBuildingFire.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00410b10",
+   "lexicon_files": [
+    "fire_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/findClosestReachableAlliedBuilding.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00410ca0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateHovel.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004113c0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateMercenaryPost.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00411480",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateBarracks.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00411540",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "93.0%",
+   "openshc_status": "garrison scan: the original builds centerY in the register of the half width (add eax, esi) and steps it to yEnd in place, ours in the register of y; tribeID/index spill order and the batchSize register differ after that",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateOutpostBuilding.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00412730",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "69.4%",
+   "openshc_status": "Register allocation differs",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateArmory.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00412d50",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateFletchersWorkshop.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004130d0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateBlacksmithsWorkshop.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004138d0",
+   "lexicon_files": [
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdatePoleturnersWorkshop.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00413dc0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateArmorersWorkshop.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004140b0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "81.2%",
+   "openshc_status": "Register allocation differs",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateTannersWorkshop.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00414720",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateBakery.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00414b60",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateBrewery.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00415110",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "game_rules.json"
+   ],
+   "openshc_match": "60.9%",
+   "openshc_status": "Register allocation differs",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateGranary.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004156f0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateInn.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00415bf0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateTunnelersGuild.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00415e80",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateOilSmelter.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00416540",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateWheatFarm.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00416630",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateHopsFarm.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00416720",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateAppleFarm.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004167e0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "entrances.json",
+    "eye_catalog.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateDairyFarm.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004173d0",
+   "lexicon_files": [
+    "recruit_tables.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/validateBuildingTetheredUnits.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00417450",
+   "lexicon_files": [
+    "recruit_tables.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/removeTetheredUnitFromBuilding.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004174e0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "recruit_tables.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateStables.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00417740",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateChapelChurchOrEngineersGuild.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004177e0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateCathedral.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004178e0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateKeepManorHouse.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004179b0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateKeepStoneKeep.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00417aa0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateKeepStronghold.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00417b90",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateDrawBridge.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00418100",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateCampGround.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00418530",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateBadBuildingGallows.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00418640",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateBadBuildingStocks.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00418740",
+   "lexicon_files": [
+    "fear_factor.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateGoodBuildingMaypole.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00418880",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateGoodBuildingGarden.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00418900",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateWellOrWaterpot.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00418c80",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateTower1.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00418ec0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/getRequiredEngineersCount.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00418f70",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateCessPitBeehivePondOrBearCave.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00418f90",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateBadBuildingBurningStake.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004190d0",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateBadBuildingGibbet.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00419190",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateBadBuildingDungeon.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00419290",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateBadBuildingStretchingRack.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00419370",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateBadBuildingChoppingBlock.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00419420",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateBadBuildingDunkingStool.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00419630",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateGoodBuildingStatue.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00419670",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateGoodBuildingShrine.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004196d0",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateGoodBuildingDancingBear.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00419800",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/processDamageFromKillingPit.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00419ac0",
+   "lexicon_files": [
+    "disease_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/rebuildTileLogicLayerForGatesAndWalls.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00419c70",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/updatePathLinkageForGatesKeepsSiegeTowers.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00419eb0",
+   "lexicon_files": [
+    "fire_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/aiFindBuildingToAttack.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0041a7a0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/destroyBuilding.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0041ade0",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json",
+    "funfacts_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/determineBuildingEntranceFromKeepArea.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0041b2b0",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "98.2%",
+   "openshc_status": "tile sum reassociated",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/determineBuildingEntranceFromCustomArea.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "0041bc10",
+   "lexicon_files": [
+    "storage.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/addResourceToGranary.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0041bfd0",
+   "lexicon_files": [
+    "code_only_types.json",
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/processPlacementResourceLossForBuildingType.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0041c240",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/applyFoodLossPercentageToPlayer.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0041c810",
+   "lexicon_files": [
+    "code_only_types.json",
+    "fire_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/lightUpBuilding.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0041ca00",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateOxTether.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0041cc70",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateIronMine.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0041d510",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateQuarry.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0041e650",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "52.9%",
+   "openshc_status": "Register allocation differs",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateKillingPit.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "0041e870",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Effective match without OPENSHC_FUNCTION_VISIBILITY_UNITS: ported from UpdateTower3 with the flag/position stores reordered",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateTower2.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "0041eb00",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateTower3.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0041eda0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "99.0%",
+   "openshc_status": "Register allocation differs; reaches 99.0 with computeBuildingEntranceFlagsForOrientations from #377",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateTower4.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "0041f110",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateTower5.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00420a30",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateDogCage.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00420d20",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "code_only_types.json",
+    "de.json",
+    "fear_factor.json",
+    "recruit_tables.json",
+    "units.json"
+   ],
+   "openshc_match": "93.0%",
+   "openshc_status": "outpost case kept inline (the original outlines it after the return); the rest is jump displacements",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/setupBuildingData.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00421990",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/destroyBuildingAndLinkedDuplicates.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00421a40",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json",
+    "funfacts_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/buildingIsAccessible.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00422230",
+   "lexicon_files": [
+    "storage.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/getBuildingThatCanStoreThisResource.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00422400",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/findQuarryPileThatIsCloseAndHasMostStone.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00422c60",
+   "lexicon_files": [
+    "fire_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/spreadFireRandomlyToBuildings.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00422e20",
+   "lexicon_files": [
+    "code_only_types.json",
+    "fire_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/updateBuildings.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00423370",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateHuntersPost.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004238b0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateGateHouseLarge.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00423cd0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/UpdateGateHouseSmall.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00424270",
+   "lexicon_files": [
+    "ai_rules.json",
+    "funfacts_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Buildings/BuildingsState/updateHeatmapBasedOnBuildingAccessibility.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00425720",
+   "lexicon_files": [
+    "game_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/HistoricCampaignSelect/MenuItemActionHandler_HistoricCampaignSelect_Main.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00429710",
+   "lexicon_files": [
+    "game_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Pending",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/LobbyMenu/SetupSkirmishBalanceAndOrIntensity.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00429a40",
+   "lexicon_files": [
+    "game_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented (counted: only callback trampolines, the jump-table label and the 0xB8E6F5 buffer label differ)",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/General/MenuItemActionHandler_General_AdvancedGameOptions.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "0042a480",
+   "lexicon_files": [
+    "game_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemRenderFunction_LobbyMenu_SkirmishTypeAndBalance.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00433780",
+   "lexicon_files": [
+    "game_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuViews/InGamePanel/RenderGoldValue.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00433c20",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuViews/InGamePanel/TransformAndRenderPercentage.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004348d0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "60.8%",
+   "openshc_status": "Register allocation and code layout differ; the 22 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_UnitSelectionAndControls.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004380e0",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/InGameMenu/PlayPlacementWarning.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0043a9f0",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "95.5%",
+   "openshc_status": "Register allocation: one fewer round-robin temp before the non-quarry text block (RegAssign cursor), lea ecx scheduled after push edx",
+   "openshc_source": [
+    "src/OpenSHC/UI/BuildingMenus/RenderBuildingMenu_Keep.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "0043af40",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/BuildingMenus/RenderBuildingMenu_Inn.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0043b3b0",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/BuildingMenus/RenderBuildingMenu_Granary.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0043bd60",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/BuildingMenus/RenderBuildingMenu_House.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0043bfa0",
+   "lexicon_files": [
+    "disease_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/BuildingMenus/RenderBuildingMenu_Apothecary.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0043e490",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/BuildingAndStatusPanel/MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0043f2f0",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/StatusMenus/RenderStatusMenu_FearFactor.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00441270",
+   "lexicon_files": [
+    "game_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "63.0%",
+   "openshc_status": "Frame equal (map file name buffer of 1008 bytes at the original's offset); the menu view switch as two calls (the original pushes the delay in each arm), the tech level test as <= 2, the AIV keep fallback after the AIV arm, the first loop's counter declared at the top and the saves in the original's order. Left: the original keeps the constant 1 in ebx until the AI keep loop and spills the trail type to a stack slot; ours gives ebx to the trail type at the first save (re-reading the global for either test pair or dropping the early counter does not move it), and the loop pointers and constants downstream follow",
+   "openshc_source": [
+    "src/OpenSHC/UI/Actions/LaunchSkirmishGame.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004451c0",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "76.2%",
+   "openshc_status": "Rebuilt block by block from the listing: the mangonel/ballista and the five assembly point arms are separate copies, the flag and brazier arms share two locals (the original keeps the flag's frame, animation and height in the brazier's cost slots), two-call previews, the keep switch, the gate rotation chain and the three terrain queue calls as in the original. Left: which constants get registers (the original keeps 0 then 1 in ebx and 0 in ebp, ours 2 and 0), the final switch's decision tree (original root 324 with tables 66..177, 301..322 and 325..358; ours one table 175..358), the keep switch's default block placement, and the heads arm's tail call to nextRandomNumber1",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00446920",
+   "lexicon_files": [
+    "tunnel_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/BuildMenu/MenuItemActionHandler_BuildMenu_UnitActionButtons.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00446c00",
+   "lexicon_files": [
+    "building_videos.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuViews/BuildingAndStatusMenu/MenuView_BuildingAndStatusMenu_Prepare.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00455e10",
+   "lexicon_files": [
+    "game_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "99.3%",
+   "openshc_status": "Base/index operand order: the only difference left is [ecx + esi] against our [esi + ecx] in the nervousBikCountdown store through the global (lowering picks the order, no source form moves it)",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/resetVariousCountsAndStatisticsAndStartGoodsAndResources.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004560f0",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/resetCountsAndStatistics.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00456670",
+   "lexicon_files": [
+    "ai_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/updateDateAndTime.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004568f0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/countActiveSignposts.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004569e0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/hasAnySignpost.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00456ad0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/pickRandomAccessibleSignpostEntry.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00456c50",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/clearDataAndSignpostDataIfNecessary.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00456ef0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/addSignpostToBuildingEntryData.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004572a0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/validateBuildingCategoryReference.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00457b80",
+   "lexicon_files": [
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/checkRequiredResourcesForBuildingOrPlanToBuy.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004580c0",
+   "lexicon_files": [
+    "eye_catalog.json",
+    "funfacts_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/spawnChicken.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00458280",
+   "lexicon_files": [
+    "code_only_types.json",
+    "funfacts_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/spawnMotherOrChild.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004585b0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/playerHasACampground.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004585f0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/moveUnitAroundCampfire.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004589e0",
+   "lexicon_files": [
+    "funfacts_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/processPeasantsForBuildings.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00458a70",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/updateFoodTypesInStockForAllPlayers.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00458ad0",
+   "lexicon_files": [
+    "funfacts_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented, 77.6 with plain playerDataArray[playerID] indexing instead of the PLAYER_FIELD pointer-offset macro, which the original devs are unlikely to have written",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/processFoodConsumption.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00458d50",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/updateAleRate.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00458e20",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/computeAleCoverage.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00458e60",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented, 77.4 with plain playerDataArray[playerID] indexing (edi and ebx swapped) instead of the PLAYER_FIELD field walk kept in the comment above the function",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/updateCrowding.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00458ec0",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/updateFearFactorProductivity.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00458f70",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/recomputeReligionBonuses.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00459080",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/calculateTaxIncomeForPlayer.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00459140",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/calculateTaxBribeExpenseForPlayer.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004598b0",
+   "lexicon_files": [
+    "recruit_tables.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/recountStablesAndHorses.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00459930",
+   "lexicon_files": [
+    "recruit_tables.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/takeHorseFromStableForUnit.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0045ae10",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/addBuildingInRegistry.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0045aeb0",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/selectARandomBuildingOwnedByPlayer.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0045af30",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/computePopulationStatistics.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0045b830",
+   "lexicon_files": [
+    "ai_rules.json",
+    "disease_rules.json",
+    "observations_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/updatePopularity.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0045bf50",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/updateTaxing.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0045ca20",
+   "lexicon_files": [
+    "funfacts_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/processSingleTimeTick.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0045cd10",
+   "lexicon_files": [
+    "disease_rules.json",
+    "game_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Game/GameStateStructures/processGameTick.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0045f470",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Text/TextEditorState/readCrusaderHelpHlp.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00463270",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/Drawing/AlphaAndButtonSurface/processBuildingClickBonus.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00463310",
+   "lexicon_files": [
+    "code_only_types.json",
+    "siege_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/Drawing/AlphaAndButtonSurface/openBuildingStatusMenuForBuildingID.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00465e60",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/BuildingAndStatusMenu/ActionBuyOrSell.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00466160",
+   "lexicon_files": [
+    "siege_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/BuildingAndStatusMenu/MenuItemActionHandler_BuildingAndStatusMenu_RepairBuildingButton.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00466260",
+   "lexicon_files": [
+    "siege_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/BuildingAndStatusMenu/ActionRepairTower.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00466320",
+   "lexicon_files": [
+    "siege_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/BuildingAndStatusMenu/MenuItemRenderFunction_BuildingAndStatusMenu_RepairBuildingButton.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00469f10",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/Constructor_AICState.cpp",
+    "src/OpenSHC/AI/AIVState/Constructor_AIVState.cpp",
+    "src/OpenSHC/Audio/mss/SoundSystem/Destructor_SoundSystem.cpp",
+    "src/OpenSHC/Game/GameStateStructures/GameStateStructures.cpp",
+    "src/OpenSHC/Global/DoNothing.cpp",
+    "src/OpenSHC/Global/UnknownClass1/UnknownClass1.cpp",
+    "src/OpenSHC/Global/UnusedClass1/UnusedClass1.cpp",
+    "src/OpenSHC/Input/InsertKeyState/Constructor_InsertKeyState.cpp",
+    "src/OpenSHC/Input/ModifierKeyState/Constructor_ModifierKeyState.cpp",
+    "src/OpenSHC/Input/MouseState/Constructor_MouseState.cpp",
+    "src/OpenSHC/IO/BitMapState/Constructor_BitMapState.cpp",
+    "src/OpenSHC/IO/DecoderState/Constructor_DecoderState.cpp",
+    "src/OpenSHC/IO/FilePackager/Constructor_FilePackager.cpp",
+    "src/OpenSHC/IO/LowLevelMemory/LowLevelMemory.cpp",
+    "src/OpenSHC/IO/ResourceManager/Constructor_ResourceManager.cpp",
+    "src/OpenSHC/Map/Buildings/BuildingsState/Constructor_BuildingsState.cpp",
+    "src/OpenSHC/Map/Entities/EntityState/Constructor_EntityState.cpp",
+    "src/OpenSHC/Map/LandscapeState/Constructor_LandscapeState.cpp",
+    "src/OpenSHC/Map/MapPropertiesState/MapPropertiesState.cpp",
+    "src/OpenSHC/Map/Navigation/DirectionAlgorithmState/DirectionAlgorithmState.cpp",
+    "src/OpenSHC/Map/Navigation/PathFindingState/Constructor_PathFindingState.cpp",
+    "src/OpenSHC/Map/TileMapState/Constructor_TileMapState.cpp",
+    "src/OpenSHC/Map/Units/TribesState/Constructor_TribesState.cpp",
+    "src/OpenSHC/Map/Units/TroopValueState/Constructor_TroopValueState.cpp",
+    "src/OpenSHC/Map/Units/UnitsState/Constructor_UnitsState.cpp",
+    "src/OpenSHC/Map/WildlifeState/Constructor_WildlifeState.cpp",
+    "src/OpenSHC/Random/RNG/Constructor_RNG.cpp",
+    "src/OpenSHC/Rendering/ViewportRenderState/ViewportRenderState.cpp",
+    "src/OpenSHC/Rendering/WindowInformation/WindowInformation.cpp",
+    "src/OpenSHC/Synchrony/GameSynchronyState/Constructor_GameSynchronyState.cpp",
+    "src/OpenSHC/Text/TextManager/TextManager.cpp",
+    "src/OpenSHC/Text/UserTextHandler/Constructor_UserTextHandler.cpp",
+    "src/OpenSHC/UI/Drawing/PencilRenderCore/PencilRenderCore.cpp",
+    "src/OpenSHC/UI/MenuHandlerState/Destructor_MenuHandlerState.cpp",
+    "src/OpenSHC/UI/MenuModalComposition/Constructor_MenuModalComposition.cpp",
+    "src/OpenSHC/UI/MenuTextInputState/Constructor_MenuTextInputState.cpp",
+    "src/OpenSHC/UI/MenuView/Constructor_MenuView.cpp",
+    "src/OpenSHC/UI/MinimapViewState/Constructor_MinimapViewState.cpp",
+    "src/OpenSHC/UI/ScrollingHandler/Constructor_ScrollingHandler.cpp",
+    "src/OpenSHC/Util/Timing/Stopwatch/Constructor_Stopwatch.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004827e0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Synchrony/Commands/ClickPlaceSiegeTent.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004845b0",
+   "lexicon_files": [
+    "castle_parts.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Synchrony/Commands/CommandSpawnEntity.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00485830",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Synchrony/Commands/SetUnitAssemblyPoint.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00486600",
+   "lexicon_files": [
+    "game_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Synchrony/GameSynchronyState/checkSkirmishGameDefeat.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00486c40",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Pending",
+   "openshc_source": [
+    "src/OpenSHC/Game/Skirmish/SkirmishLobbySetupStructure/commitSkirmishSettings.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00487650",
+   "lexicon_files": [
+    "game_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Synchrony/GameSynchronyState/setupSkirmishLobby.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00487a30",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (75.6% without)",
+   "openshc_source": [
+    "src/OpenSHC/Synchrony/GameSynchronyState/determineGameTicksToPerform.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "0048a7c0",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Synchrony/Commands/SendResyncIntLayer.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0048c230",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Synchrony/GameSynchronyState/initMultiplayerLobbyState.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00490060",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "99.3%",
+   "openshc_status": "Base/index operand order",
+   "openshc_source": [
+    "src/OpenSHC/Game/Skirmish/SkirmishLobbySetupStructure/restoreSkirmishLobbySetup.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00497280",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/doMoveFromTileToTile.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00497b80",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "99.4%",
+   "openshc_status": "One instruction differs: the original stores the asm block's distance local with an immediate 0 while result and target share a zero register, ours stores all three from the register; int, short, long, volatile and three positions of the store measured",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/findLinkageBasedPathThroughFreeTiles.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004999c0",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/computePathLinkageAtTile.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0049b5b0",
+   "lexicon_files": [
+    "tunnel_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/algTunnelerFindTarget.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0049c020",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/setupBabyTreeLocationInfo.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004a1230",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/aggressiveStanceTargetBuildingAtRange.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004a15b0",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/isEnemyUnitWithinDistance.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004a16c0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/findReachableTileNextToFriendlyDefense.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004a1c40",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/isTileInRangeOfKeepRange.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004a1d30",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/isEnemyStructureWithinDistance.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004a2650",
+   "lexicon_files": [
+    "code_only_types.json",
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/isSignPostWithinDistance.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004a2dd0",
+   "lexicon_files": [
+    "fire_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/igniteFireAtTilesDistanceAway.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004a9200",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented (effective match)",
+   "openshc_source": [
+    "src/OpenSHC/Map/Navigation/PathFindingState/isOpponentBuildingInRange.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "004b0390",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "92.2%",
+   "openshc_status": "the original zeroes blendStrength (push edi; xor edi, edi) after the modal-dialog return, ours at entry (declared there, its benefit drops below posX and it gets edi as in the original; declared late it is served first and takes esi); the original updates posX right after the text render, before the currentPlayerFullIDArray test, ours after it (written right after the render, halfWidth is sunk past the render call)",
+   "openshc_source": [
+    "src/OpenSHC/UI/DisplayElements/RenderPlayerInfoOnHoverDisplayElement.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004b2ae0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "game_rules.json"
+   ],
+   "openshc_match": "89.7%",
+   "openshc_status": "WM_KEYUP..WM_SYSKEYUP is a compare chain where the original has a 5-entry jump table with WM_SYSKEYUP on the DefWindowProcA tail; the Z zoom toggle no longer shares the WM_PAINT tail (constant 2 held in esi); the hotkey search reads its first unit with mov where the original uses lea + mov; ESC and cross-switch F-key and Ctrl+Alt+digit paths still share code through goto",
+   "openshc_source": [
+    "src/OpenSHC/Global/WindowMsgProcessingFunc.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004b66c0",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "98.3%",
+   "openshc_status": "The siege engines' colour index folds the original's -8 into the table base, and two reloads at the first unit loop's back edge are swapped (a tie that moves with the declaration count)",
+   "openshc_source": [
+    "src/OpenSHC/UI/MinimapViewState/drawMinimap.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004be590",
+   "lexicon_files": [
+    "game_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented (counted: only the security cookie symbols differ)",
+   "openshc_source": [
+    "src/OpenSHC/Map/MapPropertiesState/setStartingYearAndStartingResources.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "004c1770",
+   "lexicon_files": [
+    "code_only_types.json",
+    "fire_rules.json"
+   ],
+   "openshc_match": "97.1%",
+   "openshc_status": "jmp displacement to the tail-called clearAnyOtherModalDialogs differs; loop-top alignment pad",
+   "openshc_source": [
+    "src/OpenSHC/UI/MenuItems/EditScenario/MenuItemActionHandler_General_CreateEventCallbackFunction.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004c2280",
+   "lexicon_files": [
+    "game_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented (counted: only the resetMouseCursorState tail-jump target differs; it goes through main's trampoline)",
+   "openshc_source": [
+    "src/OpenSHC/Map/MapPropertiesState/updateMilitaryCampaignMissionState.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "004c31a0",
+   "lexicon_files": [
+    "code_only_types.json",
+    "de.json",
+    "fire_rules.json",
+    "game_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "71.6%",
+   "openshc_status": "condition loop: local_a0 takes ebx and this moves to edx where the original keeps this in ebx and local_a0 on the stack; resource sums of conditions 5/6/7 use imul 0x39f4 where the original uses imul 0xe7d with [r*4]; case 8's met block is cross-jumped; event repeat blocks subtract 12 from the month in memory where the original keeps it in a register",
+   "openshc_source": [
+    "src/OpenSHC/Map/MapPropertiesState/processSingleplayerEvents.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004c62c0",
+   "lexicon_files": [
+    "game_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "98.5%",
+   "openshc_status": "Asm differs: the playerSlotID restore takes eax and is scheduled ahead of the hintRevealed[4..7] store, the original loads hintRevealed[4..7] into eax first and the slot ID into ecx; restore statement orders measured, none moves it",
+   "openshc_source": [
+    "src/OpenSHC/Map/MapPropertiesState/loadMap.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004c68d0",
+   "lexicon_files": [
+    "game_rules.json",
+    "trails.json"
+   ],
+   "openshc_match": "82.6%",
+   "openshc_status": "mission defs in head; idiv reg",
+   "openshc_source": [
+    "src/OpenSHC/Game/Skirmish/SetupSkirmishMode.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004c6d30",
+   "lexicon_files": [
+    "ai_lords.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/wipeAICMemory.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004caea0",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/aiUpdateTaxesAndRations.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004cb1b0",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/setNextFarmTypeToBuild.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004cb220",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/aiShouldBuildFarm.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004cb290",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/aiShouldBuildWoodcutter.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004cb330",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/aiShouldBuildQuarry.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004cb4d0",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/aiShouldBuildIronMine.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004cb540",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/aiShouldBuildPitchrig.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004cb5b0",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/shouldNotBeBuildingHovel.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004cdcf0",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/aiShouldAttackOrWaitForTeamCoordination.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004cde60",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/setCurrentAttackStrength.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004d0190",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/teamIsWeakRelativeToEnemy.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004d0280",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/destroyAnyBuildingInCategory.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004d05d0",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/shareGoldAmongTeamMembers.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004d18b0",
+   "lexicon_files": [
+    "ai_lords.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/setInitialAIC.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004d1a00",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/decideOnTribeAttackLocation.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004d1d60",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "66.9%",
+   "openshc_status": "register names only: ebp/ebx and edi/esi swapped",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/sellExcessGoods.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004d1f00",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/requestGoods.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004d28b0",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/aiGiveOuterPatrolCommand.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004d2a70",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/aiGiveRaidInstructions.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004d3320",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "97.2%",
+   "openshc_status": "choice in ebx, not ebp",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/updateAIStrengthState.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004d39b0",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/buyRequiredGoods.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004d3ae0",
+   "lexicon_files": [
+    "ai_rules.json",
+    "recruit_tables.json",
+    "units.json"
+   ],
+   "openshc_match": "50.8%",
+   "openshc_status": "the original keeps 0 in ebx from entry until unitType takes it: declaring unitType at function level gives that, but this then loses edi and i takes ebp instead of the dead playerID slot (quick_diff 0.696 -> 0.670, 301 -> 324 instructions); recruitCount++ (0.673) and an uninitialised behaviourType (the original stores no 0 for it, 0.685) also lower; the raid callee in the same unit (tu_merge) changes nothing",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/aiRecruitUnits.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004d4680",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/selectAttackTarget.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004d48f0",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/aiBuyAndSellGoods.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004d53e0",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AICState/updateAIBehaviour.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004e2050",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "45.2%",
+   "openshc_status": "kind 0.913/delta 3: orientation 6 inner2 counter merged into x by us (original keeps its own spilled counter, trip count still 201), orientation 4 exit values of column/rowBase not folded (original tail uses y=0 and lea -1, add -1), reg alloc (this in ebp, orientation 6 first loop registers renamed)",
+   "openshc_source": [
+    "src/OpenSHC/Rendering/ViewportRenderState/setTileSystemMemoryLookupArrays.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004e2630",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Rendering/ViewportRenderState/renderAssassinClimbingOverlay.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004e3980",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "86.0%",
+   "openshc_status": "remaining: the health-bar type checks reload buildingType for every compare where we keep it in a register, and the health image /10 is computed before the offset switch; armory goods offsets are added after the image-header terms (operand association); a few spots keep 0 in a register where the original uses an immediate",
+   "openshc_source": [
+    "src/OpenSHC/Rendering/ViewportRenderState/renderGmOverlayBuilding.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004e5ed0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "96.1%",
+   "openshc_status": "isZoomedOutUnk is read into a local at the top and re-read after the height call (the original carries it in ecx across the probe loop's back edge); remaining: the original re-reads the field before the loop where our top local is spilled to the stack (a second read is merged by CSE, and the alias/fresh-local forms that avoid the merge move the zero register from edx to edi), plus an eax/ecx swap in the neighbour-direction index (local, operand-order and row-local forms compile identically)",
+   "openshc_source": [
+    "src/OpenSHC/Rendering/ViewportRenderState/computeMouseTileFromScreenPosition.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004e7810",
+   "lexicon_files": [
+    "de.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "91.1%",
+   "openshc_status": "the health-bar arms share one more push before the call than the original (it pushes barX in each arm); unit owner is loaded above the lord test in the original; rest is register naming",
+   "openshc_source": [
+    "src/OpenSHC/Rendering/ViewportRenderState/renderUnits.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004e8cf0",
+   "lexicon_files": [
+    "code_only_types.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "52.5%",
+   "openshc_status": "kind 0.900/delta 53: building mouse-ray magenta test as != with the building ID stored first, tile and offsets read before the orientation chain, wall-cost number drawn with one renderNumberWithShadow per game-mode arm (MSVC hoists the common pushes), siege status overlays read cursorOverlayAnimationFrame into a local before the unit-type switch, entity loop batches after the switch on a render flag (the late tail merge keeps the batch copy of the latch, which then moves up), LT25 loop as a do/while with a continue, rock lookups as rocks[organism - 2000], compare constants as the original spells them (>= 16/511/127/255/10/80/51, <= 2400/160/0, >= 0), health bar drawn with one renderGM per arm (MSVC merges the calls), rotated linkage value tested >= 256, BuildingRenderSomeTypeArray tested >= 0, tree/rock and gate-height arms and the first magenta test in the original order; remaining: the original keeps mapOrientation in esi across the column body and merges the three rotateByteLeft calls, a zero held in edi for the whole function, the dairy/hunter 1/0 flag; the other three magenta tests and the refreshRelatedOne / local_2c arms stay as they are (flipping them grows delta); the COL_MAGENTA tests keep the (ushort) cast (a magenta with bit 15 set would otherwise never match)",
+   "openshc_source": [
+    "src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004ecfe0",
+   "lexicon_files": [
+    "castle_parts.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AIVState/convertAIVBuildingTypeToCommandBuildingType.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004ed410",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AIVState/aiPlaceAIVBuilding.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f0e80",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AIVState/recomputeHeatmaps.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f15c0",
+   "lexicon_files": [
+    "ai_rules.json"
+   ],
+   "openshc_match": "99.0%",
+   "openshc_status": "stepIncrement store schedule",
+   "openshc_source": [
+    "src/OpenSHC/AI/AIVState/aiDecideOnNewBuildings.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004f1860",
+   "lexicon_files": [
+    "ai_rules.json",
+    "funfacts_rules.json",
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/AI/AIVState/updateBuildingsStateAndUpdateAIBuildingDecisions.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f1a60",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/LandscapeState/mapUITreeTypeToLogicalTreeType.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f2280",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "fire_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/LandscapeState/lightUpTree.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f26c0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "tactics_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Trees/UpdateAppleTree.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f3560",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "tactics_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/LandscapeState/placeAppleTree.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f3610",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "funfacts_rules.json",
+    "tactics_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/LandscapeState/selectClosestAppleTree.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f3960",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/LandscapeState/updateTreeStage.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f3d60",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "fire_rules.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Pending",
+   "openshc_source": [
+    "src/OpenSHC/Map/LandscapeState/updateTrees.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "004f4f60",
+   "lexicon_files": [
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/BottomLeftTextDisplayState/renderDisplayedText.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f64a0",
+   "lexicon_files": [
+    "text_message_lookup.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/UI/Menu/renderConstructionMenu.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f6b20",
+   "lexicon_files": [
+    "tactics_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/setupMovementDirectionTranslationMatrix.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f8210",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/getBuildingHurtSFXID.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f94a0",
+   "lexicon_files": [
+    "siege_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/validateWallPlacementAtTile.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f9a60",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/isBuildingPlacementAllowedAtTile.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004f9df0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/validateBuildingPlacementAtTile.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004fa550",
+   "lexicon_files": [
+    "mapper_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/getBuildingSizeForCommandBuildingType.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004fb4d0",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "93.5%",
+   "openshc_status": "Asm differs: an extra movzx and one register choice; kind is read through volatile",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeRock.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "004fbc30",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/getCastleBuildRangeForMapSize.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004ff990",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/getTileHeightIncludingObstacles.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "004fff10",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "99.3 raw, 100 normalized: Only the call target differs: getTotalHeightAtTile is called through a local noinline forwarder",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/getHeightAtTileIncludingOwnersBuildings.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00500bb0",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/setSignpostDistanceForCampaignMission.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00500e20",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/WallAndPitchState/destroyWall.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00502390",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (29.9% without)",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/setLand.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "005029d0",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json",
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/validateWallBuildPath.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00502f30",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json",
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeWalls.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005034a0",
+   "lexicon_files": [
+    "disease_rules.json",
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeDefensiveStructureTile.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005037b0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "map_rules.json",
+    "tunnel_rules.json"
+   ],
+   "openshc_match": "97.3%",
+   "openshc_status": "Register allocation differs, two stack slots swapped",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/checkBuildingCanBePlacedHere.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00504a30",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "94.2%",
+   "openshc_status": "Asm differs: ebp is saved at a different point and the bounds checks are scheduled differently",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/evaluateBuildingPlacementAtCursor.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00506370",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/updateBuildingGraphicsLayer.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00506ad0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/updatePathLinkagesForBuilding.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00506bd0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeWorkshopOrHovel.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00506d40",
+   "lexicon_files": [
+    "disease_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeSiegetowerPlaced.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00507130",
+   "lexicon_files": [
+    "disease_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeTower.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00507420",
+   "lexicon_files": [
+    "disease_rules.json",
+    "siege_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeGatehouseSmall.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00507560",
+   "lexicon_files": [
+    "disease_rules.json",
+    "siege_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeGatehouseLarge.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005076a0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeBarracks.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00507bd0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeEngineersguild.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00507e00",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeTunnelersguild.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00508030",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "98.0%",
+   "openshc_status": "Register allocation differs",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeOilsmelter.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00508250",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeQuarry.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00509180",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "volatile: GMFirstPictureIndex entries are read through a volatile cast (GM_FIRST_PICTURE_INDEX) for the match",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/updateGfxLayer.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "005116e0",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placePitchDitch.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00511df0",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/setupTileMapSections.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00512940",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/setTerrain.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00514520",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeKillingPit.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005146d0",
+   "lexicon_files": [
+    "code_only_types.json",
+    "disease_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeKeep.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00514f30",
+   "lexicon_files": [
+    "map_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeWheatfarm.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005154d0",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeDairyfarm.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00515a20",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/clearBuildingFromTerrain.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005162d0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "code_only_types.json",
+    "de.json",
+    "entrances.json",
+    "observations_rules.json"
+   ],
+   "openshc_match": "97.3%",
+   "openshc_status": "Style pass, asm differs",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/placeBuilding.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00516b80",
+   "lexicon_files": [
+    "ai_rules.json",
+    "code_only_types.json",
+    "fire_rules.json",
+    "melee_rules.json",
+    "siege_rules.json",
+    "tunnel_rules.json"
+   ],
+   "openshc_match": "89.5%",
+   "openshc_status": "Asm differs: tail merge and stack slots; destroyed is volatile",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/processDamageToBuilding.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00517790",
+   "lexicon_files": [
+    "code_only_types.json",
+    "siege_rules.json",
+    "tunnel_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "99.9 raw: Instruction scheduling differs: one byte store is placed later",
+   "openshc_source": [
+    "src/OpenSHC/Map/TileMapState/processEntityDamageToBuildingCollateral.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "0051be60",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/TroopValueState/registerSpottedEnemyTile.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0051c570",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/TroopValueState/ifNecessaryThrowOilAutomatically.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0051c800",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/TroopValueState/commandUnitsToMoveToKeep.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0051d7f0",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/TroopValueState/updateTribeBehaviorBasedOnBehaviorType.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00525ba0",
+   "lexicon_files": [
+    "eye_catalog.json"
+   ],
+   "openshc_match": "96.5%",
+   "openshc_status": "96.5 at best TU symbol count (shift_sweep), 96.1 as built: main's EntityLogicalStateShort typedef in Entity.hpp shifts the symbol numbering and swaps the x/y reloads at the spawn loop; no shift reaches 100",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/TribesState/createAnimal.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00525f20",
+   "lexicon_files": [
+    "eye_catalog.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/TribesState/spawnDeerLionOrRabbit.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005261b0",
+   "lexicon_files": [
+    "funfacts_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/TribesState/respawnDeer.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00527440",
+   "lexicon_files": [
+    "game_rules.json"
+   ],
+   "openshc_match": "95.7%",
+   "openshc_status": "structure matches; prologue push order and the solitary flag cleared from esi where the original uses ebx (zero-constant register split)",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/TribesState/spawnQueuedReinforcementWaves.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00527c80",
+   "lexicon_files": [
+    "code_only_types.json",
+    "de.json",
+    "entrances.json",
+    "eye_catalog.json"
+   ],
+   "openshc_match": "61.9%",
+   "openshc_status": "frame 0x20 vs 0x1c: the disband price packs into id's home instead of tribeID's, and the id copy and the loop counters take two slots where the original shares one; SHOOT_TARGET tail merged into UNIT_ATTACK_UNIT, register allocation",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/TribesState/giveTribeAnInstruction.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "0052ba10",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/WildlifeState/updateWildlifeGrid.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0052e830",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/assignPeasantToBuilding.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0052e960",
+   "lexicon_files": [
+    "recruit_tables.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/euroRecruit.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0052ec10",
+   "lexicon_files": [
+    "recruit_tables.json",
+    "units.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/nonEuroRecruit.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0052edc0",
+   "lexicon_files": [
+    "funfacts_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/disbandUnit.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0052eed0",
+   "lexicon_files": [
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/assignNameToUnit.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0052f7e0",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/calculateUnitMovementSpeed.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00530650",
+   "lexicon_files": [
+    "ai_rules.json",
+    "funfacts_rules.json",
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/makeUnitsDisappearThatCannotReachTheKeep.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00530720",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateLaddermanSetClimbData.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00530760",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/DetachLadderman.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00530c40",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/ConsiderHavingABreakNow.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00530cf0",
+   "lexicon_files": [
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/SetStateToFreetimeWalking.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00530d70",
+   "lexicon_files": [
+    "fear_factor.json",
+    "tactics_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/ComputeGoodsProduced.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00531000",
+   "lexicon_files": [
+    "eye_catalog.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/shouldUnitsEngageInMelee.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005311f0",
+   "lexicon_files": [
+    "fear_factor.json",
+    "melee_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/computeDamageFearFactorBonus.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00531220",
+   "lexicon_files": [
+    "melee_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/processUnitAttackOtherUnit.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00531920",
+   "lexicon_files": [
+    "code_only_types.json",
+    "disease_rules.json",
+    "funfacts_rules.json",
+    "spread_rules.json",
+    "tactics_rules.json"
+   ],
+   "openshc_match": "96.3%",
+   "openshc_status": "Style pass, asm differs: four register / load-order choices left; the reading is one side of a tie that moves with the declaration count",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/processEntityDamageToUnit.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00532460",
+   "lexicon_files": [
+    "fire_rules.json",
+    "spread_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/processFireDamageToUnit.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00532ba0",
+   "lexicon_files": [
+    "eye_catalog.json",
+    "melee_rules.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/recomputeTroopValuesForPlayer.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005334a0",
+   "lexicon_files": [
+    "recruit_tables.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/getRemainingRequiredEngineers.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00533d50",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/updateUnitFadeAndVisibilityNearStructures.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00533fc0",
+   "lexicon_files": [
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/despawnUnreachableUnit.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00534130",
+   "lexicon_files": [
+    "ai_rules.json",
+    "siege_rules.json",
+    "tunnel_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/applyTunnelDamageAlongPathPlan.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005343f0",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/setWorkplaceBuildingEntryAsTarget.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005346d0",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/selectNewBlessingTarget.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00536780",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/isTowerTileOvercrowdedByCurrentPlayer.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00537700",
+   "lexicon_files": [
+    "tunnel_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/findTunnelTarget.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0053b8e0",
+   "lexicon_files": [
+    "sight_terrain_rules.json",
+    "tunnel_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/setUnitValues.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0053cae0",
+   "lexicon_files": [
+    "eye_catalog.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/getEnemyUnitIDNearby.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0053e820",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/commitUnitLocation.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0053eaa0",
+   "lexicon_files": [
+    "de.json",
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdatePeasant.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0053f940",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateOx.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00540040",
+   "lexicon_files": [
+    "code_only_types.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/ifOnADefensiveStructureSetDestinationInDirectionOfTarget.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005401d0",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateMiner.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00540440",
+   "lexicon_files": [
+    "disease_rules.json",
+    "funfacts_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateHealer.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00540ec0",
+   "lexicon_files": [
+    "observations_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateInnkeeper.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00542d10",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "57.0%",
+   "openshc_status": "worker-state test written as an if chain (/GL kind 0.9475 -> 0.9503, delta 18 -> 14; raw 58.0 -> 54.5); register allocation differs: the original keeps the slot ID in ebp, zero in ebx then edx, and -1 in ebx; ours keeps zero in ebx throughout and -1 in ebp",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateCow.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00543340",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json",
+    "fire_rules.json",
+    "lore_spec.json",
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateFireWatch.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00544750",
+   "lexicon_files": [
+    "tunnel_rules.json"
+   ],
+   "openshc_match": "84.2%",
+   "openshc_status": "register allocation differs: the original keeps the owner in ebp and reloads the slot ID from memory; ours keeps the slot ID in ebp",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateSiegeTower.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "005459b0",
+   "lexicon_files": [
+    "ai_rules.json",
+    "code_only_types.json",
+    "siege_rules.json",
+    "tunnel_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateBatteringRam.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00546bc0",
+   "lexicon_files": [
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateMother.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005477c0",
+   "lexicon_files": [
+    "observations_rules.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateChild.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00549090",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateJuggler.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00549650",
+   "lexicon_files": [
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateFireEater.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00549b30",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json",
+    "fear_factor.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/SetRestingForUnit.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00549c70",
+   "lexicon_files": [
+    "melee_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented (counted: only the address labels of the seven directionTranslationMatrix[SomeY - 1] operands differ)",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/processMeleeInitiation.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "0054a7b0",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "78.2%",
+   "openshc_status": "Asm differs: separate Y-distance local in the stance block; the rest is register allocation after the enemy loop",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/findNearestEnemyAndHeadTowardsIt.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "0054b0d0",
+   "lexicon_files": [
+    "de.json",
+    "eye_catalog.json",
+    "sight_terrain_rules.json",
+    "unit_ranges.json"
+   ],
+   "openshc_match": "86.6%",
+   "openshc_status": "86.6 with OPENSHC_FUNCTION_VISIBILITY_UNITS on, asm differs: the prologue's owner / score registers, the entity type's register, a few load orders and the 16-bit wall micro coordinates (76.4% without: there LTCG sees xyAreValid, which the original has in another unit, and ebp holds a zero where the original keeps it in edx and gives ebp the targeting type's address)",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/acquireShootTarget.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "0054bfc0",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/updateClimbing.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0054c1c0",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/unitClimbing.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0054c710",
+   "lexicon_files": [
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "95.6 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateWoodcutter.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "0054d8f0",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "lore_spec.json",
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "73.6 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateFletcher.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "0054e6c0",
+   "lexicon_files": [
+    "de.json",
+    "siege_rules.json",
+    "sight_terrain_rules.json",
+    "tunnel_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateTunneler.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0054f860",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "lore_spec.json",
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "96.3 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateHunter.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00550a50",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateQuarryMason.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00550d70",
+   "lexicon_files": [
+    "de.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateQuarryWorker.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00551980",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "lore_spec.json",
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "94.1 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdatePitchman.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "005521d0",
+   "lexicon_files": [
+    "lore_spec.json",
+    "observations_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateWheatFarmer.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00552f80",
+   "lexicon_files": [
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented, 99.7 with main's current headers (100.0 on reimpl/UnitsState-100, source unchanged): the owner pushed for getBuildingThatCanStoreThisResource is loaded into eax, ecx in the original (#414)",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateHopsFarmer.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00553ae0",
+   "lexicon_files": [
+    "lore_spec.json",
+    "tactics_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "94.6 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateAppleFarmer.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00554500",
+   "lexicon_files": [
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "93.9 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateDairyFarmer.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00554cc0",
+   "lexicon_files": [
+    "de.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateMiller.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00555880",
+   "lexicon_files": [
+    "de.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "93.2 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateBaker.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "005565d0",
+   "lexicon_files": [
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "93.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateBrewer.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00557230",
+   "lexicon_files": [
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "81.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdatePoleTurner.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00557f70",
+   "lexicon_files": [
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "93.1 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateBlacksmith.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00558cb0",
+   "lexicon_files": [
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "90.3 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateArmorer.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "005598d0",
+   "lexicon_files": [
+    "de.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "92.9 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateTanner.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "0055a800",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateCrusaderArcher.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0055c7b0",
+   "lexicon_files": [
+    "de.json",
+    "siege_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateCrossbowman.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0055da50",
+   "lexicon_files": [
+    "ai_rules.json",
+    "de.json",
+    "siege_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateSpearman.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0055f110",
+   "lexicon_files": [
+    "de.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdatePikeman.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00560700",
+   "lexicon_files": [
+    "de.json",
+    "melee_rules.json"
+   ],
+   "openshc_match": "98.7%",
+   "openshc_status": "98.7 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; register choices only: the constants 1 and 0 of the walking state swap eax and ecx, and one dead lea after the moat countdown targets eax instead of esi",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateMaceman.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00561c10",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateSwordsman.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00562aa0",
+   "lexicon_files": [
+    "de.json",
+    "recruit_tables.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateKnight.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00563910",
+   "lexicon_files": [
+    "de.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateLadderman.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00564250",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "85.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateEngineer.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00566010",
+   "lexicon_files": [
+    "de.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateMinerIronFetcher.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00566750",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "popularity_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdatePriest.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00567640",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateMonk.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0056b970",
+   "lexicon_files": [
+    "de.json",
+    "entrances.json",
+    "lore_spec.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateHunterDog.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "0056c560",
+   "lexicon_files": [
+    "de.json",
+    "game_rules.json"
+   ],
+   "openshc_match": "77.1%",
+   "openshc_status": "register allocation differs: the original keeps owner in edx and building in ebx at the top and never enregisters currentGameMode (ours holds it in edx); 0 and 1 held in ebp/edi in the wall-attack arm; the two hurt-SFX calls share one tail",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateLord.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "00570400",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateArabianArcher.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00571c00",
+   "lexicon_files": [
+    "de.json",
+    "siege_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "91.7 with OPENSHC_FUNCTION_VISIBILITY_UNITS off",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateSlave.cpp"
+   ],
+   "kind": "identical_with_note"
+  },
+  {
+   "address": "00572e80",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateSlinger.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005744d0",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateAssassin.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00575820",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateHorseArcher_DoShooting.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00575c40",
+   "lexicon_files": [
+    "de.json",
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateArabianSwordsman.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005769f0",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateFireThrower.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00577cc0",
+   "lexicon_files": [
+    "fire_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateFireBallista.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00578c40",
+   "lexicon_files": [
+    "sight_terrain_rules.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/processUnitMove.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "00579300",
+   "lexicon_files": [
+    "buildings_spec.json",
+    "de.json",
+    "disease_rules.json",
+    "melee_rules.json",
+    "popularity_rules.json",
+    "sight_terrain_rules.json",
+    "tunnel_rules.json"
+   ],
+   "openshc_match": "97.5%",
+   "openshc_status": "Style pass, asm differs: one block behind processUnitMove, the original reloads the slot after the fade store",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UnitsState/updateUnits.cpp"
+   ],
+   "kind": "near"
+  },
+  {
+   "address": "0057ab50",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "100.0%",
+   "openshc_status": "Reimplemented",
+   "openshc_source": [
+    "src/OpenSHC/Map/Units/UpdateHorseArcher.cpp"
+   ],
+   "kind": "identical"
+  },
+  {
+   "address": "005b7b60",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "0.0%",
+   "openshc_status": "Pending",
+   "openshc_source": [],
+   "kind": "data"
+  },
+  {
+   "address": "005b7ba0",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "0.0%",
+   "openshc_status": "Pending",
+   "openshc_source": [],
+   "kind": "data"
+  },
+  {
+   "address": "005b7be0",
+   "lexicon_files": [
+    "de.json"
+   ],
+   "openshc_match": "0.0%",
+   "openshc_status": "Pending",
+   "openshc_source": [],
+   "kind": "data"
+  }
+ ]
+}

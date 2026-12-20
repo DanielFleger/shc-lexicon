@@ -140,7 +140,7 @@
   }
  ],
  "anim_gm1": null,
- "note": "Code: decompiled_castle.c (C:). UpdateKeepStronghold @ 00417aa0 (C:1544-1592): sets displayOwnerFlag and field20_0x38 = 0x1b (what these draw here: not read). Each update sets its health back to full, so the keep itself is never worn down. Every 4th game tick (not in the editor or in 'Siege That') it moves the scenario's start gold into the treasury: 100 per step while more than 1000 are left, 10 while more than 100, else 1.",
+ "note": "Code: decompiled_castle.c (C:). UpdateKeepStronghold @ 00417aa0 (C:1544-1592): sets displayOwnerFlag and field20_0x38 = 0x1b (OpenSHC: extraAnimationSprite1 = 27, an extra animation picture). Each update sets its health back to full, so the keep itself is never worn down. Every 4th game tick (not in the editor or in 'Siege That') it moves the scenario's start gold into the treasury: 100 per step while more than 1000 are left, 10 while more than 100, else 1.",
  "production": [],
  "liga_delivery": [],
  "blocks": [],

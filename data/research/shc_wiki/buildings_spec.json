@@ -1706,7 +1706,7 @@
    "videos": [],
    "goods": [],
    "stage": "B: update function read from the code (03.12.2026)",
-   "note": "Code: decompiled_castle.c (C:). UpdateArmory @ 00412730 (C:610-903): every 4th game tick (not in the editor or in 'Siege That', and only while the owner's counter someCountdown01 is 0 - its meaning not read) it takes one piece of each of the scenario's start weapons and armour - bow, crossbow, spear, pike, mace, sword, leather armour, metal armour - into the armory, as long as an armory has space (getArmoryIDIfSpaceLeft)."
+   "note": "Code: decompiled_castle.c (C:). UpdateArmory @ 00412730 (C:610-903): every 4th game tick (not in the editor or in 'Siege That', and only while the owner's counter someCountdown01 is 0 - OpenSHC calls it goodsDeliveryDelay: it is set to 160 when the owner kills a lord and loots his goods, then counts down again in resetCountsAndStatistics) it takes one piece of each of the scenario's start weapons and armour - bow, crossbow, spear, pike, mace, sword, leather armour, metal armour - into the armory, as long as an armory has space (getArmoryIDIfSpaceLeft)."
   },
   "Barracks": {
    "bt": 9,
@@ -2178,7 +2178,7 @@
    "videos": [],
    "goods": [],
    "stage": "B: update function read from the code (03.12.2026)",
-   "note": "Code: decompiled_castle.c (C:). UpdateKeepStoneKeep @ 004179b0 (C:1493-1541): sets displayOwnerFlag and field20_0x38 = 0x18 (what these draw here: not read). Each update sets its health back to full, so the keep itself is never worn down. Every 4th game tick (not in the editor or in 'Siege That') it moves the scenario's start gold into the treasury: 100 per step while more than 1000 are left, 10 while more than 100, else 1.",
+   "note": "Code: decompiled_castle.c (C:). UpdateKeepStoneKeep @ 004179b0 (C:1493-1541): sets displayOwnerFlag and field20_0x38 = 0x18 (OpenSHC: extraAnimationSprite1 = 24, an extra animation picture). Each update sets its health back to full, so the keep itself is never worn down. Every 4th game tick (not in the editor or in 'Siege That') it moves the scenario's start gold into the treasury: 100 per step while more than 1000 are left, 10 while more than 100, else 1.",
    "parts": [
     {
      "n": 1,
@@ -2246,7 +2246,7 @@
    "videos": [],
    "goods": [],
    "stage": "B: update function read from the code (03.12.2026)",
-   "note": "Code: decompiled_castle.c (C:). UpdateKeepStronghold @ 00417aa0 (C:1544-1592): sets displayOwnerFlag and field20_0x38 = 0x1b (what these draw here: not read). Each update sets its health back to full, so the keep itself is never worn down. Every 4th game tick (not in the editor or in 'Siege That') it moves the scenario's start gold into the treasury: 100 per step while more than 1000 are left, 10 while more than 100, else 1.",
+   "note": "Code: decompiled_castle.c (C:). UpdateKeepStronghold @ 00417aa0 (C:1544-1592): sets displayOwnerFlag and field20_0x38 = 0x1b (OpenSHC: extraAnimationSprite1 = 27, an extra animation picture). Each update sets its health back to full, so the keep itself is never worn down. Every 4th game tick (not in the editor or in 'Siege That') it moves the scenario's start gold into the treasury: 100 per step while more than 1000 are left, 10 while more than 100, else 1.",
    "parts": [
     {
      "n": 1,

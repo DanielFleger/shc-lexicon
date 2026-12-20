@@ -94,7 +94,7 @@
    }
   ],
   "anim_gm1": null,
-  "note": "Code: decompiled_castle.c (C:). UpdateArmory @ 00412730 (C:610-903): every 4th game tick (not in the editor or in 'Siege That', and only while the owner's counter someCountdown01 is 0 - its meaning not read) it takes one piece of each of the scenario's start weapons and armour - bow, crossbow, spear, pike, mace, sword, leather armour, metal armour - into the armory, as long as an armory has space (getArmoryIDIfSpaceLeft).",
+  "note": "Code: decompiled_castle.c (C:). UpdateArmory @ 00412730 (C:610-903): every 4th game tick (not in the editor or in 'Siege That', and only while the owner's counter someCountdown01 is 0 - OpenSHC calls it goodsDeliveryDelay: it is set to 160 when the owner kills a lord and loots his goods, then counts down again in resetCountsAndStatistics) it takes one piece of each of the scenario's start weapons and armour - bow, crossbow, spear, pike, mace, sword, leather armour, metal armour - into the armory, as long as an armory has space (getArmoryIDIfSpaceLeft).",
   "production": [],
   "liga_delivery": [],
   "blocks": [],

@@ -17,10 +17,10 @@ GOLD_DE = ("Jeder Durchlauf setzt seine Gesundheit wieder auf voll, der Bergfrie
 NOTES = {
     "Armory": (
         "UpdateArmory @ 00412730 (C:610-903): every 4th game tick (not in the editor or in 'Siege That', and only while the owner's counter "
-        "someCountdown01 is 0 - its meaning not read) it takes one piece of each of the scenario's start weapons and armour - bow, crossbow, spear, pike, mace, sword, leather "
+        "someCountdown01 is 0 - OpenSHC calls it goodsDeliveryDelay: it is set to 160 when the owner kills a lord and loots his goods, then counts down again in resetCountsAndStatistics) it takes one piece of each of the scenario's start weapons and armour - bow, crossbow, spear, pike, mace, sword, leather "
         "armour, metal armour - into the armory, as long as an armory has space (getArmoryIDIfSpaceLeft).",
         "UpdateArmory @ 00412730 (C:610-903): Jeden 4. Spieltakt (nicht im Editor und nicht in 'Siege That', und nur solange der Zähler "
-        "someCountdown01 des Besitzers 0 ist - seine Bedeutung nicht gelesen) holt sie je ein Stück der Start-Waffen und -Rüstungen des Szenarios - Bogen, Armbrust, Speer, Pike, Streitkolben, "
+        "someCountdown01 des Besitzers 0 ist - OpenSHC nennt ihn goodsDeliveryDelay: Er wird auf 160 gesetzt, wenn der Besitzer einen Burgherrn tötet und dessen Waren erbeutet, und zählt danach in resetCountsAndStatistics wieder herunter) holt sie je ein Stück der Start-Waffen und -Rüstungen des Szenarios - Bogen, Armbrust, Speer, Pike, Streitkolben, "
         "Schwert, Lederrüstung, Metallrüstung - in die Waffenkammer, solange eine Waffenkammer Platz hat (getArmoryIDIfSpaceLeft)."),
     "Barracks": (
         "UpdateBarracks @ 00411480 (C:39-73): adds itself to the buildings an AI can attack (addBuildingToTargetableBuildings) and adds 10 to the owner's counter someCount04 (meaning not "
@@ -33,10 +33,10 @@ NOTES = {
         "UpdateMercenaryPost @ 004113c0 (C:2-36): wie die Unterkünfte, mit 5 statt 10 auf someCount04; " + FLAG_DE + ". Das Anwerben steht nicht in "
         "dieser Funktion."),
     "Manor house": ("UpdateKeepManorHouse @ 004178e0 (C:1444-1490). " + GOLD_EN, "UpdateKeepManorHouse @ 004178e0 (C:1444-1490). " + GOLD_DE),
-    "Stone keep": ("UpdateKeepStoneKeep @ 004179b0 (C:1493-1541): sets displayOwnerFlag and field20_0x38 = 0x18 (what these draw here: not read). " + GOLD_EN,
-                   "UpdateKeepStoneKeep @ 004179b0 (C:1493-1541): setzt displayOwnerFlag und field20_0x38 = 0x18 (was das hier zeichnet: nicht gelesen). " + GOLD_DE),
-    "Stronghold": ("UpdateKeepStronghold @ 00417aa0 (C:1544-1592): sets displayOwnerFlag and field20_0x38 = 0x1b (what these draw here: not read). " + GOLD_EN,
-                   "UpdateKeepStronghold @ 00417aa0 (C:1544-1592): setzt displayOwnerFlag und field20_0x38 = 0x1b (was das hier zeichnet: nicht gelesen). " + GOLD_DE),
+    "Stone keep": ("UpdateKeepStoneKeep @ 004179b0 (C:1493-1541): sets displayOwnerFlag and field20_0x38 = 0x18 (OpenSHC: extraAnimationSprite1 = 24, an extra animation picture). " + GOLD_EN,
+                   "UpdateKeepStoneKeep @ 004179b0 (C:1493-1541): setzt displayOwnerFlag und field20_0x38 = 0x18 (OpenSHC: extraAnimationSprite1 = 24, ein zusätzliches Animationsbild). " + GOLD_DE),
+    "Stronghold": ("UpdateKeepStronghold @ 00417aa0 (C:1544-1592): sets displayOwnerFlag and field20_0x38 = 0x1b (OpenSHC: extraAnimationSprite1 = 27, an extra animation picture). " + GOLD_EN,
+                   "UpdateKeepStronghold @ 00417aa0 (C:1544-1592): setzt displayOwnerFlag und field20_0x38 = 0x1b (OpenSHC: extraAnimationSprite1 = 27, ein zusätzliches Animationsbild). " + GOLD_DE),
     "Outpost": (
         "UpdateOutpostBuilding @ 00411540 (C:76-607), the same function for both outposts: a unit spawner. It keeps a guard of 6 or 7 archers "
         "(random once; European archers, Arabian archers at the Arabian outpost) and spawns a missing one every 1201 updates (countdown 0x4B0 below 0, C:188-195). From the table "
