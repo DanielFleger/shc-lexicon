@@ -1,0 +1,45 @@
+{
+ "_about": "SHC lexicon gap 2 'wie oft eine Einheit im Nahkampf zuschlaegt' (capability sheet 20.12.2026, point Militaer 1). Read from the Ghidra export of Stronghold Crusader.exe (sha256 3bb0a8c1...) on 20.12.2026 by SAI. Line numbers are lines of the function's pseudocode in the export. Base game only. Damage values per pair: units.json melee_damage_to (DAT_MELEE_DAMAGE, checked against the exe 20.12.2026).",
+ "rules": [
+  {
+   "en": "There is no strike rhythm: while a unit has an enemy in melee reach, the game takes the melee table value off that enemy's health in every game tick. The swing animation only shows it (it runs with animationSpeed 2 for macemen; the hurt sound plays at picture 7).",
+   "de": "Es gibt keinen Schlagtakt: Solange eine Einheit einen Feind in Nahkampfreichweite hat, zieht das Spiel diesem in jedem Spieltakt den Tabellenwert vom Leben ab. Die Schwing-Animation zeigt das nur (beim Streitkolbenkämpfer mit animationSpeed 2; der Treffer-Ton kommt bei Bild 7).",
+   "source": "updateUnits @ 00579300 line 528 calls processMeleeInitiation for every unit each tick; processMeleeInitiation @ 00549c70 lines 445-472 calls processUnitAttackOtherUnit @ 00531220, which subtracts the value (lines 29-45); UpdateMaceman @ 00560700 lines 493-553"
+  },
+  {
+   "en": "Damage per tick = DAT_MELEE_DAMAGE[attacker type][target type], times (fear factor level + 20) x 5 / 100 of the attacker's owner (good things raise it up to x 1.25 at level +5, bad things lower it to x 0.75 at level -5); the lord always does the plain table value.",
+   "de": "Schaden je Takt = DAT_MELEE_DAMAGE[Angreiferart][Zielart], mal (Angstfaktor-Stufe + 20) x 5 / 100 des Besitzers (gute Dinge heben bis x 1,25 bei Stufe +5, böse senken bis x 0,75 bei Stufe -5); der Burgherr macht immer den reinen Tabellenwert.",
+   "source": "processUnitAttackOtherUnit @ 00531220 lines 29-33; ComputeDamageFearFactorBonus @ 005311f0"
+  },
+  {
+   "en": "Examples at fear factor 0 and 40 ticks per second: a maceman (75 per tick against a spearman) kills a spearman (10000 health) in 134 ticks, about 3.4 seconds; a European swordsman against another (50 per tick, 25000 health) needs 500 ticks, 12.5 seconds.",
+   "de": "Beispiele bei Angstfaktor 0 und 40 Takten je Sekunde: Ein Streitkolbenkämpfer (75 je Takt gegen einen Lanzenträger) tötet einen Lanzenträger (10000 Leben) in 134 Takten, etwa 3,4 Sekunden; ein europäischer Schwertkämpfer gegen einen anderen (50 je Takt, 25000 Leben) braucht 500 Takte, 12,5 Sekunden.",
+   "source": "units.json (DAT_BASE_HP, melee_damage_to) - computed: ceil(health / value)"
+  },
+  {
+   "en": "Melee reach: each tick the unit first keeps its current enemy if that one is still within reach (height difference under 32). Otherwise it looks at its own tile and the 24 tiles around it (two tiles in every direction), in an order that depends on the direction it faces, and takes the first enemy whose height differs by less than 33; that enemy is attacked in the same tick. With no enemy there the attack ends.",
+   "de": "Nahkampfreichweite: In jedem Takt behält die Einheit zuerst ihren bisherigen Feind, wenn er noch in Reichweite ist (Höhenunterschied unter 32). Sonst sieht sie ihr eigenes Feld und die 24 Felder um sich an (zwei Felder in jede Richtung), in einer Reihenfolge, die von ihrer Blickrichtung abhängt, und nimmt den ersten Feind, dessen Höhe um weniger als 33 abweicht; dieser wird im selben Takt angegriffen. Ist dort keiner, endet der Angriff.",
+   "source": "processMeleeInitiation @ 00549c70 lines 70-181 (occupancy of own tile and the 24 around), 366-411 (old target first, height < 0x20), 412-443 (order field117_0x11cf4[facingDirection], height < 0x21, getEnemyUnitIDNearby), 475-478"
+  },
+  {
+   "en": "A unit only runs this check when it is already fighting, or when its last look found an enemy close: within 150 micro units (about 19 tiles) for most units, 50 (about 6 tiles) for units whose isSelectable_OR_matchTime is 0, 270 (about 34 tiles) when its stateBasedSpeed is 1 or more. Wolves always run it, and units with unknownTestAgainst0_1 set run it every 16 ticks (outside the campaign, or with more than 100 units). Because the look happens only every 64, 128 or 256 ticks (sight_terrain_rules.json), a unit can stand next to an enemy for up to that long before it starts to fight.",
+   "de": "Eine Einheit macht diese Prüfung nur, wenn sie schon kämpft oder ihr letzter Blick einen nahen Feind gefunden hat: bis 150 Mikroeinheiten (etwa 19 Felder) bei den meisten Einheiten, 50 (etwa 6 Felder) bei Einheiten mit isSelectable_OR_matchTime 0, 270 (etwa 34 Felder), wenn ihr stateBasedSpeed 1 oder mehr ist. Wölfe prüfen immer, und Einheiten mit gesetztem unknownTestAgainst0_1 prüfen alle 16 Takte (außerhalb des Feldzugs oder bei mehr als 100 Einheiten). Weil der Blick nur alle 64, 128 oder 256 Takte kommt (sight_terrain_rules.json), kann eine Einheit so lange neben einem Feind stehen, bevor sie kämpft.",
+   "source": "processMeleeInitiation @ 00549c70 lines 38-58; closestEnemyMicroDistance from updateUnits @ 00579300 lines 370-385"
+  },
+  {
+   "en": "Who fights at all: only unit kinds with DAT_UNIT_CAN_MELEE, not hidden (inside a building or under ground), alive and in normal state. The attacked enemy fights back at the attacker if it can and has no other target.",
+   "de": "Wer überhaupt kämpft: nur Arten mit DAT_UNIT_CAN_MELEE, nicht versteckt (im Gebäude oder unter der Erde), lebend und im Normalzustand. Der angegriffene Feind wehrt sich gegen den Angreifer, wenn er kann und kein anderes Ziel hat.",
+   "source": "processMeleeInitiation @ 00549c70 lines 38-43, 446-454"
+  }
+ ],
+ "open": [
+  {
+   "en": "Which order field117_0x11cf4 gives per facing direction - which neighbour is taken first.",
+   "de": "Welche Reihenfolge field117_0x11cf4 je Blickrichtung ergibt - welcher Nachbar zuerst genommen wird."
+  },
+  {
+   "en": "Whether siege engines and buildings are hit by the same path (this file covers unit against unit).",
+   "de": "Ob Belagerungsgeräte und Gebäude über denselben Weg getroffen werden (diese Datei behandelt Einheit gegen Einheit)."
+  }
+ ]
+}

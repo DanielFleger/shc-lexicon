@@ -329,6 +329,7 @@ def building_page():
     h = names_helper()
     spec = json.load(io.open(os.path.join(DATA, "buildings_spec.json"), encoding="utf-8"))
     props = json.load(io.open(os.path.join(DATA, "building_properties.json"), encoding="utf-8"))
+    maps = json.load(io.open(os.path.join(DATA, "map_rules.json"), encoding="utf-8"))
     rec = {}
     for f in glob.glob(os.path.join(DATA, "buildings", "*.json")):
         r = json.load(io.open(f, encoding="utf-8"))
@@ -365,7 +366,7 @@ def building_page():
                 shown, cost, hp, r["employees"]["game"] or "-", r["population_provided"]["game"] or "-", per_trip(r),
                 blocks, " (may stand on marsh)" if p.get("on_marsh") else ""))
         sections += ["## " + title, "",
-                     "| Building | Cost | Hitpoints | Workers | Housing | Goods per trip (campaign / skirmish) | Blocks enemy building nearby |",
+                     "| Building | Cost | Hitpoints | Workers | Housing | Goods per trip (campaign / skirmish) | Counts as enemy building |",
                      "|---|---|---|---|---|---|---|", *rows, ""]
     missing = [n for n in spec["order"] if n not in seen]
     assert not missing, "buildings without a section: %s" % missing
@@ -389,19 +390,19 @@ def building_page():
         "* **Goods per trip**: the number a worker brings from one production run. Outside the campaign (skirmish, multiplayer) "
         "most buildings get +50 productivity, so on average 1.5 times as much; the half goods carry over to the next trip "
         "(ComputeGoodsProduced @ 0x00530d70, decompiled_helpers.c lines 4688-4718 in the SHC lexicon). Bad things of the fear "
-        "factor raise it further, good things never lower it. \"-\" = the worker has more than one production call, see the "
-        "lexicon.",
-        "* **Blocks enemy building nearby** = DAT_BuildingTypeOwnable. In skirmish and multiplayer no tile of a new building "
-        "may lie within 7 tiles (counted along walkable tiles) of such a building of another team, or of another team's wall "
-        "(isOpponentBuildingInRange @ 004a9200 lines 49-62, called by checkBuildingCanBePlacedHere @ 005037b0 lines 177-181).",
-        "* No building may be placed while a living enemy unit stands closer than 15 tiles in a straight line (30 in the "
-        "campaign) - checkBuildingCanBePlacedHere lines 155-172, isEnemyTooCloseUnk @ 004a15b0 lines 19-35. In the map editor "
-        "and in Siege That these two checks work differently (lines 143-154). A player can have at most 10 caged war dogs "
-        "(lines 134-137).",
-        "* Every number in the tables was compared byte for byte with Stronghold Crusader.exe (94 data tables, no "
-        "difference). For the barracks and the mercenary post the worker table says 1; what that worker does is not read yet.",
+        "factor raise it further, good things never lower it. A single number = no boost (the same everywhere); \"-\" = the "
+        "worker has more than one production call, see the lexicon. These numbers are computed from the base values, not read "
+        "as a table.",
+        "* **Counts as enemy building** = DAT_BuildingTypeOwnable: only these buildings of another team count in the "
+        "7-tile rule for towers, gatehouses and moats below (isOpponentBuildingInRange @ 004a9200 lines 49-62).",
+        "* Cost, hitpoints, workers, housing and 'counts as enemy building' come from data tables that were compared byte for "
+        "byte with Stronghold Crusader.exe (94 tables, no difference). For the barracks and the mercenary post the worker table says 1; what that worker does is not read yet.",
         "",
         *sections,
+        "## Where a building may stand near the enemy",
+        "",
+        *["* %s  \n  <sub>Source: %s</sub>" % (x["en"], x["code"]) for x in maps["distance"]],
+        "",
         "---",
         "",
         "*Read from the game code by the SamurAI project; workers' paths, production times and the Team-Liga values are in the "

@@ -1765,25 +1765,29 @@ def main(out, stamp):
     points += disease_points({"ui": ui, "src": src, "gt": game_text, "esc": esc,
                               "cr_en": _cr(_tx["en"], _tx["text_start_byte"]), "cr_de": _cr(_tx["de"], _tx["text_start_byte"])})
     # 11 and 12 game areas 'Taktiken' and 'Funfacts' (same list, items 8 and 9; Daniel 14.12.2026): tactics_section.py;
-    # the parts after them moved two numbers up (13 open points, 14 full reports, 15 formulas as code)
+    # the parts after them moved two numbers up (then 13 open points, 14 full reports, 15 formulas as code; part 13 of 20.12.2026 shifted them once more)
     from tactics_section import points as tactics_points
     points += tactics_points({"ui": ui, "src": src})
-    # 13 open points, verbatim
+    # 13 the gaps closed for the new SamurAI (Daniel 20.12.2026 "alle luecken"): sight, melee, tunnels, his observations, the eye's
+    # catalog - gaps_section.py; the parts after it moved one number up (14 open points, 15 full reports, 16 formulas as code)
+    from gaps_section import points as gaps_points
+    points += gaps_points({"ui": ui, "src": src, "esc": esc})
+    # 14 open points, verbatim
     points.append(
         {
-            "titel": "13. Open points",
+            "titel": "14. Open points",
             "hint": "worker_states_from_code.json 'open', answered later: data/research/worker_states/open_points_answers.json",
             "html": open_points_table(st.get("open", [])),
             "rat": "",
         }
     )
 
-    # 14 the five full code-reading reports, verbatim (every line reference) - so no detail is lost
+    # 15 the five full code-reading reports, verbatim (every line reference) - so no detail is lost
     for f in sorted(x for x in os.listdir(ORT) if x.startswith("helper_") and x.endswith(".md")):
         text = io.open(os.path.join(ORT, f), encoding="utf-8").read()
         points.append(
             {
-                "titel": "14. Full report: %s" % f[:-3],
+                "titel": "15. Full report: %s" % f[:-3],
                 "hint": "data/research/worker_states/%s (code reading with line references, spot-checked)"
                 % f,
                 "html": answers_box(f[:-3]) + "<pre style='white-space:pre-wrap;font-size:12px'>%s</pre>" % esc(text),
@@ -1791,14 +1795,14 @@ def main(out, stamp):
             }
         )
 
-    # 15 the formulas as code (constants, Liga values, tests) - crates/samurai-kern/src/worker_model.rs verbatim
+    # 16 the formulas as code (constants, Liga values, tests) - crates/samurai-kern/src/worker_model.rs verbatim
     # The lexicon left Selfaware-AI on 20.12.2026. worker_model.rs was never committed there, so the lexicon keeps its
     # own snapshot (copied 20.12.2026 from the Selfaware-AI working folder) and the page can be rebuilt anywhere.
     model = os.path.join("data", "research", "worker_states", "worker_model.rs")
     code = io.open(model, encoding="utf-8").read()
     points.append(
         {
-            "titel": "15. Formulas as code: worker_model.rs",
+            "titel": "16. Formulas as code: worker_model.rs",
             "hint": "crates/samurai-kern/src/worker_model.rs - tests: cargo test --release --lib worker_model",
             "html": "<pre style='white-space:pre-wrap;font-size:12px'>%s</pre>" % esc(code),
             "rat": "",

@@ -1,0 +1,265 @@
+{
+ "_about": "SHC lexicon gap 5 'Was das Auge alles sehen muss' (Daniel 20.12.2026: 'alle entitaeten die interagieren koennen z.B. weil man da nicht bauen kann oder die automatisch angegriffen werden koennen wie z.B. huehner auf dem boden, Bodenbeschaffungen (Pech/Stein/eisen/anhoehe etc)'). What the game keeps per tile and which units count as enemies, read from the Ghidra export of Stronghold Crusader.exe (sha256 3bb0a8c1...) on 20.12.2026 by SAI: TileMapState in types.json, enums Logic1 and Logic2 in types.json, recomputeTroopValuesForPlayer @ 00532ba0. The ground rules for building (what each ground allows) are in map_rules.json; this file lists what exists, so an eye knows what to read.",
+ "map_size": "Every layer has 80400 entries, one per tile (how the map's diamond maps onto them is not read here). Source: TileMapState in types.json, e.g. LogicLayer int[80400].",
+ "layers": [
+  {
+   "name": "HeightLayer",
+   "en": "ground height now (dug moats and tunnel pits lower it)",
+   "de": "Bodenhöhe jetzt (Gräben und Tunnelgruben senken sie)"
+  },
+  {
+   "name": "DefaultHeightLayer",
+   "en": "ground height of the map as made",
+   "de": "Bodenhöhe der Karte wie gebaut"
+  },
+  {
+   "name": "LogicLayer",
+   "en": "32 flags per tile: ground kind, walls, buildings, trees, moat, farm fields (list below)",
+   "de": "32 Kennzeichen je Feld: Bodenart, Mauern, Gebäude, Bäume, Graben, Felder (Liste unten)"
+  },
+  {
+   "name": "Logic2Layer",
+   "en": "second ground kind: scrub, oasis grass, plateaus, beach (list below)",
+   "de": "zweite Bodenart: Gestrüpp, Oasengras, Hochebenen, Strand (Liste unten)"
+  },
+  {
+   "name": "BuildingLayer",
+   "en": "which building stands on the tile (building id)",
+   "de": "welches Gebäude auf dem Feld steht (Gebäude-Nummer)"
+  },
+  {
+   "name": "UnitLayer",
+   "en": "first unit on the tile; more units on the same tile follow as a chain (nextUnitOnTheSameTile) - a tile can hold any number of units",
+   "de": "erste Einheit auf dem Feld; weitere auf demselben Feld hängen als Kette daran (nextUnitOnTheSameTile) - ein Feld kann beliebig viele Einheiten tragen"
+  },
+  {
+   "name": "OrganismLayer",
+   "en": "tree (values 2000 and up index the tree table) or other organism on the tile",
+   "de": "Baum (Werte ab 2000 zeigen in die Baumtabelle) oder anderes Lebendes auf dem Feld"
+  },
+  {
+   "name": "WallOwnerLayer",
+   "en": "owner of a wall tile (low 3 bits + 1 = player)",
+   "de": "Besitzer eines Mauerfelds (untere 3 Bits + 1 = Spieler)"
+  },
+  {
+   "name": "DamageLayer",
+   "en": "damage marks on wall tiles",
+   "de": "Schadensmarken auf Mauerfeldern"
+  },
+  {
+   "name": "EntityLayer",
+   "en": "missile or effect on the tile (arrows, stones, fire)",
+   "de": "Geschoss oder Effekt auf dem Feld (Pfeile, Steine, Feuer)"
+  },
+  {
+   "name": "PathConnectionLayer",
+   "en": "which connected area the tile belongs to (0 = not reachable) - two tiles with the same area can reach each other",
+   "de": "zu welchem zusammenhängenden Gebiet das Feld gehört (0 = nicht erreichbar) - zwei Felder desselben Gebiets erreichen einander"
+  },
+  {
+   "name": "OccupancyLayer",
+   "en": "which teams have units on the tile (bit per team; melee reads it)",
+   "de": "welche Teams Einheiten auf dem Feld haben (ein Bit je Team; der Nahkampf liest es)"
+  },
+  {
+   "name": "MacroLayer",
+   "en": "low 6 bits hold a kind; kind 1 stops the marsh slowdown (what the kinds mean is not read)",
+   "de": "die unteren 6 Bits sind eine Art; Art 1 hebt die Sumpf-Bremse auf (was die Arten bedeuten, ist nicht gelesen)"
+  },
+  {
+   "name": "AIZoneLayer, AIInfoLayer",
+   "en": "the AI's own planning marks",
+   "de": "die eigenen Planungsmarken der KI"
+  },
+  {
+   "name": "GfxLayer, AlphaGFXLayer, WallGFXLayer, PillarGFXLayer, ConstructionGFXLayer, FloatingLayer, MiscDisplayLayer, LuminesenceLayer, ShowHiLayer",
+   "en": "pictures only - what is drawn, not what the game decides with",
+   "de": "nur Bilder - was gezeichnet wird, nicht womit das Spiel entscheidet"
+  }
+ ],
+ "logic1_bits": [
+  [
+   1,
+   "L_SEA"
+  ],
+  [
+   2,
+   "L_STOCKPILEUnk"
+  ],
+  [
+   4,
+   "L_PLAIN1_AND_FARM"
+  ],
+  [
+   8,
+   "L_PLAIN2_AND_PITCH"
+  ],
+  [
+   16,
+   "L_BORDER"
+  ],
+  [
+   32,
+   "L_BORDER_EDGE"
+  ],
+  [
+   128,
+   "L_ROCKY"
+  ],
+  [
+   256,
+   "L_WALL_OR_GATEHOUSE"
+  ],
+  [
+   512,
+   "L_CRENEL"
+  ],
+  [
+   1024,
+   "L_BUILDING"
+  ],
+  [
+   2048,
+   "L_STAIRS"
+  ],
+  [
+   4096,
+   "L_TREE"
+  ],
+  [
+   8192,
+   "L_TREE_VARIATION"
+  ],
+  [
+   16384,
+   "L_MOAT_DUG_OR_PLANNED"
+  ],
+  [
+   32768,
+   "L_DEFAULT_EARTH_OR_TEXTURE"
+  ],
+  [
+   65536,
+   "L_UNKNOWN_WALL_RELATED"
+  ],
+  [
+   131072,
+   "L_BOULDERS"
+  ],
+  [
+   262144,
+   "L_PEBBLES"
+  ],
+  [
+   524288,
+   "L_IRON"
+  ],
+  [
+   1048576,
+   "L_RIVER"
+  ],
+  [
+   2097152,
+   "L_FORD"
+  ],
+  [
+   4194304,
+   "L_CRENEL_VARIATIONUnk"
+  ],
+  [
+   16777216,
+   "L_FARM_FIELD_WHEAT"
+  ],
+  [
+   33554432,
+   "L_FARM_FIELD_HOP"
+  ],
+  [
+   67108864,
+   "L_FARM_FIELD_APPLE"
+  ],
+  [
+   134217728,
+   "L_FARM_FIELD_DAIRY"
+  ],
+  [
+   268435456,
+   "L_KEEP_NON_MANOR_HOUSE"
+  ],
+  [
+   536870912,
+   "L_MARSH"
+  ],
+  [
+   1073741824,
+   "L_MOAT"
+  ],
+  [
+   2147483648,
+   "L_OIL"
+  ]
+ ],
+ "logic1_bits_unnamed": "64 and 8388608 have no name in the enum; 8388608 (0x800000) switches the uphill speed rules off (sight_terrain_rules.json).",
+ "logic2_kinds": [
+  [
+   1,
+   "L2_SCRUB"
+  ],
+  [
+   2,
+   "L2_EARTH_AND_STONES"
+  ],
+  [
+   3,
+   "L2_MOAT_UNDUG"
+  ],
+  [
+   4,
+   "L2_PLATEAU_MEDIUM"
+  ],
+  [
+   8,
+   "L2_PLATEAU_HIGH"
+  ],
+  [
+   16,
+   "L2_OASIS_GRASS"
+  ],
+  [
+   32,
+   "L2_BEACH"
+  ],
+  [
+   64,
+   "L2_STONES_OR_DRIVEN_SANDUnk"
+  ],
+  [
+   128,
+   "L2_THICK_SCRUB"
+  ]
+ ],
+ "enemies": {
+  "en": "Which units a player's units treat as enemies (attack on their own, shoot at, and which block building nearby): every living unit of another team that is not hidden (inside a building or under ground), and every unit without an owner, so the wild animals too. The code leaves out only these kinds: traders and their horses, bears and camels, ghosts, mothers and children. Catapults, trebuchets, mangonels, siege towers, shields, ballistas and fire ballistas of another player count only while at least one engineer mans them; battering rams always count. The list is rebuilt per player; it holds at most about 2500 units (above that, random ones are replaced).",
+  "de": "Welche Einheiten die Einheiten eines Spielers als Feinde behandeln (von selbst angreifen, beschießen, und die das Bauen in der Nähe sperren): jede lebende Einheit eines anderen Teams, die nicht versteckt ist (im Gebäude oder unter der Erde), und jede Einheit ohne Besitzer, also auch die wilden Tiere. Der Code lässt nur diese Arten aus: Händler und ihre Pferde, Bären und Kamele, Geister, Mütter und Kinder. Katapulte, Triboks, Mangen, Belagerungstürme, Schutzschilde, Ballisten und Feuerballisten eines anderen Spielers zählen nur, solange mindestens ein Baumeister sie bemannt; Rammböcke zählen immer. Die Liste wird je Spieler neu gebaut; sie fasst höchstens etwa 2500 Einheiten (darüber werden zufällige ersetzt).",
+  "source": "recomputeTroopValuesForPlayer @ 00532ba0 lines 41-147 (line 52: the hidden flag unknownTestAgainst0_2 at unit offset 856; lines 83-93: the manned check)"
+ },
+ "already_in_lexicon": [
+  "map_rules.json: which ground allows which building (sea, river, ford, rocks, marsh, oil, iron, boulders, fertile ground) and the distance rules near the enemy",
+  "sight_terrain_rules.json: what blocks a shot, how far units look, where enemy assassins are hidden, how ground slows walking",
+  "units.json: every unit kind with health, melee table and the switches (can fight, can climb)",
+  "buildings/*.json: every building with cost, health, size and placement"
+ ],
+ "open": [
+  {
+   "en": "Which owner chickens, cows and the wild animals have on a real map (not checked on a map); only ownerless units and units of other teams become enemies.",
+   "de": "Welchen Besitzer Hühner, Kühe und die wilden Tiere auf einer echten Karte haben (nicht auf einer Karte geprüft); Feinde werden nur herrenlose Einheiten und Einheiten anderer Teams."
+  },
+  {
+   "en": "What the tree states and tree values mean for shots and woodcutters beyond the heights in returnSomeHeight.",
+   "de": "Was Baumzustände und Baumwerte für Schüsse und Holzfäller bedeuten, über die Höhen in returnSomeHeight hinaus."
+  }
+ ],
+ "map_size_de": "Jede Ebene hat 80400 Einträge, einen je Feld (wie die Rautenform der Karte darauf abgebildet wird, ist hier nicht gelesen). Quelle: TileMapState in types.json, z. B. LogicLayer int[80400].",
+ "logic1_bits_unnamed_de": "64 und 8388608 haben in der Aufzählung keinen Namen; 8388608 (0x800000) schaltet die Bergauf-Regeln für das Lauftempo ab (sight_terrain_rules.json)."
+}

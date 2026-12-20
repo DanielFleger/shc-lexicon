@@ -1,0 +1,147 @@
+{
+ "_about": "SHC lexicon gap 1 'Sicht und Gelaende' (Daniel 20.12.2026: 'sichtlinie fehlen komplette die muessen noch rein vor allem auch Terrain und Bewegung darueber ... und sicht auch im sinne von wo koennen sich dann einheiten verstecken ohne entdeckt zu werden'). Read from the Ghidra export of Stronghold Crusader.exe (SELFAWARE_GHIDRA_EXPORT, sha256 3bb0a8c1...) on 20.12.2026 by SAI. Distances: the code keeps unit positions in micro units, 8 per tile (microX = tile x 8). Line numbers are lines of the function's pseudocode in the export. Base game only.",
+ "sections": [
+  {
+   "key": "line_of_sight",
+   "title_en": "Line of sight for shots",
+   "title_de": "Sichtlinie für Schüsse",
+   "rules": [
+    {
+     "en": "Range is flat: a shooter only considers a unit when dx² + dy² ≤ range² in tiles (the ranges are in unit_ranges.json); standing higher does not reach further. On top of the range the line between shooter and target must be free.",
+     "de": "Die Reichweite ist flach: Ein Schütze nimmt eine Einheit nur, wenn dx² + dy² ≤ Reichweite² in Feldern ist (Reichweiten in unit_ranges.json); höher stehen reicht nicht weiter. Dazu muss die Linie zwischen Schütze und Ziel frei sein.",
+     "source": "acquireShootTarget @ 0054b0d0 lines 102-103, 123-127, 301-305"
+    },
+    {
+     "en": "Eye heights: the line starts 30 height units above the shooter's ground or building height and ends 26 above the target's.",
+     "de": "Augenhöhe: Die Linie beginnt 30 Höheneinheiten über Boden- oder Gebäudehöhe des Schützen und endet 26 über der des Ziels.",
+     "source": "acquireShootTarget @ 0054b0d0 lines 45-46, 129-132, 470-475"
+    },
+    {
+     "en": "The check walks the line in micro steps (1/8 tile) and looks at every second step. Every tile it passes is height-checked - open ground and hills too - except tiles of the building the shooter stands on, and wall and crenel tiles while the line is still on the shooter's own wall. A checked tile blocks when its top is higher than the line at that point; the line's height grows evenly from the shooter's eye to the target's eye. Top of a tile = ground + building height (gatehouses, towers and building type 61 +10 more), ground + 70 for a big tree (value over 12), ground + 50 for a tree of value 9-12, else the ground itself - so a hill between shooter and target blocks the shot. After 999 steps the check gives up and counts as free.",
+     "de": "Die Prüfung geht die Linie in Mikroschritten (1/8 Feld) ab und sieht jeden zweiten Schritt an. Jedes Feld auf dem Weg wird auf seine Höhe geprüft - auch freies Gelände und Hügel -, außer den Feldern des Gebäudes, auf dem der Schütze steht, und Mauer- und Zinnenfeldern, solange die Linie noch auf seiner eigenen Mauer ist. Ein geprüftes Feld sperrt, wenn seine Oberkante höher ist als die Linie an dieser Stelle; die Linie steigt oder fällt gleichmäßig von Auge zu Auge. Oberkante = Boden + Gebäudehöhe (Torhäuser, Türme und Gebäudetyp 61 noch +10), bei einem großen Baum (Wert über 12) Boden + 70, bei Wert 9-12 Boden + 50, sonst der Boden selbst - ein Hügel zwischen Schütze und Ziel sperrt also den Schuss. Nach 999 Schritten gibt die Prüfung auf und gilt als frei.",
+     "source": "computeLineOfSightDistance @ 00402e20 lines 53-56 (own building, else 0xffff), 81-127, 218-272, 304-354; returnSomeHeight @ 004ff990 lines 14-61"
+    },
+    {
+     "en": "Shooting down over nearby cover: only when the shooter stands more than 54 height units above the target, the first checked steps next to him are skipped - 50 checks (about 12.5 tiles) on a slanted line, 14 (about 3.5 tiles) on a straight line along x or y, and also 14 when one of the up to 4 tiles in front of the target (towards the shooter) is higher than the target. A man high on a wall or tower shoots over the battlements and buildings in front of him.",
+     "de": "Von oben über nahe Deckung schießen: Nur wenn der Schütze mehr als 54 Höheneinheiten über dem Ziel steht, werden die ersten geprüften Schritte neben ihm übersprungen - 50 Prüfungen (etwa 12,5 Felder) bei schräger Linie, 14 (etwa 3,5 Felder) bei gerader Linie entlang x oder y, und ebenfalls 14, wenn eines der bis zu 4 Felder vor dem Ziel (zum Schützen hin) höher ist als das Ziel. Wer hoch auf Mauer oder Turm steht, schießt über Zinnen und Gebäude vor sich hinweg.",
+     "source": "computeLineOfSightDistance @ 00402e20 lines 41-44, 73-80, 132-137, 186-213, 274-300"
+    },
+    {
+     "en": "While the line still runs over wall, gatehouse and crenel tiles (LogicLayer bits 0x400300: L_WALL_OR_GATEHOUSE, L_CRENEL, L_CRENEL_VARIATIONUnk), the shooter's own structure does not block it. A shooter standing on a keep tile (LogicLayer bit 0x10000000) counts 10 higher.",
+     "de": "Solange die Linie noch über Mauer-, Torhaus- und Zinnenfelder läuft (LogicLayer-Bits 0x400300: L_WALL_OR_GATEHOUSE, L_CRENEL, L_CRENEL_VARIATIONUnk), sperrt das eigene Bauwerk des Schützen nicht. Ein Schütze auf einem Bergfried-Feld (LogicLayer-Bit 0x10000000) zählt 10 höher.",
+     "source": "computeLineOfSightDistance @ 00402e20 lines 50-52, 84-90, 101-104, 228-235, 247-250"
+    },
+    {
+     "en": "The line counts as free when it is free in either direction (shooter to target, or target to shooter).",
+     "de": "Die Linie gilt als frei, wenn sie in einer der beiden Richtungen frei ist (Schütze zum Ziel oder Ziel zum Schützen).",
+     "source": "arrowShootingRelated @ 00404a10 lines 12-17"
+    },
+    {
+     "en": "Searching on its own, a shooter only takes targets with a free line. A target the player ordered is shot at even with a blocked line: the shot then goes at the spot where the target stands (not for hunters). Mangonels and ballistas always shoot at the spot.",
+     "de": "Sucht ein Schütze selbst, nimmt er nur Ziele mit freier Linie. Auf ein befohlenes Ziel schießt er auch bei verdeckter Linie: der Schuss geht dann auf die Stelle, an der das Ziel steht (nicht beim Jäger). Mangen und Ballisten schießen immer auf die Stelle.",
+     "source": "acquireShootTarget @ 0054b0d0 lines 129-150, 470-487"
+    }
+   ]
+  },
+  {
+   "key": "noticing",
+   "title_en": "Noticing and chasing enemies (where units can hide)",
+   "title_de": "Feinde bemerken und verfolgen (wo man sich verstecken kann)",
+   "rules": [
+    {
+     "en": "Noticing has no range: each look takes the nearest enemy on the whole map (distance = longer side + 0.4 x shorter side² / longer side, capped at 32000 micro units) and stores it; melee starts from that value (melee_rules.json). The stance only limits chasing: a unit in a group goes after an enemy by itself only within 40 micro units (5 tiles) when defensive, 200 (25 tiles) when aggressive; without a stance (stand ground) or outside a group it does not chase. The ranges apply only while the unit's field SA is set or it walks to a destination (what SA stands for is not read).",
+     "de": "Bemerken hat keine Grenze: Jeder Blick nimmt den nächsten Feind auf der ganzen Karte (Abstand = längere Seite + 0,4 x kürzere Seite² / längere Seite, höchstens 32000 Mikroeinheiten) und merkt ihn sich; davon hängt der Nahkampf ab (melee_rules.json). Die Haltung begrenzt nur das Verfolgen: Eine Einheit in einer Gruppe geht nur bis 40 Mikroeinheiten (5 Felder) von selbst auf einen Feind los, wenn sie defensiv ist, bis 200 (25 Felder), wenn sie aggressiv ist; ohne Haltung (Stellung halten) oder ohne Gruppe verfolgt sie nicht. Die Weiten gelten nur, solange das Feld SA der Einheit gesetzt ist oder sie zu einem Ziel läuft (wofür SA steht, ist nicht gelesen).",
+     "source": "findNearestEnemyAndHeadTowardsIt @ 0054a7b0 lines 54-68, 139-176, 177-203, 374-380; updateUnits @ 00579300 lines 380-381"
+    },
+    {
+     "en": "Defensive units that were given a guard spot measure from that spot, not from where they stand (the larger of dx, dy) - they only leave it for enemies within 5 tiles of the spot.",
+     "de": "Defensive Einheiten mit Wachpunkt messen von diesem Punkt aus, nicht von ihrem Standort (das größere von dx, dy) - sie verlassen ihn nur für Feinde bis 5 Felder um den Punkt.",
+     "source": "findNearestEnemyAndHeadTowardsIt @ 0054a7b0 lines 179-201"
+    },
+    {
+     "en": "A unit does not look every tick: every 64 ticks for European archers and crossbowmen, macemen, knights, the lord, ballistas, fire ballistas, caged dogs, Arabian archers and horse archers; every 128 ticks for tunnelers, hunters, spearmen, pikemen, swordsmen, monks, catapults, trebuchets, mangonels, slaves, slingers, assassins, Arabian swordsmen and fire throwers; every 256 ticks for woodcutters, masons, quarry workers, smiths, ladder men, engineers and the wild animals. At 40 ticks per second that is 1.6, 3.2 and 6.4 seconds. Each unit has its own offset in that rhythm (fixedRng).",
+     "de": "Eine Einheit schaut nicht in jedem Takt: alle 64 Takte europäische Bogen- und Armbrustschützen, Streitkolbenkämpfer, Ritter, der Burgherr, Ballisten, Feuerballisten, Kampfhunde, arabische Bogenschützen und berittene Bogenschützen; alle 128 Takte Tunnelbauer, Jäger, Lanzenträger, Pikeniere, Schwertkämpfer, Mönche, Katapulte, Triboks, Mangen, Sklaven, Schleuderschützen, Meuchelmörder, arabische Schwertkämpfer und Feuerwerfer; alle 256 Takte Holzfäller, Steinmetze, Steinbrucharbeiter, Schmiede, Leiterträger, Baumeister und die wilden Tiere. Bei 40 Takten je Sekunde sind das 1,6, 3,2 und 6,4 Sekunden. Jede Einheit hat in diesem Takt ihren eigenen Versatz (fixedRng).",
+     "source": "updateUnits @ 00579300 lines 370-385; setUnitValues @ 0053b8e0 lines 60-61; DAT_UNIT_ENEMY_NOTICE_RANGE (data_dump.txt line 260, checked against the exe 20.12.2026)"
+    },
+    {
+     "en": "Which enemy it chases: a score from the distance, smallest first - archers, crossbowmen, horse archers and fire throwers at their distance, foot soldiers at 2 x distance + 100, siege engines and engineers at distance + 25, peasants at 8 x distance + 200, everyone else at 4 x distance + 200, the lord at a quarter. A small random amount (0-450 divided by 5 with fewer than 5 enemies, by 2 with fewer than 15) is added. An enemy fighting in melee with 3 or more attackers is skipped (with 1-2: (attackers x 50 + score) x 2); an enemy hunted by 3 or more is skipped unless it is the unit's old target (with 2: + 2 x 50); the old target counts half. It only takes an enemy with a free neighbour tile at nearly the same height (within 16).",
+     "de": "Welchen Feind sie verfolgt: eine Bewertung aus dem Abstand, die kleinste gewinnt - Bogen-, Armbrust-, berittene Bogenschützen und Feuerwerfer mit ihrem Abstand, Fußsoldaten mit 2 x Abstand + 100, Belagerungsgeräte und Baumeister mit Abstand + 25, Bauern mit 8 x Abstand + 200, alle anderen mit 4 x Abstand + 200, der Burgherr mit einem Viertel. Dazu kommt ein kleiner Zufallsbetrag (0-450 geteilt durch 5 bei weniger als 5 Feinden, durch 2 bei weniger als 15). Ein Feind im Nahkampf mit 3 oder mehr Angreifern wird übergangen (bei 1-2: (Angreifer x 50 + Bewertung) x 2); ein Feind, den 3 oder mehr jagen, wird übergangen, außer er ist das alte Ziel (bei 2: + 2 x 50); das alte Ziel zählt halb. Sie nimmt nur einen Feind mit freiem Nachbarfeld auf fast gleicher Höhe (bis 16).",
+     "source": "findNearestEnemyAndHeadTowardsIt @ 0054a7b0 lines 132-138, 203-308; DAT_UnitVisionBonus (data_dump.txt line 693: 0 50 ... 450)"
+    },
+    {
+     "en": "Units inside a building or under ground (workers at work, tunnelers digging) are hidden from enemies: they are not targets and do not stop building nearby.",
+     "de": "Einheiten in einem Gebäude oder unter der Erde (Arbeiter bei der Arbeit, grabende Tunnelbauer) sind für Feinde versteckt: sie sind kein Ziel und verhindern kein Bauen in der Nähe.",
+     "source": "recomputeTroopValuesForPlayer @ 00532ba0 line 52 (the hidden flag unknownTestAgainst0_2 keeps a unit off every enemy list); commitUnitLocation @ 0053e820 line 12 sets it; UpdateTunneler @ 0054e6c0 lines 79, 142; isEnemyTooCloseUnk @ 004a15b0 lines 25-33"
+    }
+   ]
+  },
+  {
+   "key": "assassin",
+   "title_en": "What a player sees of an enemy assassin",
+   "title_de": "Was ein Spieler vom gegnerischen Meuchelmörder sieht",
+   "rules": [
+    {
+     "en": "An enemy assassin is not drawn on the map or the minimap for a player of another team while it is more than 160 micro units (20 tiles) away from its nearest enemy soldier and not fighting (melee on a unit or a wall). Only enemies with isSelectable set count - peasants and workers never reveal it. The distance is refreshed only when the assassin looks around (every 128 ticks). Between 121 and 160 micro units (15 to 20 tiles) it is drawn half transparent. In the campaign it also shows after standing idle for more than 2400 ticks. Its own team always sees it.",
+     "de": "Ein gegnerischer Meuchelmörder wird für einen Spieler eines anderen Teams nicht auf Karte und Minikarte gezeichnet, solange er mehr als 160 Mikroeinheiten (20 Felder) von seinem nächsten feindlichen Soldaten entfernt ist und nicht kämpft (Nahkampf gegen Einheit oder Mauer). Es zählen nur Feinde mit gesetztem isSelectable - Bauern und Arbeiter verraten ihn nie. Der Abstand wird nur erneuert, wenn der Meuchelmörder sich umsieht (alle 128 Takte). Zwischen 121 und 160 Mikroeinheiten (15 bis 20 Felder) wird er halb durchsichtig gezeichnet. Im Feldzug zeigt er sich auch, wenn er mehr als 2400 Takte untätig steht. Das eigene Team sieht ihn immer.",
+     "source": "renderMap @ 004e8cf0 lines 890-905; renderUnits @ 004e7810 lines 171-178; drawMinimap @ 004b66c0 lines 485-493; the distance: findNearestEnemyAndHeadTowardsIt @ 0054a7b0 lines 172-176, updateUnits @ 00579300 lines 370-383"
+    },
+    {
+     "en": "Shooters searching on their own ignore an enemy assassin that is more than 160 micro units from its nearest enemy soldier (same distance as above).",
+     "de": "Schützen, die selbst suchen, übergehen einen gegnerischen Meuchelmörder, der mehr als 160 Mikroeinheiten von seinem nächsten feindlichen Soldaten entfernt ist (derselbe Abstand wie oben).",
+     "source": "acquireShootTarget @ 0054b0d0 lines 295-297"
+    },
+    {
+     "en": "Fairness note: the game hides the assassin only on the screen. Its position is in memory all the time, so an AI that reads memory sees what a human player cannot.",
+     "de": "Fairness-Hinweis: Das Spiel versteckt den Meuchelmörder nur auf dem Bildschirm. Seine Position steht die ganze Zeit im Speicher; eine KI, die den Speicher liest, sieht also, was ein menschlicher Spieler nicht sieht.",
+     "source": "renderMap / drawMinimap only skip drawing; UnitsState keeps the unit (same lines as above)"
+    }
+   ]
+  },
+  {
+   "key": "terrain_movement",
+   "title_en": "Moving over terrain",
+   "title_de": "Bewegung über Gelände",
+   "rules": [
+    {
+     "en": "Walking speed is a wait: a unit makes one move every calculatedMovementSpeed + stateBasedSpeed + moveDelay + 1 ticks, and each move covers stateBasedSpeed + field276 + 1 micro steps (8 per tile) - a higher calculatedMovementSpeed is slower. The unit's state code sets stateBasedSpeed (to 1 in 44 places, to 2 in 7 - knights, horse archers and dogs among them); a higher stateBasedSpeed makes a unit faster overall. The game recomputes calculatedMovementSpeed every 8th tick on open ground and every 4th tick on tiles with a building, wall or keep (LogicLayer bits 0x10000500: L_KEEP_NON_MANOR_HOUSE, L_BUILDING, L_WALL_OR_GATEHOUSE).",
+     "de": "Das Lauftempo ist eine Wartezeit: Eine Einheit macht alle calculatedMovementSpeed + stateBasedSpeed + moveDelay + 1 Takte einen Schritt, und jeder Schritt geht stateBasedSpeed + field276 + 1 Mikroschritte weit (8 je Feld) - ein höheres calculatedMovementSpeed ist langsamer. Der Zustandscode der Einheit setzt stateBasedSpeed (an 44 Stellen auf 1, an 7 auf 2 - darunter Ritter, berittene Bogenschützen und Hunde); ein höheres stateBasedSpeed macht eine Einheit insgesamt schneller. Das Spiel rechnet calculatedMovementSpeed auf freiem Feld jeden 8. Takt neu, auf Feldern mit Gebäude, Mauer oder Bergfried (LogicLayer-Bits 0x10000500: L_KEEP_NON_MANOR_HOUSE, L_BUILDING, L_WALL_OR_GATEHOUSE) jeden 4. Takt.",
+     "source": "updateUnits @ 00579300 lines 551-565; processUnitMove @ 00578c40 lines 56-59, 272-273 (checker 20.12.2026); calculateUnitMovementSpeed @ 0052f7e0 lines 24-39"
+    },
+    {
+     "en": "Uphill costs time, downhill does not: when the tile is higher than the unit's current height by 2-3 the delay is +1, by 4-7 +3, by 8-11 +4, by 12-16 +5; the unit climbs step by step. Less than 2 or more than 16 (the unit is set to the tile's height at once) costs nothing. Going down no delay is added.",
+     "de": "Bergauf kostet Zeit, bergab nicht: Liegt das Feld 2-3 höher als die aktuelle Höhe der Einheit, ist die Wartezeit +1, bei 4-7 +3, bei 8-11 +4, bei 12-16 +5; die Einheit steigt Stück für Stück. Unter 2 oder über 16 (die Einheit wird sofort auf die Feldhöhe gesetzt) kostet nichts. Bergab kommt nichts dazu.",
+     "source": "calculateUnitMovementSpeed @ 0052f7e0 lines 54-122"
+    },
+    {
+     "en": "Water and wet ground slow units down: in a moat (LogicLayer bit 0x40000000 L_MOAT) or on marsh (0x20000000 L_MARSH, except where MacroLayer kind is 1) a unit sinks in by 4 per update up to 24 deep and waits +3 while 4 or less deep, +4 at 5-9, +6 from 10. At a ford (bit 0x200000 L_FORD) it sinks up to 16 and waits +2. After leaving, it comes up by 8 per update and waits +3 until it is out. Several soldiers (knights, pikemen, Arabian swordsmen and others) reset calculatedMovementSpeed to their plain speed in state 0x69, which drops the ground penalty there.",
+     "de": "Wasser und nasser Boden bremsen: Im Graben (LogicLayer-Bit 0x40000000 L_MOAT) oder im Sumpf (0x20000000 L_MARSH, außer wo die MacroLayer-Art 1 ist) sinkt eine Einheit je Durchlauf um 4 bis 24 tief ein und wartet +3, solange sie höchstens 4 tief ist, +4 bei 5-9, +6 ab 10. In einer Furt (Bit 0x200000 L_FORD) sinkt sie bis 16 ein und wartet +2. Danach taucht sie je Durchlauf um 8 auf und wartet +3, bis sie draußen ist. Mehrere Soldaten (Ritter, Pikeniere, arabische Schwertkämpfer und andere) setzen calculatedMovementSpeed im Zustand 0x69 auf ihr reines Tempo zurück; dort fällt der Bodenzuschlag weg.",
+     "source": "calculateUnitMovementSpeed @ 0052f7e0 lines 42-53, 156-191; UpdateKnight @ 00562aa0 line 212, UpdatePikeman @ 0055f110 line 559, UpdateArabianSwordsman @ 00575c40 line 197 (checker 20.12.2026)"
+    },
+    {
+     "en": "A mixed group (tribe of unit type 0) without 'free unit speeds' walks at the group's speed when that is slower than the unit's own - the group stays together at the pace of its slowest member.",
+     "de": "Eine gemischte Gruppe (Stamm mit Einheitentyp 0) ohne 'freie Einheitentempi' läuft im Gruppentempo, wenn das langsamer ist als das eigene - die Gruppe bleibt im Tempo ihres langsamsten Mitglieds zusammen.",
+     "source": "calculateUnitMovementSpeed @ 0052f7e0 lines 127-150"
+    },
+    {
+     "en": "Walking onto a tile with a sapling (tree value under 2000) sets that tree's state to 3. Units of another player that step onto a keep tile (building types 41-44) raise a counter in the AI's attack info (only when that owner's entry in currentPlayerFullIDArray is -1; what the counter does is not read).",
+     "de": "Läuft eine Einheit auf ein Feld mit einem jungen Baum (Baumwert unter 2000), wird dessen Zustand auf 3 gesetzt. Einheiten eines anderen Spielers, die auf ein Bergfried-Feld treten (Gebäudetypen 41-44), erhöhen einen Zähler in der Angriffsinfo der KI (nur wenn der Eintrag des Besitzers in currentPlayerFullIDArray -1 ist; was der Zähler bewirkt, ist nicht gelesen).",
+     "source": "calculateUnitMovementSpeed @ 0052f7e0 lines 45-47, 197-209"
+    }
+   ]
+  }
+ ],
+ "open": [
+  {
+   "en": "LogicLayer bit 0x800000 has no name in the export's enum Logic1; it switches the uphill rules off.",
+   "de": "LogicLayer-Bit 0x800000 hat in der Aufzählung Logic1 des Exports keinen Namen; es schaltet die Bergauf-Regeln ab."
+  },
+  {
+   "en": "What tree state 3 does to a sapling.",
+   "de": "Was Baumzustand 3 bei einem jungen Baum bewirkt."
+  },
+  {
+   "en": "Where LogicLayer bit 8 comes from (calculateUnitMovementSpeed line 194 registers a spotted enemy tile there).",
+   "de": "Woher LogicLayer-Bit 8 kommt (calculateUnitMovementSpeed Zeile 194 meldet dort ein gesichtetes Feindfeld)."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "_about": "SHC lexicon gap 3 'Belagerungsgeraete und Tunnelbauer Zug um Zug' - the tunneler part (capability sheet 20.12.2026, Militaer-Scaling 2: 'Das nachlesen, gleiches bei tunnelern'). Read from the Ghidra export of Stronghold Crusader.exe (sha256 3bb0a8c1...) on 20.12.2026 by SAI. Line numbers are lines of the function's pseudocode in the export. Base game only. Already in the lexicon elsewhere: health and close-combat damage of siege engines (units.json, siege_values.json), missile damage to buildings (siege_rules.json), how engineers build an engine in the siege tent (recruit_tables.json, progress above 320). Stone spread and flight were decoded in Selfaware-AI/data/research/auge_plan/streuung_20261104/Ergebnis_Streuung.md (04.11.2026, measured with the Team-Liga active).",
+ "rules": [
+  {
+   "en": "Where the tunnel goes: the tunneler does not dig to a spot the player picks. From the tunnel opening the game searches outwards tile by tile for the nearest enemy wall tile (bit 0x100) or small tower (building types 74-76, BT_TOWER1-3) of the target player (any other team if none is set). The search never enters other building tiles, so keeps, gatehouses, the big towers and all other buildings are never a tunnel target. The tries search 20, 20, 40, 40, 80 and 80 tiles; after the sixth it gives up. It does not cross sea, map border, rocks (LogicLayer bits 0xb1: L_SEA, L_BORDER, L_BORDER_EDGE, L_ROCKY), trees, rivers, fords (0x301000: L_TREE, L_RIVER, L_FORD) or moats (0x40000000 L_MOAT).",
+   "de": "Wohin der Tunnel geht: Der Tunnelbauer gräbt nicht zu einem Punkt, den der Spieler wählt. Von der Tunnelöffnung aus sucht das Spiel Feld für Feld nach außen das nächste feindliche Mauerfeld (Bit 0x100) oder den nächsten kleinen Turm (Gebäudetypen 74-76, BT_TOWER1-3) des Zielspielers (ohne Zielspieler jedes andere Team). Andere Gebäudefelder betritt die Suche nie; Bergfriede, Torhäuser, die großen Türme und alle anderen Gebäude sind also nie Tunnelziel. Die Versuche suchen 20, 20, 40, 40, 80 und 80 Felder weit; nach dem sechsten gibt es auf. Sie geht nicht über Meer, Kartenrand, Felsen (LogicLayer-Bits 0xb1: L_SEA, L_BORDER, L_BORDER_EDGE, L_ROCKY), Bäume, Flüsse, Furten (0x301000: L_TREE, L_RIVER, L_FORD) und Gräben (0x40000000 L_MOAT).",
+   "source": "findTunnelTarget @ 00537700 lines 13-53; algTunnelerFindTarget @ 0049b5b0 lines 45-99"
+  },
+  {
+   "en": "Digging: underground the tunneler has movementSpeed 5, so he waits at least 6 ticks per move - about 48 ticks per tile, a little over 1 second at speed 40. While digging he is hidden: no target for enemies.",
+   "de": "Graben: Unter der Erde hat der Tunnelbauer movementSpeed 5, wartet also mindestens 6 Takte je Schritt - etwa 48 Takte je Feld, gut 1 Sekunde bei Tempo 40. Beim Graben ist er versteckt: kein Ziel für Feinde.",
+   "source": "UpdateTunneler @ 0054e6c0 lines 250-263, 76-79; movement timing: updateUnits @ 00579300 lines 551-565"
+  },
+  {
+   "en": "At the end: the tunneler counts tunnelerFrame up each update; from 60 to 64 he does 10 damage per update to the building and the wall at his tile; at 65 the building there is destroyed outright (or a tile without building is reset - a wall on it is gone). Then the tunnel collapses.",
+   "de": "Am Ende: Der Tunnelbauer zählt tunnelerFrame je Durchlauf hoch; von 60 bis 64 macht er je Durchlauf 10 Schaden an Gebäude und Mauer auf seinem Feld; bei 65 wird das Gebäude dort ganz zerstört (ein Feld ohne Gebäude wird zurückgesetzt - eine Mauer darauf ist weg). Danach stürzt der Tunnel ein.",
+   "source": "UpdateTunneler @ 0054e6c0 lines 290-326"
+  },
+  {
+   "en": "Collapse: along the dug path, tiles with marsh, rock or sea (LogicLayer bits 0x20000081) are left alone; a tile without building whose current or original ground is under 16 becomes a pit (height 0); every other tile - with a building or wall, or high ground - takes 5 damage. The opening disappears without rubble.",
+   "de": "Einsturz: Auf dem gegrabenen Weg bleiben Felder mit Sumpf, Fels oder Meer (LogicLayer-Bits 0x20000081) unberührt; ein Feld ohne Gebäude, dessen jetziger oder ursprünglicher Boden unter 16 liegt, wird zur Grube (Höhe 0); jedes andere Feld - mit Gebäude oder Mauer oder hohem Boden - bekommt 5 Schaden. Die Öffnung verschwindet ohne Trümmer.",
+   "source": "applyTunnelDamageAlongPathPlan @ 00534130 lines 24-56; UpdateTunneler @ 0054e6c0 lines 238-247"
+  },
+  {
+   "en": "Destroying the opening stops it: when the tunnel opening (building BT_TUNNEL) is destroyed while the tunneler digs, the tunnel collapses along the path dug so far and the tunneler is gone (no collapse while he is still preparing, state STAND_UP|IDLE).",
+   "de": "Die Öffnung zerstören stoppt ihn: Wird die Tunnelöffnung (Gebäude BT_TUNNEL) zerstört, während der Tunnelbauer gräbt, stürzt der Tunnel über den bis dahin gegrabenen Weg ein und der Tunnelbauer ist weg (kein Einsturz, solange er sich noch vorbereitet, Zustand STAND_UP|IDLE).",
+   "source": "processDamageToBuilding @ 00516b80 lines 306-314; processEntityDamageToBuildingCollateral @ 00517790 lines 213-221"
+  }
+ ],
+ "open": [
+  {
+   "en": "How the player's order creates the entrance (ClickPlace... for the tunnel) and where the entrance may be placed.",
+   "de": "Wie der Befehl des Spielers den Eingang anlegt (ClickPlace... für den Tunnel) und wo der Eingang stehen darf."
+  },
+  {
+   "en": "What the speed levels in DAT_UNIT_MOVEMENT_SPEED_ARRAY (catapult 6, siege tower and ram 3, fire ballista 5, others 1) mean in ticks.",
+   "de": "Was die Tempostufen in DAT_UNIT_MOVEMENT_SPEED_ARRAY (Katapult 6, Belagerungsturm und Rammbock 3, Feuerballiste 5, andere 1) in Takten bedeuten."
+  },
+  {
+   "en": "Moving siege towers and rams step by step (docking, pushing) - not read.",
+   "de": "Belagerungstürme und Rammböcke Zug um Zug (Andocken, Schieben) - nicht gelesen."
+  },
+  {
+   "en": "The stone spread research (Selfaware-AI streuung_20261104) is lexicon knowledge but lies in Selfaware-AI and was measured with the Liga; it should move to shc-lexicon and be checked in the base game.",
+   "de": "Die Streuungs-Forschung (Selfaware-AI streuung_20261104) ist Lexikon-Wissen, liegt aber in Selfaware-AI und wurde mit der Liga gemessen; sie gehört nach shc-lexicon und muss im Grundspiel nachgeprüft werden."
+  }
+ ]
+}

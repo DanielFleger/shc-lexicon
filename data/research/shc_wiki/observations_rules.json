@@ -1,0 +1,41 @@
+{
+ "_about": "SHC lexicon gap 4: Daniel's observations from playing that were not in the lexicon (his notes on the capability sheet 20.12.2026, Sonderbarkeiten 2 and 5), checked in the Ghidra export of Stronghold Crusader.exe (sha256 3bb0a8c1...) on 20.12.2026 by SAI. Line numbers are lines of the function's pseudocode in the export. Base game only.",
+ "rules": [
+  {
+   "key": "free_woodcutter",
+   "daniel": "Holzfaeller oder Markt koennen in gewissen modi nichts kosten soweit ich weiss wenn du kein holz oder weniger als fuer eine holzfaellerhuette notwendig waere an holz hast und keine holzfaellerhuette hast bekommst du eine gratis.",
+   "verdict_en": "Confirmed for the woodcutter's hut; nothing like it for the marketplace.",
+   "verdict_de": "Für die Holzfällerhütte bestätigt; für den Marktplatz gibt es nichts Ähnliches.",
+   "en": "A player who owns no woodcutter's hut and has less wood than the hut costs (3) places one for free: no goods are taken, and the build menu shows the cost as 0. This holds in every game mode except Siege That. The free hut is marked (field230_0x288 = 1).",
+   "de": "Ein Spieler ohne eigene Holzfällerhütte und mit weniger Holz als ihr Preis (3) setzt eine gratis: es wird nichts abgezogen, und das Baumenü zeigt die Kosten als 0. Das gilt in jeder Spielart außer Siege That (Belagerung). Die Gratis-Hütte wird markiert (field230_0x288 = 1).",
+   "source": "hasLessWoodThanTheCostOfAWoodcuttersHutAndNoWoodcutters @ 0040c1a0 lines 11-17; used by processPlacementResourceLossForBuildingType @ 0041bfd0 line 33, checkRequiredResourcesForBuildingOrPlanToBuy @ 00457b80 line 50, renderCurrentlyDisplayedTextConstructionCost @ 004f4f60 line 89, placeBuilding @ 005162d0 line 307; marketplace: no such check found among these callers"
+  },
+  {
+   "key": "speed_limit",
+   "daniel": "versellbar aber verliert seine wirkung ab 825 das ist schon gemessen soweit ich weiss",
+   "verdict_en": "In the code the speed stops mattering above 500 (up to 1000); Daniel's 825 is a measurement on his PC and was not repeated here.",
+   "verdict_de": "Im Code hört die Wirkung über 500 auf (bis 1000); Daniels 825 ist eine Messung auf seinem PC und wurde hier nicht wiederholt.",
+   "en": "A game tick lasts 1000 / game speed milliseconds, cut to whole milliseconds: speed 40 = 25 ms, 250 = 4 ms, 251-333 = 3 ms, 334-500 = 2 ms, 501-1000 = 1 ms. So every speed from 501 to 1000 asks for the same 1000 ticks per second; above 1000 the tick time becomes 0 and the game falls back to 2 ticks per drawn picture. A speed multiplier (gameSpeedMultiplicator) can divide the tick time further. How many ticks the PC really does depends on the machine: when it falls behind, the game runs at most 11 ticks per drawn picture and slows down when a tick takes longer than its time.",
+   "de": "Ein Spieltakt dauert 1000 / Spieltempo Millisekunden, auf ganze Millisekunden abgeschnitten: Tempo 40 = 25 ms, 250 = 4 ms, 251-333 = 3 ms, 334-500 = 2 ms, 501-1000 = 1 ms. Jedes Tempo von 501 bis 1000 verlangt also dieselben 1000 Takte je Sekunde; über 1000 wird die Taktzeit 0, und das Spiel fällt auf 2 Takte je gezeichnetem Bild zurück. Ein Tempo-Multiplikator (gameSpeedMultiplicator) kann die Taktzeit weiter teilen. Wie viele Takte der PC wirklich schafft, hängt vom Rechner ab: Kommt er nicht nach, rechnet das Spiel höchstens 11 Takte je gezeichnetem Bild und bremst, wenn ein Takt länger braucht als seine Zeit.",
+   "source": "determineGameTicksToPerform @ 00487a30 lines 62-108"
+  },
+  {
+   "key": "vanishing_peasants",
+   "daniel": "Gleiches gilt bei bauern die despawnen wenn sie den weg nicht finden.",
+   "verdict_en": "Confirmed, for every player (not only the AI).",
+   "verdict_de": "Bestätigt, für jeden Spieler (nicht nur die KI).",
+   "en": "Workers who cannot find a path to where they must go disappear on the spot: the woodcutter, fletcher, hunter, pitch worker, wheat farmer, innkeeper, fire watch, mother and child (and more workers built the same way) take state US_DISAPPEAR when setDestinationForUnit fails. A peasant disappears when its tile has no path connection at all. A unit without isSelectable flag standing on a wall disappears too when a path check says so (someBinaryAlgFunctionPathFinding, not read). On top of that, once a week the AI players (not humans) lose every non-military unit that cannot reach their campfire area.",
+   "de": "Arbeiter, die keinen Weg zu ihrem Ziel finden, verschwinden auf der Stelle: Holzfäller, Pfeilmacher, Jäger, Pechgräber, Weizenbauer, Wirt, Feuerwache, Mutter und Kind (und weitere gleich gebaute Arbeiter) gehen in den Zustand US_DISAPPEAR, wenn setDestinationForUnit scheitert. Ein Bauer verschwindet, wenn sein Feld gar keine Wegverbindung hat. Eine Einheit ohne isSelectable-Kennung auf einer Mauer verschwindet ebenfalls, wenn eine Wegprüfung es sagt (someBinaryAlgFunctionPathFinding, nicht gelesen). Dazu verlieren die KI-Spieler (nicht die Menschen) einmal je Woche jede nichtmilitärische Einheit, die ihr Lagerfeuer-Gebiet nicht erreichen kann.",
+   "source": "UpdateWoodcutter @ 0054c710 line 528, UpdateFletcher @ 0054d8f0 line 148, UpdateHunter @ 0054f860 line 450, UpdatePitchman @ 00551980 line 100, UpdateWheatFarmer @ 005521d0 line 112, UpdateInnkeeper @ 00540ec0 line 104, UpdateFireWatch @ 00543340 line 58, UpdateMother @ 00546bc0 lines 136-146, UpdateChild @ 005477c0 lines 195, 1003; UpdatePeasant @ 0053eaa0 lines 629-634; despawnUnreachableUnit @ 00533fc0 lines 12-19 (called by setDestinationForUnit); makeUnitsDisappearThatCannotReachTheKeep @ 00530650, called weekly for AI players only by updateBuildingsStateAndUpdateAIBuildingDecisions @ 004f1860 lines 56-64"
+  },
+  {
+   "key": "popularity_reset",
+   "daniel": "Und wenn 0 belibeheit hast und minimale bevoelkerung (<4 soweit ich wiess) und dann rekrutierst wird deine belibehit sofort wieder 75.",
+   "verdict_en": "Was already in the lexicon (popularity part); the trigger is the weekly update, not recruiting.",
+   "verdict_de": "Stand schon im Lexikon (Teil Beliebtheit); ausgelöst wird es vom wöchentlichen Durchlauf, nicht vom Rekrutieren.",
+   "en": "Once a week: a player with fewer than 4 people and popularity under 50 is set to 75 at once. Recruiting probably lowers the counted population, which would explain why it shows right after recruiting (not checked).",
+   "de": "Einmal je Woche: Ein Spieler mit weniger als 4 Leuten und einer Beliebtheit unter 50 wird sofort auf 75 gesetzt. Rekrutieren senkt vermutlich die gezählte Bevölkerung; das würde erklären, warum es sich gleich danach zeigt (nicht geprüft).",
+   "source": "popularity_rules.json reset (updatePopularity @ 0045b830 lines 36-40)"
+  }
+ ]
+}
