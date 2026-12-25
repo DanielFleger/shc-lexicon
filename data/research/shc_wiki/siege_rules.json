@@ -106,9 +106,9 @@
    "code": "processEntityHitBuildingOrUnit @ 00407190 lines 478-528; processEntityDamageToBuildingCollateral @ 00517790 lines 39-101 (3 x 3: getTileForBrush brush 0, tiles 0-8)"
   },
   {
-   "en": "A direct hit on a building or wall of the own team does 0; the damage around also hits the own team's and allies' walls and buildings (trebuchet, catapult; the mangonel spares them, but has 0 around anyway).",
-   "de": "Ein direkter Treffer auf ein Gebäude oder eine Mauer des eigenen Teams macht 0; der Schaden ringsum trifft auch Mauern und Gebäude des eigenen Teams und der Verbündeten (Tribok, Katapult; die Mange schont sie, hat ringsum aber ohnehin 0).",
-   "code": "processEntityHitBuildingOrUnit @ 00407190 lines 492-516; processEntityDamageToBuildingCollateral @ 00517790 lines 34-38, 47-49, 95-97"
+   "en": "A direct hit on a building or wall of the own team does 0 damage, but off a wall tile without damage that stands more than 60 above the ground the first-hit 20 comes here, too, twice in all (stone wall 90, 70, 50); the damage around also hits the own team's and allies' walls and buildings (trebuchet, catapult; the mangonel spares them, but has 0 around anyway).",
+   "de": "Ein direkter Treffer auf ein Gebäude oder eine Mauer des eigenen Teams macht 0 Schaden, aber einem Mauerfeld ohne Schaden, das mehr als 60 über dem Boden steht, nimmt er auch hier die 20 des ersten Treffers, insgesamt zweimal (Steinwall 90, 70, 50); der Schaden ringsum trifft auch Mauern und Gebäude des eigenen Teams und der Verbündeten (Tribok, Katapult; die Mange schont sie, hat ringsum aber ohnehin 0).",
+   "code": "processEntityHitBuildingOrUnit @ 00407190 lines 492-528; processDamageToBuilding @ 00516b80 lines 82-87; processEntityDamageToBuildingCollateral @ 00517790 lines 34-38, 47-49, 95-97"
   },
   {
    "en": "Ballista and fire ballista do not hurt castle parts: their bolts skip wall and gatehouse fields, keeps and towers (the fire ballista's 10 and fire against other buildings: part 5).",

@@ -103,7 +103,11 @@ def main(funcs, abgleich):
     if liga_patch is None:
         raise SystemExit("code_abgleich.json: validateWallPlacementAtTile 004f94da not found")
     _, enemy_wall_src = export_find(funcs, "004f94a0", r"isEnemyTooCloseUnk\(&DAT_PathFindingState,playerID,x,y,(\d+)\)")
-    enemy_wall = int(_.group(1))
+    enemy_wall = int(_.group(1))  # only for a computer player's castle plan: aiPlaceAIVBuilding @ 004ed410 -> placeDefensiveStructureTile
+    # the human's dragged line (validateWallBuildPath)
+    m_solo, human_wall_solo_src = export_find(funcs, "005029d0", r"GM_SOLITARY\) \{\s*local_8 = (0x[0-9a-f]+);")
+    m_wall, human_wall_src = export_find(funcs, "005029d0", r"else \{\s*local_8 = (0x[0-9a-f]+);")
+    human_wall_solo, human_wall = num(m_solo.group(1)), num(m_wall.group(1))
     _, unit_remove_src = export_find(funcs, "004f94a0", r"(logicalState = ULS_REMOVE)")
     # damage to a wall tile (processDamageToBuilding @ 00516b80)
     _, near_src = export_find(funcs, "00516b80", r"countLogicPropertyInSurroundingTiles\(&DAT_TileMapState,tile,yPosition,(0x10000100)\)")
@@ -163,14 +167,18 @@ def main(funcs, abgleich):
                                                        sturm_de, sturm_cost_src),
     ]
     placing_rule = [
-        "Placing: the whole dragged line is refused as soon as one tile fails (see 'Building entrances', validateWallBuildPath). A tile "
-        "fails among others when an enemy is within %d tiles (%s) or when a wall already stands there with less than %d damage (%s) - "
-        "Team-Liga: from %d damage on, patch at 0x004f94da in the running game (code_abgleich.json, lauf_s_20261103)." % (
-            enemy_wall, enemy_wall_src, rebuild_min, rebuild_src, liga_patch),
-        "Setzen: die ganze gezogene Linie wird abgelehnt, sobald ein Feld nicht passt (siehe 'Gebäude-Eingänge', validateWallBuildPath). "
-        "Ein Feld passt unter anderem nicht, wenn ein Gegner näher als %d Felder ist (%s) oder dort schon eine Mauer mit weniger als %d "
-        "Schaden steht (%s) - Team-Liga: schon ab %d Schaden, Änderung an 0x004f94da im laufenden Spiel (code_abgleich.json, "
-        "lauf_s_20261103)." % (enemy_wall, enemy_wall_src, rebuild_min, rebuild_src, liga_patch),
+        "Placing with the mouse: the whole dragged line is refused as soon as one tile fails (see 'Building entrances', "
+        "validateWallBuildPath). A tile fails among others when an enemy unit is nearer than %d tiles (%s), in the campaign %d (%s). A "
+        "computer player sets his castle plan tile by tile, by a rule of its own: no enemy nearer than %d tiles (%s), and a tile with a "
+        "wall is set anew only from %d damage on (%s) - Team-Liga: from %d damage on, patch at 0x004f94da in the running game "
+        "(code_abgleich.json, lauf_s_20261103)." % (
+            human_wall, human_wall_src, human_wall_solo, human_wall_solo_src, enemy_wall, enemy_wall_src, rebuild_min, rebuild_src, liga_patch),
+        "Setzen mit der Maus: die ganze gezogene Linie wird abgelehnt, sobald ein Feld nicht passt (siehe 'Gebäude-Eingänge', "
+        "validateWallBuildPath). Ein Feld passt unter anderem nicht, wenn eine feindliche Einheit näher als %d Felder ist (%s), in der "
+        "Kampagne %d (%s). Ein Computergegner setzt seinen Burgplan Feld für Feld nach einer eigenen Regel: kein Feind näher als %d "
+        "Felder (%s), und ein Feld mit einer Mauer wird erst ab %d Schaden neu gesetzt (%s) - Team-Liga: schon ab %d Schaden, Änderung "
+        "an 0x004f94da im laufenden Spiel (code_abgleich.json, lauf_s_20261103)." % (
+            human_wall, human_wall_src, human_wall_solo, human_wall_solo_src, enemy_wall, enemy_wall_src, rebuild_min, rebuild_src, liga_patch),
     ]
 
     def part(mapper, kind_en, kind_de, rows, rule=None):

@@ -1776,7 +1776,7 @@ def main(out, stamp):
     # 11 and 12 game areas 'Taktiken' and 'Funfacts' (same list, items 8 and 9; Daniel 14.12.2026): tactics_section.py;
     # the parts after them moved two numbers up (then 13 open points, 14 full reports, 15 formulas as code; part 13 of 20.12.2026 shifted them once more)
     from tactics_section import points as tactics_points
-    points += tactics_points({"ui": ui, "src": src})
+    points += tactics_points({"ui": ui, "src": src, "esc": esc})
     # 13 the gaps closed for the new SamurAI (Daniel 20.12.2026 "alle luecken"): sight, melee, tunnels, his observations, the eye's
     # catalog - gaps_section.py; the parts after it moved one number up (14 open points, 15 full reports, 16 formulas as code)
     from gaps_section import points as gaps_points

@@ -106,7 +106,7 @@
   },
   {
    "what": "start goods",
-   "value": "on every 4th game tick one piece of each start good still owed moves into a stockpile place with room (not in the editor and not in Siege That)",
+   "value": "on every 4th game tick one piece in all moves into a stockpile place that is empty or holds the same good: first all the wood, then the other goods in the order above (not in the editor and not in Siege That)",
    "source": "UpdateStockpile: (mapTimeInTicks & 3) == 0, startResources[rt] > 0, gameMode_2 != GM_EDITOR / GM_SIEGE_THAT (spiel_041.txt:13-79)"
   },
   {

@@ -1,0 +1,1449 @@
+{
+ "_about": "Part 11 'Armee, Strategie und Taktik': what the base game confirms about units, raids, castles, economy and team play. Every entry says it in plain words ('en'/'de') and lists the numbers behind it ('points_en'/'points_de'); 'proof' says how it is known: table (the lexicon's tables of the game), code (read in the export of Stronghold Crusader.exe, base game), help (the game's help text), measured (in the base game), liga (measured or tried on the PC in the Team-Liga), reckoned (from numbers read, not tried in a match). What is only experience of players does not stand here. 'every' and 'all' are counted in the whole table, never taken from one example.",
+ "date": "25.12.2026",
+ "words": [
+  {
+   "other": "Assassinen",
+   "en": "Assassins",
+   "de": "Meuchelmörder"
+  },
+  {
+   "other": "Slinger",
+   "en": "Slingers",
+   "de": "Schleuderschützen"
+  },
+  {
+   "other": "Speerträger",
+   "en": "Spearmen",
+   "de": "Lanzenträger"
+  },
+  {
+   "other": "Piken",
+   "en": "Pikemen",
+   "de": "Pikeniere"
+  },
+  {
+   "other": "Streitkolben",
+   "en": "Macemen",
+   "de": "Streitkolbenkämpfer"
+  },
+  {
+   "other": "Bauarbeiter",
+   "en": "Engineers",
+   "de": "Baumeister"
+  },
+  {
+   "other": "Tunneler",
+   "en": "Tunnelers",
+   "de": "Tunnelbauer"
+  },
+  {
+   "other": "Schilde",
+   "en": "Portable shields",
+   "de": "Tragbare Schilde"
+  },
+  {
+   "other": "Rammböcke",
+   "en": "Battering rams",
+   "de": "Sturmböcke"
+  },
+  {
+   "other": "Feuertröge",
+   "en": "Braziers",
+   "de": "Kohlenpfannen"
+  },
+  {
+   "other": "Holzfallen",
+   "en": "Killing pits",
+   "de": "Mörderlöcher"
+  },
+  {
+   "other": "Lager vor dem Bergfried",
+   "en": "The campfire place",
+   "de": "Platz mit dem Lagerfeuer"
+  },
+  {
+   "other": "Knubbeln",
+   "en": "many units on one tile",
+   "de": "viele Einheiten auf einem Feld"
+  }
+ ],
+ "sections": [
+  {
+   "key": "arab",
+   "en": "Arabian units",
+   "de": "Arabische Einheiten"
+  },
+  {
+   "key": "european",
+   "en": "European units",
+   "de": "Europäische Einheiten"
+  },
+  {
+   "key": "siege",
+   "en": "Siege engines",
+   "de": "Belagerungsgeräte"
+  },
+  {
+   "key": "control",
+   "en": "Steering units",
+   "de": "Einheiten steuern"
+  },
+  {
+   "key": "raid",
+   "en": "Raids and fire",
+   "de": "Raubzüge und Feuer"
+  },
+  {
+   "key": "castle",
+   "en": "Castle and defence",
+   "de": "Burg und Verteidigung"
+  },
+  {
+   "key": "economy",
+   "en": "Economy",
+   "de": "Wirtschaft"
+  },
+  {
+   "key": "population",
+   "en": "Population",
+   "de": "Bevölkerung"
+  },
+  {
+   "key": "team",
+   "en": "Playing as a team",
+   "de": "Zusammenspiel im Team"
+  }
+ ],
+ "rules": [
+  {
+   "key": "arabian_cost",
+   "section": "arab",
+   "title_en": "What they cost",
+   "title_de": "Was sie kosten",
+   "en": "Arabian units cost only gold, no weapons. The cheapest is the slave, the dearest the fire thrower.",
+   "de": "Arabische Einheiten kosten nur Gold, keine Waffen. Am billigsten ist der Sklave, am teuersten der Feuerwerfer.",
+   "points_en": [
+    "Slave 5 gold, slinger 12, assassin 60, Arabian archer 75, horse archer and Arabian swordsman 80, fire thrower 100.",
+    "They are hired at the mercenary post, out of the peasants at the campfire."
+   ],
+   "points_de": [
+    "Sklave 5 Gold, Schleuderschütze 12, Meuchelmörder 60, arabischer Bogenschütze 75, berittener Bogenschütze und arabischer Schwertkämpfer 80, Feuerwerfer 100.",
+    "Angeheuert werden sie am Söldnerposten, aus den Bauern am Lagerfeuer."
+   ],
+   "proof": [
+    "table",
+    "help"
+   ],
+   "source": "recruit_tables.json (nonEuroRecruit @ 0052ec10); help_texts.json buildings/8"
+  },
+  {
+   "key": "horse_archer",
+   "section": "arab",
+   "title_en": "Horse archer",
+   "title_de": "Berittener Bogenschütze",
+   "en": "He makes a short attack motion, shoots, rides on and shoots again. If he rides off right after the shot, no arrow is lost.",
+   "de": "Er macht eine kurze Angriffsbewegung, schießt, reitet weiter und schießt wieder. Reitet er genau nach dem Schuss los, geht kein Pfeil verloren.",
+   "points_en": [
+    "A whole shot takes 78 ticks; the arrow leaves about 54 ticks after the start. A new move order before that cancels the shot.",
+    "He shoots while riding, too (tried on the PC in the Team-Liga), but then he looks for a target only every 101 ticks.",
+    "With the knight he is the fastest unit: 10.7 ticks a tile, an archer 12. He cannot get onto walls and towers.",
+    "Range 54 tiles like the bow. 10,000 health: 8 arrows or 2 bolts."
+   ],
+   "points_de": [
+    "Ein ganzer Schuss dauert 78 Takte; der Pfeil fliegt rund 54 Takte nach dem Beginn los. Ein neuer Laufbefehl davor bricht den Schuss ab.",
+    "Er schießt auch im Reiten (am PC in der Team-Liga ausprobiert), sucht dabei aber nur alle 101 Takte ein Ziel.",
+    "Mit dem Ritter ist er die schnellste Einheit: 10,7 Takte je Feld, ein Bogenschütze 12. Auf Mauern und Türme kann er nicht.",
+    "Reichweite 54 Felder wie der Bogen. 10.000 Leben: 8 Pfeile oder 2 Bolzen."
+   ],
+   "proof": [
+    "table",
+    "code",
+    "liga"
+   ],
+   "source": "HorseArcher_DoShooting @ 00575820 lines 125-178; giveTribeMoveInstruction @ 005263a0 line 461; UpdateHorseArcher @ 0057ab50 lines 157-168; units.json; unit_ranges.json; sight_terrain_rules.json sections[3]; Selfaware-AI docs/research/Wissensregister.md S31"
+  },
+  {
+   "key": "arabian_swordsman",
+   "section": "arab",
+   "title_en": "Arabian swordsman",
+   "title_de": "Arabischer Schwertkämpfer",
+   "en": "A lot of health and strong against all light units, weak against crossbows, and expensive and slow.",
+   "de": "Viel Leben und stark gegen alle leichten Einheiten, schwach gegen Armbrüste, dazu teuer und langsam.",
+   "points_en": [
+    "20,000 health: 67 arrows, but only 3 bolts.",
+    "In close combat he takes 100 a tick off archers, spearmen and Arabian archers, 150 off slingers, 200 off slaves, but only 50 off knights and European swordsmen. The light units take only 10 to 20 a tick off him.",
+    "80 gold. 32 ticks a tile, an archer 12; on one march in the base game 44 were measured.",
+    "At tearing down walls he is the slowest of the melee units read: one blow takes 176 ticks (European swordsman 60, maceman 48, assassin 93), and at a wall only every second blow counts."
+   ],
+   "points_de": [
+    "20.000 Leben: 67 Pfeile, aber nur 3 Bolzen.",
+    "Im Nahkampf nimmt er Bogenschützen, Lanzenträgern und arabischen Bogenschützen 100 je Takt, Schleuderschützen 150, Sklaven 200, Rittern und europäischen Schwertkämpfern aber nur 50. Die leichten Einheiten nehmen ihm nur 10 bis 20 je Takt.",
+    "80 Gold. 32 Takte je Feld, ein Bogenschütze 12; auf einem Marsch im Grundspiel wurden 44 gemessen.",
+    "Beim Einreißen von Mauern ist er der langsamste der ausgelesenen Nahkämpfer: Ein Schlag dauert 176 Takte (europäischer Schwertkämpfer 60, Streitkolbenkämpfer 48, Meuchelmörder 93), und an der Mauer zählt nur jeder zweite Schlag."
+   ],
+   "proof": [
+    "table",
+    "code",
+    "measured"
+   ],
+   "source": "units.json; siege_values.json; siege_rules.json melee_rules; animation lengths in part 3; UpdateArabianSwordsman @ 00575c40 lines 261-321; march: team probe 21 of 25.12.2026"
+  },
+  {
+   "key": "assassin_sneaks",
+   "section": "arab",
+   "title_en": "Assassin: sneaking, climbing, gatehouses",
+   "title_de": "Meuchelmörder: Schleichen, Klettern, Torhäuser",
+   "en": "He stays invisible to the enemy for a while, gets over walls with his grappling hook and takes gatehouses, so that one's own units get through.",
+   "de": "Er bleibt für den Gegner eine Weile unsichtbar, kommt mit dem Greifhaken über Mauern und nimmt Torhäuser ein, damit die eigenen Einheiten durchkommen.",
+   "points_en": [
+    "He is not drawn while the nearest enemy soldier is more than 20 tiles away and he does not fight; from 15 to 20 tiles he is half transparent. Peasants and workers never give him away. In the campaign he also shows once he has stood idle for a minute.",
+    "He climbs only straight up or down a wall: not at an angle, not from wall to wall, and not on a gatehouse or tower itself - he gets onto those over the wall beside them.",
+    "How a gatehouse changes hands and which walls stop him stands below under 'Castle and defence'."
+   ],
+   "points_de": [
+    "Er wird nicht gezeichnet, solange der nächste feindliche Soldat mehr als 20 Felder entfernt ist und er nicht kämpft; zwischen 15 und 20 Feldern ist er halb durchsichtig. Bauern und Arbeiter verraten ihn nie. In der Kampagne sieht man ihn auch, wenn er eine Minute untätig steht.",
+    "Er klettert nur gerade an einer Mauer hinauf oder hinunter: nicht schräg, nicht von Mauer zu Mauer und nicht an einem Torhaus oder Turm selbst – dort kommt er über die Mauer daneben hin.",
+    "Wann ein Torhaus den Besitzer wechselt und welche Mauern ihn aufhalten, steht unten bei „Burg und Verteidigung“."
+   ],
+   "proof": [
+    "code",
+    "help"
+   ],
+   "source": "sight_terrain_rules.json sections[2]; renderMap @ 004e8cf0 lines 890-906; help_texts.json units/73; pathFindingWithBuildingsIncluded @ 00498400 lines 92-98, 138-143; doMoveFromTileToTile @ 00497280 lines 36-65; updatePathLinkageLayerBasedOnBuildingsUnk @ 004999c0 lines 161-170 (wall to roof)"
+  },
+  {
+   "key": "assassin_strength",
+   "section": "arab",
+   "title_en": "Assassin: strength",
+   "title_de": "Meuchelmörder: Stärke",
+   "en": "No other soldier hurts knights and European swordsmen as much in close combat.",
+   "de": "Kein anderer Soldat macht Rittern und europäischen Schwertkämpfern im Nahkampf so viel Schaden.",
+   "points_en": [
+    "Off most enemies he takes 80 a tick, knights and European swordsmen included (a swordsman takes only 50 off both of them, a maceman 25); off slaves and slingers 250, off a trebuchet only 2.",
+    "Off the lord he takes 80 a tick, as much as a knight. Both swordsmen take 100, a maceman 75, a monk 50 for only 10 gold.",
+    "70 a blow to a building, like a swordsman.",
+    "The table gives him no special protection: every soldier hits him at least as hard as an archer. 10 arrows or 2 bolts are enough."
+   ],
+   "points_de": [
+    "Den meisten Gegnern nimmt er 80 je Takt, auch Rittern und europäischen Schwertkämpfern (ein Schwertkämpfer nimmt diesen beiden nur 50, ein Streitkolbenkämpfer 25), Sklaven und Schleuderschützen 250, einem Tribok nur 2.",
+    "Dem Burgherrn nimmt er 80 je Takt, so viel wie ein Ritter. Beide Schwertkämpfer nehmen 100, ein Streitkolbenkämpfer 75, ein Mönch 50 für nur 10 Gold.",
+    "An Gebäuden 70 je Schlag, so viel wie ein Schwertkämpfer.",
+    "Einen besonderen Schutz gibt ihm die Tabelle nicht: Jeder Soldat trifft ihn mindestens so hart wie einen Bogenschützen. 10 Pfeile oder 2 Bolzen genügen."
+   ],
+   "proof": [
+    "table"
+   ],
+   "source": "units.json melee_damage_to (DAT_MELEE_DAMAGE); siege_values.json; recruit_tables.json"
+  },
+  {
+   "key": "fire_thrower",
+   "section": "arab",
+   "title_en": "Fire thrower",
+   "title_de": "Feuerwerfer",
+   "en": "Slow, expensive and with little health, but his fire works on the area: it hits everybody on a tile and hurts stacked units the most.",
+   "de": "Langsam, teuer und mit wenig Leben, aber sein Feuer wirkt auf die Fläche: Es trifft alle auf einem Feld, gestapelte Einheiten also am härtesten.",
+   "points_en": [
+    "100 gold, the dearest unit of the mercenary post. 7,000 health: 6 arrows or 1 bolt. 24 ticks a tile. Range 11 tiles.",
+    "In his flame almost every unit loses 50 health a tick (the lord 12, a fire thrower 5), however many stand on the tile; an arrow or a stone hurts only one. One's own people are not spared. An archer is dead after 5 seconds, a European swordsman after 12.5.",
+    "His flame lights buildings, too, those of enemies and of allies, only not one's own. Stockpile, pitch rig, well, water pot, walls, towers and gatehouses never burn; the campfire and the parade grounds do not catch fire from his flame."
+   ],
+   "points_de": [
+    "100 Gold, die teuerste Einheit am Söldnerposten. 7.000 Leben: 6 Pfeile oder 1 Bolzen. 24 Takte je Feld. Reichweite 11 Felder.",
+    "In seiner Flamme verliert fast jede Einheit 50 Leben je Takt (der Burgherr 12, ein Feuerwerfer 5), egal wie viele auf dem Feld stehen; ein Pfeil oder Stein verletzt nur eine. Eigene Leute verschont sie nicht. Ein Bogenschütze ist nach 5 Sekunden tot, ein europäischer Schwertkämpfer nach 12,5.",
+    "Seine Flamme zündet auch Gebäude an, feindliche und die von Verbündeten, nur die eigenen nicht. Vorratslager, Pechgrube, Brunnen, Wassertrog, Mauern, Türme und Torhäuser brennen nie; das Lagerfeuer und die Paradeplätze fangen von seiner Flamme kein Feuer."
+   ],
+   "proof": [
+    "table",
+    "code"
+   ],
+   "source": "recruit_tables.json; units.json; unit_ranges.json; spread_rules.json sections[2]; processFireDamageToUnitsAtTile @ 004015d0 lines 13-17 (everybody on the tile, no owner asked); processFireDamageToUnit @ 00532460 lines 21-34; lightUpBuilding @ 0041c810 lines 38-63 (only the thrower's own are spared, no team asked); getBuildingFlammabilityFactor @ 00410920 lines 7-61"
+  },
+  {
+   "key": "slinger",
+   "section": "arab",
+   "title_en": "Slinger",
+   "title_de": "Schleuderschütze",
+   "en": "Cheap, quick to shoot and quick on his feet, but with a short range. Good against workers and light units.",
+   "de": "Billig, schnell beim Schießen und schnell zu Fuß, dafür mit kurzer Reichweite. Gut gegen Arbeiter und leichte Einheiten.",
+   "points_en": [
+    "12 gold, the cheapest shooter. Range 22 tiles instead of the bow's 54, 9,000 health, 12 ticks a tile like an archer.",
+    "A whole shot takes 57 ticks, less than anybody else's: horse archer 78, Arabian archer 90, archer 129, crossbowman 228.",
+    "One stone kills most workers (5,000 damage, 2,500 health); woodcutter, quarry workers and smith need two.",
+    "Against most soldiers one stone is weaker than an arrow, against knights, European swordsmen, engineers and tunnelers as strong. But he shoots more often: if every shot hits, he does more to most soldiers over time than a European archer, more than twice as much to knights and European swordsmen. Less only to monks, fire throwers, assassins, Arabian archers and horse archers."
+   ],
+   "points_de": [
+    "12 Gold, der billigste Schütze. Reichweite 22 Felder statt 54 beim Bogen, 9.000 Leben, 12 Takte je Feld wie ein Bogenschütze.",
+    "Ein ganzer Schuss dauert 57 Takte, kürzer als bei allen anderen: berittener Bogenschütze 78, arabischer Bogenschütze 90, Bogenschütze 129, Armbrustschütze 228.",
+    "Ein Stein tötet die meisten Arbeiter (5.000 Schaden, 2.500 Leben); Holzfäller, Steinbrucharbeiter und Schmied brauchen zwei.",
+    "Gegen die meisten Soldaten ist ein einzelner Stein schwächer als ein Pfeil, gegen Ritter, europäische Schwertkämpfer, Baumeister und Tunnelbauer gleich stark. Er schießt aber öfter: Trifft jeder Schuss, macht er über die Zeit an den meisten Soldaten mehr Schaden als ein europäischer Bogenschütze, an Rittern und europäischen Schwertkämpfern mehr als doppelt so viel. Weniger nur an Mönchen, Feuerwerfern, Meuchelmördern, arabischen und berittenen Bogenschützen."
+   ],
+   "proof": [
+    "table",
+    "reckoned"
+   ],
+   "source": "recruit_tables.json; unit_ranges.json; units.json (DAT_STONE_DAMAGE, DAT_ARROW_DAMAGE, DAT_BASE_HP); animation lengths in part 3"
+  },
+  {
+   "key": "arabian_archer",
+   "section": "arab",
+   "title_en": "Arabian archer",
+   "title_de": "Arabischer Bogenschütze",
+   "en": "Like the European archer, but quicker to shoot, a little tougher and dearer.",
+   "de": "Wie der europäische Bogenschütze, aber schneller beim Schießen, etwas zäher und teurer.",
+   "points_en": [
+    "A whole shot takes 90 instead of 129 ticks. At walking both are equally fast: 12 ticks a tile.",
+    "12,000 instead of 10,000 health.",
+    "75 gold; the European one costs 12 gold and a bow (31 gold at the market), 43 together."
+   ],
+   "points_de": [
+    "Ein ganzer Schuss dauert 90 statt 129 Takte. Beim Laufen sind beide gleich schnell: 12 Takte je Feld.",
+    "12.000 statt 10.000 Leben.",
+    "75 Gold; der europäische kostet 12 Gold und einen Bogen (31 Gold am Markt), zusammen 43."
+   ],
+   "proof": [
+    "table"
+   ],
+   "source": "units.json; recruit_tables.json; goods.json; animation lengths in part 3; Selfaware-AI docs/research/Wissensregister.md S117, S119"
+  },
+  {
+   "key": "european_cost",
+   "section": "european",
+   "title_en": "What they cost",
+   "title_de": "Was sie kosten",
+   "en": "European units cost gold and mostly weapons from the armoury on top.",
+   "de": "Europäische Einheiten kosten Gold und meist dazu Waffen aus der Waffenkammer.",
+   "points_en": [
+    "Archer 12 gold and a bow, spearman 8 and a spear, crossbowman 20 with crossbow and leather armour, pikeman 20 with pike and iron armour, maceman 20 with mace and leather armour, swordsman 40 with sword and iron armour, knight 40 with sword, iron armour and horse.",
+    "Gold only, no weapon: ladderman 4, monk 10, engineer and tunneler 30."
+   ],
+   "points_de": [
+    "Bogenschütze 12 Gold und Bogen, Lanzenträger 8 und Lanze, Armbrustschütze 20 mit Armbrust und Lederharnisch, Pikenier 20 mit Pike und eiserner Rüstung, Streitkolbenkämpfer 20 mit Streitkolben und Lederharnisch, Schwertkämpfer 40 mit Schwert und eiserner Rüstung, Ritter 40 mit Schwert, eiserner Rüstung und Pferd.",
+    "Ohne Waffe, nur für Gold: Leiterträger 4, Mönch 10, Baumeister und Tunnelbauer 30."
+   ],
+   "proof": [
+    "table"
+   ],
+   "source": "recruit_tables.json (euroRecruit, DAT_BarracksUnitCost)"
+  },
+  {
+   "key": "european_archer",
+   "section": "european",
+   "title_en": "Archer",
+   "title_de": "Bogenschütze",
+   "en": "Like the Arabian archer, but slower to shoot and cheaper.",
+   "de": "Wie der arabische Bogenschütze, aber langsamer beim Schießen und billiger.",
+   "points_en": [
+    "A whole shot takes 129 instead of 90 ticks. They walk equally fast: 12 ticks a tile.",
+    "12 gold and a bow (31 gold at the market) instead of 75 gold.",
+    "He can climb ladders and dig moats."
+   ],
+   "points_de": [
+    "Ein ganzer Schuss dauert 129 statt 90 Takte. Beim Laufen sind beide gleich schnell: 12 Takte je Feld.",
+    "12 Gold und ein Bogen (31 Gold am Markt) statt 75 Gold.",
+    "Er kann auf Leitern steigen und Burggräben ausheben."
+   ],
+   "proof": [
+    "table"
+   ],
+   "source": "animation lengths in part 3; recruit_tables.json; goods.json; units.json (DAT_UNIT_CLIMB); castle_parts.json parts[4]"
+  },
+  {
+   "key": "spearman",
+   "section": "european",
+   "title_en": "Spearman",
+   "title_de": "Lanzenträger",
+   "en": "Little health, but cheap. On a plain walking order he does not run and is then slower than archers and macemen.",
+   "de": "Wenig Leben, dafür billig. Auf einen einfachen Laufbefehl rennt er nicht und ist dann langsamer als Bogenschützen und Streitkolbenkämpfer.",
+   "points_en": [
+    "He runs only on an order with a target. Walking he needs 16 instead of 12 ticks a tile.",
+    "10,000 health, but 3 arrows are enough. 8 gold and a spear.",
+    "He can climb ladders and dig moats."
+   ],
+   "points_de": [
+    "Er rennt nur auf einen Befehl mit Ziel. Im Gehen braucht er 16 statt 12 Takte je Feld.",
+    "10.000 Leben, aber schon 3 Pfeile genügen. 8 Gold und eine Lanze.",
+    "Er kann auf Leitern steigen und Burggräben ausheben."
+   ],
+   "proof": [
+    "table",
+    "code"
+   ],
+   "source": "UpdateSpearman @ 0055da50 lines 500-508 (movementType_OR_targetUnitID 0: walk); units.json; recruit_tables.json; castle_parts.json parts[4]"
+  },
+  {
+   "key": "crossbowman",
+   "section": "european",
+   "title_en": "Crossbowman",
+   "title_de": "Armbrustschütze",
+   "en": "His bolts hit almost every unit harder than an arrow or a sling stone, Arabian swordsmen, knights and European swordsmen above all. He shoots more slowly for it.",
+   "de": "Seine Bolzen treffen fast jede Einheit härter als ein Pfeil oder Schleuderstein, vor allem arabische Schwertkämpfer, Ritter und europäische Schwertkämpfer. Dafür schießt er langsamer.",
+   "points_en": [
+    "Bolts until the unit falls: Arabian swordsman 3, knight 8, swordsman 12, pikeman 17 (arrows: 67, 134, 167, 50); spearman and archer 1.",
+    "A whole shot takes 228 ticks, the archer's 129.",
+    "Range 54 tiles like the bow (the help text says less)."
+   ],
+   "points_de": [
+    "Bolzen, bis die Einheit fällt: arabischer Schwertkämpfer 3, Ritter 8, Schwertkämpfer 12, Pikenier 17 (Pfeile: 67, 134, 167, 50); Lanzenträger und Bogenschütze 1.",
+    "Ein ganzer Schuss dauert 228 Takte, beim Bogenschützen 129.",
+    "Reichweite 54 Felder wie der Bogen (der Hilfetext sagt weniger)."
+   ],
+   "proof": [
+    "table"
+   ],
+   "source": "units.json (DAT_BOLT_DAMAGE, DAT_ARROW_DAMAGE, DAT_STONE_DAMAGE, DAT_BASE_HP); unit_ranges.json; animation lengths in part 3"
+  },
+  {
+   "key": "swordsman",
+   "section": "european",
+   "title_en": "Swordsman",
+   "title_de": "Schwertkämpfer",
+   "en": "A lot of health and a hard blow, but expensive and the slowest soldier on foot.",
+   "de": "Viel Leben und ein harter Schlag, aber teuer und der langsamste Fußsoldat.",
+   "points_en": [
+    "25,000 health: 167 arrows or 12 bolts. 100 a tick in close combat.",
+    "40 ticks a tile, a maceman 12.",
+    "40 gold, a sword and iron armour (58 gold each at the market)."
+   ],
+   "points_de": [
+    "25.000 Leben: 167 Pfeile oder 12 Bolzen. Im Nahkampf 100 je Takt.",
+    "40 Takte je Feld, ein Streitkolbenkämpfer 12.",
+    "40 Gold, ein Schwert und eine eiserne Rüstung (am Markt je 58 Gold)."
+   ],
+   "proof": [
+    "table"
+   ],
+   "source": "units.json; recruit_tables.json; goods.json"
+  },
+  {
+   "key": "maceman",
+   "section": "european",
+   "title_en": "Maceman",
+   "title_de": "Streitkolbenkämpfer",
+   "en": "Less health and a weaker blow than the swordsman, but more than three times as fast.",
+   "de": "Weniger Leben und ein schwächerer Schlag als beim Schwertkämpfer, dafür mehr als dreimal so schnell.",
+   "points_en": [
+    "12 instead of 40 ticks a tile, as long as he goes with his own kind only. In the campaign he runs even then only once an enemy is within 24 tiles.",
+    "15,000 health and 75 a tick, but only 25 a tick against knights and European swordsmen. 15 arrows are enough, the swordsman takes 167.",
+    "On one heap ('Stacking', below) every man hits, while a blow, an arrow or a stone hits only one of them. Fire hits them all."
+   ],
+   "points_de": [
+    "12 statt 40 Takte je Feld, solange er nur mit seinesgleichen geht. In der Kampagne rennt er auch dann erst, wenn ein Feind höchstens 24 Felder weg ist.",
+    "15.000 Leben und 75 je Takt, gegen Ritter und europäische Schwertkämpfer aber nur 25. 15 Pfeile genügen, beim Schwertkämpfer sind es 167.",
+    "Auf einem Haufen („Stacking“, unten) schlägt jeder zu, ein Schlag, Pfeil oder Stein trifft aber nur einen von ihnen. Feuer trifft alle."
+   ],
+   "proof": [
+    "table",
+    "code"
+   ],
+   "source": "units.json; UpdateMaceman @ 00560700 lines 400-428; melee_rules.json; processFireDamageToUnit @ 00532460"
+  },
+  {
+   "key": "knight",
+   "section": "european",
+   "title_en": "Knight",
+   "title_de": "Ritter",
+   "en": "Fast and strong against siege engines. He cannot get onto walls, and fire ballistas are dangerous to him.",
+   "de": "Schnell und stark gegen Belagerungsgeräte. Auf Mauern kann er nicht, und Feuerballisten sind gefährlich für ihn.",
+   "points_en": [
+    "80 a tick on catapult, mangonel, siege tower, ram, shield and ballistas, only 30 on a trebuchet.",
+    "Against one knight a catapult lasts 125 ticks, a trebuchet 400, a ram 1,875, a siege tower 3,000 (75 seconds).",
+    "The fourth bolt of a fire ballista kills him; with arrows it takes 134.",
+    "10.7 ticks a tile, with the horse archer the fastest unit."
+   ],
+   "points_de": [
+    "80 je Takt an Katapult, Mange, Belagerungsturm, Sturmbock, Schild und Ballisten, nur 30 am Tribok.",
+    "Gegen einen einzelnen Ritter hält ein Katapult 125 Takte durch, ein Tribok 400, ein Sturmbock 1.875, ein Belagerungsturm 3.000 (75 Sekunden).",
+    "Der vierte Bolzen einer Feuerballiste tötet ihn; bei Pfeilen sind es 134.",
+    "10,7 Takte je Feld, mit dem berittenen Bogenschützen die schnellste Einheit."
+   ],
+   "proof": [
+    "table",
+    "code"
+   ],
+   "source": "units.json (DAT_ABLE_TO_CLIMB_TOWERS, DAT_BASE_HP, melee_damage_to); processEntityDamageToUnit @ 00531920 lines 268-275"
+  },
+  {
+   "key": "pikeman",
+   "section": "european",
+   "title_en": "Pikeman",
+   "title_de": "Pikenier",
+   "en": "Little damage, but more health than any other soldier on foot. He takes many arrows and can dig moats.",
+   "de": "Wenig Schaden, aber mehr Leben als jeder andere Fußsoldat. Er hält viele Pfeile aus und kann Burggräben ausheben.",
+   "points_en": [
+    "50,000 health: 50 arrows or 17 bolts. 20 a tick in close combat. 24 ticks a tile.",
+    "Even less sensitive to arrows are Arabian swordsmen (67), knights (134) and swordsmen (167).",
+    "When he digs a moat, a stroke takes him 60 instead of 64 ticks."
+   ],
+   "points_de": [
+    "50.000 Leben: 50 Pfeile oder 17 Bolzen. Im Nahkampf 20 je Takt. 24 Takte je Feld.",
+    "Noch unempfindlicher gegen Pfeile sind arabische Schwertkämpfer (67), Ritter (134) und Schwertkämpfer (167).",
+    "Hebt er einen Graben aus, dauert ein Stich bei ihm 60 statt 64 Takte."
+   ],
+   "proof": [
+    "table",
+    "code"
+   ],
+   "source": "units.json; castle_parts.json parts[4]"
+  },
+  {
+   "key": "engineer_and_tunneler",
+   "section": "european",
+   "title_en": "Engineer and tunneler",
+   "title_de": "Baumeister und Tunnelbauer",
+   "en": "Engineers build and man the siege engines. Tunnelers dig tunnels under walls but can take hardly anything.",
+   "de": "Baumeister bauen und bemannen das Belagerungsgerät. Tunnelbauer graben Tunnel unter Mauern, halten aber fast nichts aus.",
+   "points_en": [
+    "Tunneler: 2 arrows are enough, 25 a tick, 30 gold.",
+    "Engineer: 30 gold, no weapon. He can dig moats."
+   ],
+   "points_de": [
+    "Tunnelbauer: 2 Pfeile genügen, 25 je Takt, 30 Gold.",
+    "Baumeister: 30 Gold, keine Waffe. Er kann Burggräben ausheben."
+   ],
+   "proof": [
+    "table",
+    "help"
+   ],
+   "source": "units.json; recruit_tables.json; tunnel_rules.json; help_texts.json buildings/24, 25; castle_parts.json parts[4]"
+  },
+  {
+   "key": "ladderman",
+   "section": "european",
+   "title_en": "Ladderman",
+   "title_de": "Leiterträger",
+   "en": "The cheapest unit, fast, but with hardly any health. Only European archers, spearmen and macemen climb his ladder.",
+   "de": "Die billigste Einheit, schnell, aber fast ohne Leben. Auf seine Leiter steigen nur europäische Bogenschützen, Lanzenträger und Streitkolbenkämpfer.",
+   "points_en": [
+    "4 gold (a slave 5). 12 ticks a tile, like an archer.",
+    "5 arrows or 2 bolts; standing at the wall with his ladder, 20 arrows."
+   ],
+   "points_de": [
+    "4 Gold (ein Sklave 5). 12 Takte je Feld, wie ein Bogenschütze.",
+    "5 Pfeile oder 2 Bolzen; steht er mit der Leiter an der Mauer, 20 Pfeile."
+   ],
+   "proof": [
+    "table",
+    "code"
+   ],
+   "source": "units.json (DAT_UNIT_CLIMB, DAT_BASE_HP, DAT_ARROW_DAMAGE); recruit_tables.json; UpdateLadderman @ 00563910 lines 154-162; processEntityDamageToUnit @ 00531920 lines 294-299"
+  },
+  {
+   "key": "portable_shield",
+   "section": "siege",
+   "title_en": "Portable shield",
+   "title_de": "Tragbarer Schild",
+   "en": "It does no damage but takes very many shots, is cheap and moves as fast as an archer.",
+   "de": "Er macht keinen Schaden, fängt aber sehr viele Geschosse ab, ist billig und so schnell wie ein Bogenschütze.",
+   "points_en": [
+    "400 arrows, 134 bolts or 7 stones of a mangonel: siege engines take only half the damage of arrows and bolts. A stone of a catapult or trebuchet destroys it at once.",
+    "12 ticks a tile, as fast as archers, slaves and macemen; knight and horse archer are faster at 10.7.",
+    "5 gold and one engineer (30 gold)."
+   ],
+   "points_de": [
+    "400 Pfeile, 134 Bolzen oder 7 Steine einer Mange: Belagerungsgeräte nehmen von Pfeilen und Bolzen nur den halben Schaden. Ein Stein von Katapult oder Tribok zerstört ihn sofort.",
+    "12 Takte je Feld, so schnell wie Bogenschützen, Sklaven und Streitkolbenkämpfer; Ritter und berittener Bogenschütze sind mit 10,7 schneller.",
+    "5 Gold und ein Baumeister (30 Gold)."
+   ],
+   "proof": [
+    "table",
+    "code"
+   ],
+   "source": "recruit_tables.json; units.json; UpdateShield @ 0053c300 lines 217-223; processEntityDamageToUnit @ 00531920 lines 206-240, 278-290"
+  },
+  {
+   "key": "catapult",
+   "section": "siege",
+   "title_en": "Catapult",
+   "title_de": "Katapult",
+   "en": "It shoots much farther than a bow. Its stone kills whatever it hits and damages buildings and walls on nine tiles.",
+   "de": "Es schießt viel weiter als ein Bogen. Sein Stein tötet, was er trifft, und beschädigt Gebäude und Mauern auf neun Feldern.",
+   "points_en": [
+    "Range 75 tiles, a bow reaches 54.",
+    "20 to the building hit and 10 on each of the 9 tiles (the one hit and the 8 around it), up to 110 a stone on a big building.",
+    "The man or engine it hits is dead at once, however much health he has; only the lord loses just 50. It hits one unit at most, and that can be one's own; own shields, siege towers and rams are spared.",
+    "150 gold and two engineers (60 gold)."
+   ],
+   "points_de": [
+    "Reichweite 75 Felder, ein Bogen schafft 54.",
+    "20 am getroffenen Gebäude und 10 auf jedem der 9 Felder (dem getroffenen und den 8 darum), an einem großen Gebäude bis 110 je Stein.",
+    "Der getroffene Mann oder das getroffene Gerät ist sofort tot, egal wie viel Leben es hat; nur der Burgherr verliert bloß 50. Ein Stein trifft höchstens eine Einheit, und das kann auch eine eigene sein; eigene Schilde, Belagerungstürme und Sturmböcke bleiben verschont.",
+    "150 Gold und zwei Baumeister (60 Gold)."
+   ],
+   "proof": [
+    "table",
+    "code"
+   ],
+   "source": "unit_ranges.json; siege_rules.json missiles, missile_rules; tactics_rules.json stacking; processEntityDamageToUnit @ 00531920 lines 159-173, 238-241, 278-290; recruit_tables.json"
+  },
+  {
+   "key": "trebuchet",
+   "section": "siege",
+   "title_en": "Trebuchet",
+   "title_de": "Tribok",
+   "en": "Like the catapult, but it reaches farther, is more precise and hits buildings three times as hard. It is fixed to its place and shoots more slowly.",
+   "de": "Wie das Katapult, aber er schießt weiter und genauer und trifft Gebäude dreimal so hart. Dafür steht er fest an seinem Platz und schießt langsamer.",
+   "points_en": [
+    "Range 85 tiles, the catapult 75. At 20 tiles 67 % of its stones land within 4 tiles of the aim, the catapult's 35 % (the help text says the opposite).",
+    "60 to the building hit and 30 on each of the 9 tiles, up to 330 a stone.",
+    "In the Team-Liga a stone took 296 ticks, the catapult's 130 (measured on the PC); over time the trebuchet then does about 1.3 times as much.",
+    "12,000 instead of 10,000 health. 150 gold and three engineers."
+   ],
+   "points_de": [
+    "Reichweite 85 Felder, das Katapult 75. Auf 20 Felder landen 67 % seiner Steine höchstens 4 Felder daneben, beim Katapult 35 % (der Hilfetext sagt das Gegenteil).",
+    "60 am getroffenen Gebäude und 30 auf jedem der 9 Felder, bis 330 je Stein.",
+    "In der Team-Liga dauerte ein Stein 296 Takte, beim Katapult 130 (am PC gemessen); über die Zeit macht der Tribok damit rund 1,3-mal so viel.",
+    "12.000 statt 10.000 Leben. 150 Gold und drei Baumeister."
+   ],
+   "proof": [
+    "table",
+    "code",
+    "liga"
+   ],
+   "source": "spread_rules.json sections[0]; siege_rules.json missiles; units.json; help_texts.json units/40; Selfaware-AI docs/research/Wissensregister.md S12"
+  },
+  {
+   "key": "siege_tower",
+   "section": "siege",
+   "title_en": "Siege tower",
+   "title_de": "Belagerungsturm",
+   "en": "It has the most health of all troops and engines and lets units over the wall. One single stone, though, destroys it.",
+   "de": "Er hat das meiste Leben aller Truppen und Geräte und lässt Einheiten über die Mauer. Ein einziger Stein zerstört ihn aber.",
+   "points_en": [
+    "240,000 health: 160 arrows or 60 bolts.",
+    "Of everything that can be hired, only swordsman (167) and shield (400) stand more arrows.",
+    "A stone of a catapult or trebuchet destroys it at once.",
+    "150 gold and four engineers."
+   ],
+   "points_de": [
+    "240.000 Leben: 160 Pfeile oder 60 Bolzen.",
+    "Von allem, was man anwerben kann, halten nur Schwertkämpfer (167) und Schild (400) mehr Pfeile aus.",
+    "Ein Stein von Katapult oder Tribok zerstört ihn sofort.",
+    "150 Gold und vier Baumeister."
+   ],
+   "proof": [
+    "table",
+    "code",
+    "help"
+   ],
+   "source": "units.json; processEntityDamageToUnit @ 00531920 lines 238-241, 278-290; recruit_tables.json; help_texts.json units/58"
+  },
+  {
+   "key": "battering_ram",
+   "section": "siege",
+   "title_en": "Battering ram",
+   "title_de": "Sturmbock",
+   "en": "It drives up to a gatehouse, wall or tower and rams it down.",
+   "de": "Er fährt an ein Torhaus, eine Mauer oder einen Turm heran und rammt sie ein.",
+   "points_en": [
+    "50 a blow, and every blow counts, also on a wall; with other units there only every second one does.",
+    "150,000 health. 32 ticks a tile. 150 gold and four engineers."
+   ],
+   "points_de": [
+    "50 je Stoß, und jeder Stoß zählt, auch an der Mauer; bei anderen Einheiten zählt dort nur jeder zweite Schlag.",
+    "150.000 Leben. 32 Takte je Feld. 150 Gold und vier Baumeister."
+   ],
+   "proof": [
+    "table",
+    "code",
+    "help"
+   ],
+   "source": "siege_rules.json missiles, melee_rules; units.json; recruit_tables.json; help_texts.json units/59"
+  },
+  {
+   "key": "fire_ballista",
+   "section": "siege",
+   "title_en": "Fire ballista",
+   "title_de": "Feuerballiste",
+   "en": "It reaches as far as a bow and sets fire to a building as soon as that has little health left. Castle parts it does not hurt.",
+   "de": "Sie schießt so weit wie ein Bogen und setzt ein Gebäude in Brand, sobald es wenig Leben hat. Burgteilen tut sie nichts.",
+   "points_en": [
+    "Range 54 tiles, exactly like the bow.",
+    "10 a hit; if the building then has less than 50 health, fire is set there. The limit is fixed: half the health of a building with 100, a sixth of one with 300.",
+    "Buildings that cannot burn or were just put out do not catch fire.",
+    "150 gold and two engineers."
+   ],
+   "points_de": [
+    "Reichweite 54 Felder, genau wie der Bogen.",
+    "10 je Treffer; hat das Gebäude danach weniger als 50 Leben, wird dort Feuer gelegt. Die Grenze ist fest: bei einem Gebäude mit 100 Leben die Hälfte, bei 300 ein Sechstel.",
+    "Nicht brennbare und gerade gelöschte Gebäude fangen kein Feuer.",
+    "150 Gold und zwei Baumeister."
+   ],
+   "proof": [
+    "table",
+    "code"
+   ],
+   "source": "processEntityHitBuildingOrUnit @ 00407190 lines 337-353; unit_ranges.json; fire_rules.json buildings; siege_rules.json missile_rules; recruit_tables.json"
+  },
+  {
+   "key": "mixed_groups",
+   "section": "control",
+   "title_en": "Groups of different units",
+   "title_de": "Gruppen aus verschiedenen Einheiten",
+   "en": "Sent off together, different kinds of units all take the pace of the slowest, and nobody but shield and siege tower runs any more. A double click on the target lets each go at its own pace.",
+   "de": "Schickt man verschiedene Einheiten zusammen los, gehen alle im Tempo der langsamsten, und außer Schild und Belagerungsturm rennt keiner mehr. Ein Doppelklick auf das Ziel lässt jede ihr eigenes Tempo laufen.",
+   "points_en": [
+    "Macemen, knights or horse archers together with archers need 16 ticks a tile instead of 12 or 10.7; with pikemen it is 24, with Arabian swordsmen 32, with European swordsmen 40.",
+    "Portable shield and siege tower keep running: on a single click they get ahead of the group. With a double click shield, macemen and slaves are equally fast (12 ticks a tile).",
+    "The second click has to follow on the same tile within half a second."
+   ],
+   "points_de": [
+    "Streitkolbenkämpfer, Ritter oder berittene Bogenschützen brauchen zusammen mit Bogenschützen 16 Takte je Feld statt 12 oder 10,7; mit Pikenieren sind es 24, mit arabischen Schwertkämpfern 32, mit europäischen 40.",
+    "Tragbarer Schild und Belagerungsturm rennen weiter: Bei einfachem Klick laufen sie der Gruppe voraus. Mit Doppelklick sind Schild, Streitkolbenkämpfer und Sklaven gleich schnell (12 Takte je Feld).",
+    "Der zweite Klick muss innerhalb einer halben Sekunde auf dasselbe Feld kommen."
+   ],
+   "proof": [
+    "code",
+    "table"
+   ],
+   "source": "computeTribePercentages @ 005270f0 lines 37, 64-71 (several kinds: type 0, pace of the slowest); calculateUnitMovementSpeed @ 0052f7e0 lines 134-145; asked before running: UpdateMaceman @ 00560700 line 409, UpdateCrusaderArcher @ 0055a800 line 206, UpdateKnight @ 00562aa0 line 168, UpdateHorseArcher @ 0057ab50 line 139, UpdateSlave @ 00571c00 line 390, UpdateSlinger @ 00572e80 line 104, UpdateArabianArcher @ 00570400 line 121; not asked: UpdateShield @ 0053c300 lines 217-223; double click: MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk @ 004348d0 lines 1740-1755, ClickMoveUnit @ 00480f00 lines 47-56, giveTribeMoveInstructionHumans @ 00537070 lines 12-17"
+  },
+  {
+   "key": "dodging",
+   "section": "control",
+   "title_en": "Dodging arrows",
+   "title_de": "Pfeilen ausweichen",
+   "en": "An arrow flies to where the target was heading when it was shot. Whoever changes direction after that is often missed. For a single man who runs, the diagonal is the best of the straight ways, and a zigzag is better still.",
+   "de": "Ein Pfeil fliegt dorthin, wohin das Ziel beim Abschuss lief. Wer danach die Richtung wechselt, wird oft verfehlt. Für einen einzelnen Mann, der rennt, ist von den geraden Wegen der schräge der beste, noch besser ist Zickzack.",
+   "points_en": [
+    "Arrows out of a hundred that hit a single slave from 8 / 12 / 16 tiles: straight towards the archers 92 / 86 / 78, straight across 89 / 58 / 35, diagonally 69 / 49 / 32.",
+    "Zigzag with a turn on every tile: across 55 / 33 / 16, towards the archers 25 / 2 / 1. He still covers 94 to 97 % of the straight way.",
+    "A dense group is still hit often on a zigzag, because the arrow that misses its man hits the neighbour. Eight slaves from 12 tiles on: straight 87 %, zigzag side by side 38 %, zigzag with 5 tiles between them and an order of its own for each man 4.5 %.",
+    "Reckoned for every tick of runs recorded on the PC in the Team-Liga; for all 1,407 arrows really shot in them the reckoning gave the right result. Only European archers on flat open ground; crossbow, sling and stones were not checked."
+   ],
+   "points_de": [
+    "So viele von hundert Pfeilen treffen einen einzelnen Sklaven aus 8 / 12 / 16 Feldern: gerade auf die Schützen zu 92 / 86 / 78, gerade quer 89 / 58 / 35, schräg 69 / 49 / 32.",
+    "Zickzack mit einem Wechsel auf jedem Feld: quer 55 / 33 / 16, auf die Schützen zu 25 / 2 / 1. Er schafft dabei noch 94 bis 97 % der geraden Strecke.",
+    "Eine dichte Gruppe wird auch im Zickzack noch oft getroffen, denn der Pfeil, der seinen Mann verfehlt, trifft den Nachbarn. Acht Sklaven ab 12 Feldern: geradeaus 87 %, im Zickzack dicht beieinander 38 %, im Zickzack mit 5 Feldern Abstand und einem eigenen Befehl je Mann 4,5 %.",
+    "Gerechnet für jeden Takt von Läufen, die am PC in der Team-Liga aufgezeichnet wurden; bei allen 1.407 Pfeilen, die dabei wirklich flogen, stimmte das Ergebnis der Rechnung. Nur europäische Bogenschützen auf ebenem freiem Boden; Armbrust, Schleuder und Steine sind nicht geprüft."
+   ],
+   "proof": [
+    "code",
+    "liga"
+   ],
+   "source": "prepareProjectileTarget @ 0053cbd0; spread_rules.json sections[0]; Selfaware-AI data/research/auge_plan/ausweichen_20261108/Ergebnis_Ausweichen.md (08.11.2026, 968 of 968 real arrows) and zickzack_20261108/Ergebnis_Zickzack.md (09.11.2026, 175 of 175 and 264 of 264)"
+  },
+  {
+   "key": "heap_and_shield",
+   "section": "control",
+   "title_en": "A shield in the heap and in front of it",
+   "title_de": "Der Schild im Haufen und davor",
+   "en": "If many units stand on one tile, an arrow or stone hits only one of them. A shield on the same tile catches about three quarters of all arrows and bolts and a good half of the sling stones that come from the ground. Against shooters who stand straight opposite in one row of tiles it belongs one tile in front.",
+   "de": "Stehen viele Einheiten auf einem Feld, trifft ein Pfeil oder Stein nur eine davon. Ein Schild auf demselben Feld fängt rund drei Viertel aller Pfeile und Bolzen ab und gut die Hälfte der Schleudersteine, die vom Boden kommen. Gegen Schützen, die in gerader Feldreihe gegenüberstehen, gehört er ein Feld davor.",
+   "points_en": [
+    "Big engines like the shield are hit from the diagonal neighbour tile already, a man only on his own tile (17 such hits on shield and ram were measured in the Team-Liga). That is why the shield in the heap catches practically every shot that comes at a slant of 22 degrees or more, whatever its number. The rows of tiles run like the edges of the buildings.",
+    "If the shot comes almost exactly along a row (below 15 degrees), it catches only about 4 of 10 arrows and bolts and hardly any sling stone from the ground. A flat shot then hits the unit with the smallest number; a new unit gets the smallest one that is free just then.",
+    "One tile in front, towards the shooters, the shield catches these shots, too - but only from its own direction.",
+    "Reckoned with the flight path from the game's code: a heap that stands still on flat ground, arrows and bolts from up to 54 tiles, sling stones from up to 22, shooters up to 200 high. It has not been tried in a match.",
+    "On a single click the shield runs ahead of the heap: see 'Groups of different units'.",
+    "Fire hits everybody on the tile, shield or not."
+   ],
+   "points_de": [
+    "Große Geräte wie der Schild werden schon vom schrägen Nachbarfeld aus getroffen, ein Mann nur auf seinem eigenen Feld (in der Team-Liga 17-mal gemessen, an Schild und Sturmbock). Darum fängt der Schild im Haufen ab 22 Grad Schräge praktisch jeden Schuss ab, gleich welche Nummer er hat. Die Feldreihen laufen wie die Kanten der Gebäude.",
+    "Kommt der Schuss fast genau in einer Feldreihe (unter 15 Grad), fängt er nur rund 4 von 10 Pfeilen und Bolzen ab und von Schleudersteinen vom Boden fast keinen. Ein flacher Schuss trifft dann die Einheit mit der kleinsten Nummer; eine neue Einheit bekommt die kleinste, die gerade frei ist.",
+    "Ein Feld davor, zu den Schützen hin, fängt der Schild auch diese Schüsse ab – aber nur aus seiner Richtung.",
+    "Gerechnet mit der Flugbahn aus dem Programm: ein stehender Haufen auf ebenem Boden, Pfeile und Bolzen bis 54, Schleudersteine bis 22 Felder weit, Schützen bis 200 hoch. In einer Partie ist es nicht ausprobiert.",
+    "Bei einfachem Klick läuft der Schild dem Haufen voraus: siehe „Gruppen aus verschiedenen Einheiten“.",
+    "Feuer trifft alle auf dem Feld, mit oder ohne Schild."
+   ],
+   "proof": [
+    "code",
+    "reckoned",
+    "liga"
+   ],
+   "source": "processEntityHitBuildingOrUnit @ 00407190 lines 142-161 (units on the shot's tile, in the order of their numbers) and 162-182 (big engines on the four diagonal neighbour tiles, for shots faster than 80); setUnitValues @ 0053b8e0 line 14 (the mark of the big engines); processEntityDamageToUnit @ 00531920 lines 129-183 (a man is hit up to 42 above the ground, a shield up to 90); setMoveDelayForUnitsOnSameTiles @ 0052f260 lines 35-63; spawnUnit @ 0053e440 lines 21-31; spread_rules.json sections[1]; tactics_rules.json stacking; reckoned with the flight model Selfaware-AI data/research/auge_plan/streuung_20261104/flug_modell.py (there also the 17 hits measured, Ergebnis_Streuung.md part 3) from 9,096 places for arrow and bolt and 1,468 for the sling stone, shooters 0, 60, 90, 150 and 200 up, the shield with the largest number: 74.5 % of 96,744 shots (sling stones from the ground 57.6 %); by angle to the row 37-43 % below 15 degrees (sling stones from the ground 2 %), 99-100 % from 22 degrees on; one tile towards the shooter all but 4 bolts"
+  },
+  {
+   "key": "raid_targets",
+   "section": "raid",
+   "title_en": "What an enemy loses with a building",
+   "title_de": "Was dem Gegner mit einem Gebäude fehlt",
+   "en": "Some buildings hurt an enemy twice: he loses the building and cannot do something any more. That is how the program works for computer players:",
+   "de": "Manche Gebäude treffen den Gegner doppelt: Er verliert das Gebäude und kann etwas nicht mehr. So steht es im Programm für Computergegner:",
+   "points_en": [
+    "Without a mercenary post he recruits no Arabian units, without barracks no European soldiers. Only an outpost on the map keeps sending its owner troops.",
+    "Without an engineer's guild no engineers and laddermen, without a tunneler's guild no tunnelers, without a cathedral no monks.",
+    "Without a marketplace he neither buys nor sells.",
+    "Whoever has no food left to give out loses 8 popularity a month - humans too."
+   ],
+   "points_de": [
+    "Ohne Söldnerposten wirbt er keine arabischen Einheiten an, ohne Unterkünfte keine europäischen Soldaten. Nur ein Außenposten auf der Karte schickt seinem Besitzer weiter Truppen.",
+    "Ohne Baumeistergilde keine Baumeister und Leiterträger, ohne Tunnelbauergilde keine Tunnelbauer, ohne Kathedrale keine Mönche.",
+    "Ohne Marktplatz kauft und verkauft er nichts.",
+    "Wer keine Nahrung mehr ausgeben kann, verliert 8 Beliebtheit im Monat – auch ein Mensch."
+   ],
+   "proof": [
+    "code",
+    "table"
+   ],
+   "source": "aiRecruitUnits @ 004d3ae0 lines 158-179; aiRecruitSortieMeleeUnits @ 004cd690 lines 22-28; aiRecruitSortieRangedUnits @ 004cd560; aiBuyAndSellGoods @ 004d48f0 lines 10-25; UpdateOutpostBuilding @ 00411540 lines 161-175; popularity_rules.json food"
+  },
+  {
+   "key": "against_the_snake",
+   "section": "raid",
+   "title_en": "Against the Snake",
+   "title_de": "Gegen die Schlange",
+   "en": "The Snake fields only light units and catapults. Against those light units the Arabian swordsman is the right counter.",
+   "de": "Die Schlange stellt nur leichte Einheiten und Katapulte auf. Gegen diese leichten Einheiten ist der arabische Schwertkämpfer das passende Mittel.",
+   "points_en": [
+    "Her list: archers, spearmen, slaves, slingers, Arabian archers and catapults; for an attack also up to 10 laddermen and 2 engineers.",
+    "In close combat he takes 100 to 200 a tick off them, they take 10 to 20 off him. Reckoned, one beats nine spearmen that come one after another; with the tenth both fall.",
+    "It takes 67 arrows or 100 sling stones to bring him down."
+   ],
+   "points_de": [
+    "Ihre Liste: Bogenschützen, Lanzenträger, Sklaven, Schleuderschützen, arabische Bogenschützen und Katapulte; zum Angriff dazu bis zu 10 Leiterträger und 2 Baumeister.",
+    "Im Nahkampf nimmt er ihnen 100 bis 200 je Takt, sie ihm 10 bis 20. Gerechnet schafft einer neun Lanzenträger, die nacheinander kommen; beim zehnten fallen beide.",
+    "Es braucht 67 Pfeile oder 100 Schleudersteine, bis er fällt."
+   ],
+   "proof": [
+    "table",
+    "reckoned"
+   ],
+   "source": "ai_lords.json fields (Snake: Sortie, Def, Raid, Att and Siege units); units.json"
+  },
+  {
+   "key": "fire_reaches_the_camp",
+   "section": "raid",
+   "title_en": "Fire on the campfire",
+   "title_de": "Feuer auf dem Lagerfeuer",
+   "en": "If fire jumps onto the campfire place in front of the keep, it burns the peasants who arrive there. Workers and new troops come from exactly these peasants, so the enemy gets hardly any more of either.",
+   "de": "Springt Feuer auf den Platz mit dem Lagerfeuer vor dem Bergfried über, verbrennen dort die ankommenden Bauern. Aus genau diesen Bauern werden Arbeiter und neue Truppen, der Gegner bekommt also kaum noch welche.",
+   "points_en": [
+    "Every unit on a burning tile loses 100 health a tick (the lord 25, a fire thrower 10, the fire watch 1). A peasant has 2,500: after 25 ticks he is dead.",
+    "The place catches any fire, one's own too, only not a fire thrower's flame. It never burns down: the fire goes out after a while and comes back as long as something beside it still burns.",
+    "Slaves light buildings that can burn; the stockpile does not burn, granary, armoury, hovels and workshops do."
+   ],
+   "points_de": [
+    "Auf einem brennenden Feld verliert jede Einheit 100 Leben je Takt (der Burgherr 25, ein Feuerwerfer 10, die Feuerwache 1). Ein Bauer hat 2.500: Nach 25 Takten ist er tot.",
+    "Der Platz fängt jedes Feuer, auch das eigene, nur nicht die Flamme eines Feuerwerfers. Er brennt nie ab: Das Feuer geht nach einer Weile aus und kommt wieder, solange daneben noch etwas brennt.",
+    "Sklaven zünden brennbare Gebäude an; das Vorratslager brennt nicht, Kornspeicher, Waffenkammer, Hütten und Werkstätten schon."
+   ],
+   "proof": [
+    "code",
+    "help"
+   ],
+   "source": "lightUpBuilding @ 0041c810 lines 24-90; getBuildingFlammabilityFactor @ 00410920; updateBuildings @ 00422e20 lines 120-140; processFireDamageToUnit @ 00532460 lines 21-34; processSingleTimeTick @ 0045ca20 lines 151-239; fire_rules.json; help_texts.json buildings/8, 9"
+  },
+  {
+   "key": "enemies_stop_building",
+   "section": "raid",
+   "title_en": "Enemies nearby stop building and tearing down",
+   "title_de": "Feinde in der Nähe sperren Bauen und Abreißen",
+   "en": "As long as an enemy unit is nearer than 15 tiles, a human cannot tear anything down there and cannot place most buildings. A few men beside a fire therefore keep him from clearing the burning houses.",
+   "de": "Solange eine feindliche Einheit näher als 15 Felder steht, kann ein Mensch dort nichts abreißen und die meisten Gebäude nicht bauen. Ein paar Männer neben einem Brand verhindern also, dass er die brennenden Häuser wegräumt.",
+   "points_en": [
+    "15 tiles in a skirmish, 30 in the campaign. That holds for walls, towers, gatehouses and moats, too.",
+    "No distance at all is needed for a woodcutter's hut, an ox tether, a quarry, farms, an iron mine and a pitch rig. Stockpile, granary and armoury need only 3 tiles in a skirmish, and so do siege engines.",
+    "A computer player places the walls of his castle plan as long as no enemy is nearer than 5 tiles. Apart from that, computer players were not looked up."
+   ],
+   "points_de": [
+    "15 Felder im Gefecht, 30 in der Kampagne. Das gilt auch für Mauern, Türme, Torhäuser und Gräben.",
+    "Keinen Abstand brauchen Holzfällerhütte, Ochsenjoch, Steinbruch, Farmen, Eisenmine und Pechgrube. Vorratslager, Kornspeicher und Waffenkammer brauchen im Gefecht nur 3 Felder, Belagerungsgeräte ebenso.",
+    "Ein Computergegner setzt die Mauern seines Burgplans, solange kein Feind näher als 5 Felder ist. Sonst sind Computergegner nicht nachgelesen."
+   ],
+   "proof": [
+    "code"
+   ],
+   "source": "tearing down: evaluateBuildingPlacementAtCursor @ 00504a30 lines 52-66, MenuItemActionHandler_BuildMenu_DeleteAction @ 004387d0 lines 25-33; building: checkBuildingCanBePlacedHere @ 005037b0 lines 103-119, 155-176, 210-238, 266-283; walls: validateWallBuildPath @ 005029d0 lines 34-41, 128-133; computer player: validateWallPlacementAtTile @ 004f94a0 line 22, called from aiPlaceAIVBuilding @ 004ed410"
+  },
+  {
+   "key": "on_the_wall",
+   "section": "castle",
+   "title_en": "On walls and towers",
+   "title_de": "Auf Mauern und Türmen",
+   "en": "Up there arrows and bolts from below do less damage, there is no fire, and riders do not get up.",
+   "de": "Oben tun Pfeile und Bolzen von unten weniger Schaden, es gibt dort kein Feuer, und Berittene kommen nicht hinauf.",
+   "points_en": [
+    "If the target is more than 30 above the start of the shot, only a third of the damage counts (a ballista's bolt: half). Stones of catapult, trebuchet and mangonel kill up there, too.",
+    "Shots upwards also scatter: 30 higher 10 %, 60 higher 20 %, 100 higher 50 %, 150 higher 75 % of them.",
+    "Knights, horse archers and laddermen cannot get onto walls and towers."
+   ],
+   "points_de": [
+    "Liegt das Ziel mehr als 30 über dem Abschuss, zählt nur ein Drittel des Schadens (beim Ballistenbolzen die Hälfte). Steine von Katapult, Tribok und Mange töten auch oben.",
+    "Schüsse nach oben streuen außerdem: bei 30 Höhe 10 %, bei 60 20 %, bei 100 50 %, bei 150 75 % von ihnen.",
+    "Ritter, berittene Bogenschützen und Leiterträger kommen nicht auf Mauern und Türme."
+   ],
+   "proof": [
+    "code",
+    "table"
+   ],
+   "source": "processEntityDamageToUnit @ 00531920 lines 206-240, 278-291 (stones), 318-330; spread_rules.json sections[0]; AFireSpreadFunction @ 004054e0 line 37, IgniteFireAtMiniTile @ 004052e0 lines 29-42; units.json (DAT_ABLE_TO_CLIMB_TOWERS)"
+  },
+  {
+   "key": "against_assassins",
+   "section": "castle",
+   "title_en": "Walls that stop assassins",
+   "title_de": "Mauern, die Meuchelmörder aufhalten",
+   "en": "A low wall directly in front of the high wall stops assassins: they climb only from the ground onto a wall, never from wall to wall. It must not touch a tower or a gatehouse. Two crenellated walls one behind the other do not stop them.",
+   "de": "Ein niedriger Wall direkt vor der hohen Mauer hält Meuchelmörder auf: Sie klettern nur vom Boden auf eine Mauer, nie von Mauer zu Mauer. Er darf keinen Turm und kein Torhaus berühren. Zwei Zinnenwälle hintereinander halten sie nicht auf.",
+   "points_en": [
+    "From the low wall (60 high) nobody walks onto the stone wall (90 high) either: from wall to wall units step up 16 at most.",
+    "From every wall one walks onto a tower or gatehouse beside it, though, whatever its height and also diagonally, and from there onto the high wall. Only a tower's corner tile blocks the way.",
+    "So the low wall may end at a tower's corner only if the tower stands flush with the outer face of the high wall. If it sticks out by even one tile, they step past the corner onto it at an angle. One tile of finished moat between the low wall and the tower closes that spot (reckoned).",
+    "The first hit on an undamaged tile of the stone wall takes 20 off its height. Then the step from the low wall is small enough.",
+    "The low wall has to cover every outer tile that touches the high wall straight on. One gap is enough for an assassin.",
+    "A crenellated wall has merlons only on every second tile, like a chessboard; through the gaps he passes both rows at an angle.",
+    "A finished moat right in front of the wall stops him, too: he cannot stand there to climb."
+   ],
+   "points_de": [
+    "Vom niedrigen Wall (60 hoch) kommt auch niemand zu Fuß auf den Steinwall (90 hoch): Von Mauer zu Mauer steigen Einheiten höchstens 16 hoch.",
+    "Von jeder Mauer geht man aber auf einen Turm oder ein Torhaus daneben, gleich wie hoch und auch schräg, und von dort auf die hohe Mauer. Nur das Eckfeld eines Turms sperrt.",
+    "Darum darf der niedrige Wall nur dann an der Ecke eines Turms enden, wenn der Turm außen bündig in der hohen Mauer steht. Steht er auch nur ein Feld vor, kommen sie an der Ecke vorbei schräg hinauf. Ein Feld fertiger Burggraben zwischen Wall und Turm schließt die Stelle (gerechnet).",
+    "Der erste Treffer auf ein heiles Feld des Steinwalls nimmt ihm 20 von der Höhe. Dann ist der Schritt vom niedrigen Wall hinüber klein genug.",
+    "Der niedrige Wall muss außen jedes Feld belegen, das gerade an die hohe Mauer stößt. Eine Lücke genügt einem Meuchelmörder.",
+    "Ein Zinnenwall hat Zinnen nur auf jedem zweiten Feld, wie ein Schachbrett; durch die Lücken kommt er schräg durch beide Reihen.",
+    "Auch ein fertiger Burggraben direkt vor der Mauer hält ihn auf: Dort kann er nicht stehen, um zu klettern."
+   ],
+   "proof": [
+    "code",
+    "reckoned"
+   ],
+   "source": "pathFindingWithBuildingsIncluded @ 00498400 lines 92-98, 138-143; doMoveFromTileToTile @ 00497280 lines 36-65; traceAndCommitPathPlan @ 004a97d0 lines 46-60; updatePathLinkageLayerBasedOnBuildingsUnk @ 004999c0 lines 66-71, 99-168; placeTower @ 00507130 lines 31-45; processDamageToBuilding @ 00516b80 lines 82-87; placeWalls @ 00502f30 lines 120-143; castle_parts.json parts[0], [1], [3]; the tower's corner reckoned with a rebuild of these rules for towers of 3, 4, 5 and 6 tiles that stand flush, 1 and 2 rows out"
+  },
+  {
+   "key": "moat",
+   "section": "castle",
+   "title_en": "Moat",
+   "title_de": "Burggraben",
+   "en": "Nobody walks over a finished moat but one's own men while they dig. It costs no gold, only time - but the enemy can fill it in again.",
+   "de": "Über einen fertigen Burggraben geht niemand außer den eigenen Leuten, die gerade graben. Er kostet kein Gold, nur Zeit – aber der Gegner kann ihn wieder zuschütten.",
+   "points_en": [
+    "Archers, spearmen, pikemen, macemen, engineers and slaves dig: four strokes a tile of 64 ticks each (pikeman 60).",
+    "The same units fill an enemy's moat in, four strokes a tile again; one of a slave or spearman then takes only 48 ticks. In the Team-Liga a slave needed about 260 ticks a tile to dig and about 220 to fill in.",
+    "Only in the \"Siege That\" mode every tile costs gold.",
+    "Only a drawbridge at a gatehouse leads across. It can be raised.",
+    "A moat can be marked only while no enemy is within 15 tiles (30 in the campaign)."
+   ],
+   "points_de": [
+    "Es graben Bogenschützen, Lanzenträger, Pikeniere, Streitkolbenkämpfer, Baumeister und Sklaven: vier Stiche je Feld, jeder 64 Takte lang (Pikenier 60).",
+    "Dieselben Einheiten schütten einen feindlichen Graben zu, wieder vier Stiche je Feld; bei Sklaven und Lanzenträgern dauert einer dann nur 48 Takte. In der Team-Liga brauchte ein Sklave zum Ausheben rund 260 Takte je Feld, zum Zuschütten rund 220.",
+    "Nur im „Sturmfrei“-Modus kostet jedes Feld Gold.",
+    "Hinüber führt nur eine Zugbrücke an einem Torhaus. Sie lässt sich hochziehen.",
+    "Markieren lässt sich ein Graben nur, solange kein Feind näher als 15 Felder ist (in der Kampagne 30)."
+   ],
+   "proof": [
+    "code",
+    "help",
+    "liga"
+   ],
+   "source": "advanceMoatDigProgress @ 00500500 line 27; updatePathLinkageLayerBasedOnBuildingsUnk @ 004999c0 lines 73, 109; UpdateSpearman @ 0055da50 lines 56-67, 310-334, 362-453; UpdateSlave @ 00571c00 lines 232-256, 287-324; createMoatData @ 005110b0 line 23; removeMoat @ 005113f0 lines 12-33; castle_parts.json parts[4]; help_texts.json buildings/45, 49; Selfaware-AI docs/research/Wissensregister.md S20"
+  },
+  {
+   "key": "gatehouse_taken",
+   "section": "castle",
+   "title_en": "How a gatehouse is taken",
+   "title_de": "Wie ein Torhaus erobert wird",
+   "en": "If an enemy stands on a gatehouse or in its gateway and nobody of the owner's team does, the gatehouse changes sides and opens. One single soldier of one's own there prevents that.",
+   "de": "Steht ein Feind auf einem Torhaus oder in seiner Durchfahrt und niemand aus dem Team des Besitzers, wechselt das Torhaus die Seite und öffnet sich. Ein einziger eigener Soldat dort verhindert das.",
+   "points_en": [
+    "The game looks every 10 ticks. If soldiers of several enemies stand there, the one with the greatest troop value gets it.",
+    "It comes back as soon as one's own or an allied soldier stands on it and no enemy does.",
+    "By itself a gate closes when an enemy comes within 25 tiles and opens again 30 seconds after the last one was seen.",
+    "A gate closed by hand stays closed. One opened by hand obeys the automatic again after 15 seconds."
+   ],
+   "points_de": [
+    "Das Spiel sieht alle 10 Takte nach. Stehen Soldaten mehrerer Gegner darauf, bekommt es der mit dem größten Truppenwert.",
+    "Es fällt zurück, sobald ein eigener oder verbündeter Soldat darauf steht und kein Feind mehr.",
+    "Von selbst schließt ein Tor, wenn ein Feind näher als 25 Felder kommt, und öffnet 30 Sekunden nach dem letzten wieder.",
+    "Ein Tor, das man selbst schließt, bleibt zu. Ein selbst geöffnetes gehorcht nach 15 Sekunden wieder der Automatik."
+   ],
+   "proof": [
+    "code"
+   ],
+   "source": "updateGateDrawBridgeOpenCloseLogic @ 004224f0 lines 41-183 (every tile of the building, no height asked), 186-266; GateOpenOrClose @ 004654f0 lines 10-22"
+  },
+  {
+   "key": "shots_over_walls",
+   "section": "castle",
+   "title_en": "Shooting over one's own wall",
+   "title_de": "Über die eigene Mauer schießen",
+   "en": "A stone of catapult, trebuchet or mangonel that is lower than the wall ends there, also at one's own. Over a low wall a catapult can shoot, over a high one hardly ever. Arrows and bolts get over a wall that stands nearer to the shooter than to the target.",
+   "de": "Ein Stein von Katapult, Tribok oder Mange, der niedriger fliegt als die Mauer, ist dort weg, auch an der eigenen. Über einen niedrigen Wall kann ein Katapult schießen, über eine hohe Mauer fast nie. Pfeile und Bolzen kommen über eine Mauer, die näher am Schützen steht als am Ziel.",
+   "points_en": [
+    "An archer on the ground behind the wall sees nobody on the ground beyond it. He does not shoot by himself, only on an order, and then at the spot, not at the man.",
+    "If the low wall stands 4 or 5 tiles in front of the catapult, nearly every stone clears it on targets from 20 tiles on, at 15 tiles about three out of four (all this reckoned for level ground).",
+    "A stone wall it clears only if that stands at least 15 tiles away and the target at least 55, a crenellated wall only from 20 and 65 on.",
+    "A trebuchet clears all three, even if the wall stands right in front of it.",
+    "One's own low wall takes no harm from the stone. Off one's own stone or crenellated wall, though, each of the first two stones on the same tile takes 20 height."
+   ],
+   "points_de": [
+    "Ein Schütze am Boden hinter der Mauer sieht niemanden, der draußen am Boden steht. Er schießt nicht von selbst, nur auf Befehl, und dann auf die Stelle, nicht auf den Mann.",
+    "Steht der niedrige Wall 4 oder 5 Felder vor dem Katapult, kommt bei Zielen ab 20 Feldern fast jeder Stein darüber, bei 15 Feldern rund drei von vier (alles hier für ebenes Gelände gerechnet).",
+    "Über einen Steinwall kommt der Stein nur, wenn der mindestens 15 Felder weit weg steht und das Ziel mindestens 55, über einen Zinnenwall erst ab 20 und 65.",
+    "Ein Tribok kommt über alle drei, auch wenn die Mauer direkt vor ihm steht.",
+    "Dem eigenen niedrigen Wall schadet der Stein nicht. Dem eigenen Steinwall oder Zinnenwall nehmen die ersten zwei Steine auf dasselbe Feld aber je 20 Höhe."
+   ],
+   "proof": [
+    "code",
+    "reckoned"
+   ],
+   "source": "processEntityHitBuildingOrUnit @ 00407190 lines 240, 293-308, 395-401, 403-534; processDamageToBuilding @ 00516b80 lines 82-87; acquireShootTarget @ 0054b0d0 lines 129-143, 470-476; computeLineOfSightDistance @ 00402e20; shootProjectile @ 00532700 lines 23-84; setRandomShootLocation @ 005330a0 lines 54-67; flight as in spread_rules.json sections[1], reckoned for level ground (tests/test_army_rules.py)"
+  },
+  {
+   "key": "defence_kit",
+   "section": "castle",
+   "title_en": "Braziers, pitch, killing pits, engines on towers",
+   "title_de": "Kohlenpfannen, Pech, Mörderlöcher, Geräte auf Türmen",
+   "en": "What a castle can be defended with besides walls and archers.",
+   "de": "Womit sich eine Burg außer mit Mauern und Bogenschützen verteidigt.",
+   "points_en": [
+    "Brazier: free. Archers beside it shoot fire arrows and can light pitch ditches.",
+    "Pitch ditch: 1 pitch for every four tiles. The enemy does not see it; once lit it burns whoever stands in it.",
+    "Killing pit: 6 wood. It takes 18,000 health off an enemy on its tile, once. The enemy does not see it, one's own people are safe.",
+    "Mangonels and ballistas have to stand on large towers and need two engineers each. A mangonel throws 7 stones a shot; each kills one man at most."
+   ],
+   "points_de": [
+    "Kohlenpfanne: kostenlos. Bogenschützen daneben schießen Brandpfeile und können Pechgräben anzünden.",
+    "Pechgraben: 1 Pech für je vier Felder. Der Feind sieht ihn nicht; angezündet verbrennt er, wer darin steht.",
+    "Mörderloch: 6 Holz. Es nimmt einem Feind auf seinem Feld 18.000 Leben, einmal. Der Feind sieht es nicht, den eigenen Leuten tut es nichts.",
+    "Mangen und Ballisten müssen auf großen Türmen stehen und brauchen je zwei Baumeister. Eine Mange wirft 7 Steine je Schuss; jeder tötet höchstens einen Mann."
+   ],
+   "proof": [
+    "table",
+    "code",
+    "help"
+   ],
+   "source": "castle_parts.json parts[6] (UpdateCrusaderArcher @ 0055a800 lines 456-507); buildings/pitch_ditch.json, killing_pit.json; processPlacementResourceLossForBuildingType @ 0041bfd0 lines 40-59; processDamageFromKillingPit @ 00419800; processEntityDamageToUnit @ 00531920 lines 206-235, 278-290; spread_rules.json sections[0]; help_texts.json buildings/67, 68, units/41, 61"
+  },
+  {
+   "key": "stockpile_place",
+   "section": "economy",
+   "title_en": "Where the stockpile belongs",
+   "title_de": "Wohin das Vorratslager gehört",
+   "en": "Close to the raw materials: a short way brings more wood, more stone up to what the quarry breaks, and more iron only from about 50 tiles on. While a stockpile stands, the next one goes only right beside it. Whoever wants to move it has to tear the old one down first.",
+   "de": "Nah an die Rohstoffe: Ein kurzer Weg bringt mehr Holz, beim Stein bis zu dem, was der Steinbruch hergibt, und beim Eisen erst ab etwa 50 Feldern etwas. Solange ein Vorratslager steht, geht das nächste nur direkt daneben. Wer es versetzen will, muss das alte zuerst abreißen.",
+   "points_en": [
+    "What lies in the stockpile is gone when it is torn down. In the first moment that is nothing: the start goods come in one by one, one piece every 4 ticks, first the wood, then the stone. In a skirmish 10 wood lie there after 1 second, all 100 after 10 seconds.",
+    "What has not come in yet waits until a stockpile stands again.",
+    "Wood: in three matches of the base game, two players each, a woodcutter's round took 5,000 to 6,600 ticks on average. 1,900 to 2,800 of them were the way to the stockpile, 48 to 53 tiles off, and back, 900 to 2,100 the ways to the tree, about 700 the felling and chopping, 1,350 the sawing.",
+    "Iron: a mine makes a load about every 1,700 ticks, never faster. Up to about 50 tiles to the stockpile the fetcher keeps up with that; a shorter way then only brings the first load sooner. With the stockpile farther off the way sets the pace: about 1,900 ticks a load at 58 to 60 tiles, about 2,100 beyond that.",
+    "Stone: in a skirmish a quarry with three masons breaks a stone about every 250 ticks, never faster; the first one came 1,100 to 2,500 ticks after it was built. With about two ox tethers a quarry 72 % of them were fetched: the tether's man carries every stone singly from the pile to the tether, and with about 8 tiles between them that took 60 to 66 % of his time. The tether belongs right beside the pile. In a skirmish 8 stones at the tether become 12 on the ox.",
+    "Measured in the Team-Liga: with the stockpile moved to the green land, beside the dairy farms, and with bought iron, the army grew from 10 to 40 macemen in 3,665 instead of 5,349 ticks, 31 % less. What got short there was the way of the leather.",
+    "Moving it has not been tried in the base game."
+   ],
+   "points_de": [
+    "Was im Lager liegt, ist beim Abreißen verloren. Im ersten Augenblick ist das nichts: Die Startwaren kommen einzeln an, alle 4 Takte ein Stück, erst das Holz, dann der Stein. Im Gefecht liegen nach 1 Sekunde 10 Holz da, nach 10 Sekunden alle 100.",
+    "Was noch nicht angekommen ist, wartet, bis wieder ein Lager steht.",
+    "Holz: In drei Partien des Grundspiels mit je zwei Spielern dauerte ein Gang des Holzfällers im Mittel 5.000 bis 6.600 Takte. 1.900 bis 2.800 davon waren der Weg zum Lager, 48 bis 53 Felder weit, und zurück, 900 bis 2.100 die Wege zum Baum, rund 700 das Fällen und Zerlegen, 1.350 das Sägen.",
+    "Eisen: Eine Mine macht rund alle 1.700 Takte eine Ladung, schneller geht es nicht. Bis etwa 50 Felder zum Lager kommt der Erzträger mit; ein kürzerer Weg bringt dann nur die erste Ladung früher. Steht das Lager weiter weg, gibt der Weg das Tempo vor: bei 58 bis 60 Feldern rund 1.900 Takte je Ladung, darüber rund 2.100.",
+    "Stein: Im Gefecht bricht ein Steinbruch mit drei Steinmetzen rund alle 250 Takte einen Stein, schneller geht es nicht; der erste kam 1.100 bis 2.500 Takte nach dem Bau. Mit rund zwei Ochsenjochen je Steinbruch wurden 72 % davon abgeholt: Der Ochsenführer trägt jeden Stein einzeln vom Haufen zum Joch, und bei rund 8 Feldern dazwischen gingen dafür 60 bis 66 % seiner Zeit drauf. Das Joch gehört direkt neben den Haufen. Aus 8 Steinen am Joch werden im Gefecht 12 auf dem Ochsen.",
+    "In der Team-Liga gemessen: Mit dem Lager am Grünland, neben den Milchviehhöfen, und mit gekauftem Eisen wuchs das Heer von 10 auf 40 Streitkolbenkämpfer in 3.665 statt 5.349 Takten, 31 % weniger. Kürzer wurde dabei der Weg für das Leder.",
+    "Im Grundspiel ist das Versetzen nicht ausprobiert."
+   ],
+   "proof": [
+    "code",
+    "help",
+    "measured",
+    "liga"
+   ],
+   "source": "part 2; help_texts.json buildings/10; UpdateStockpile @ 00412360 lines 23-43 with resetCountsAndStatistics @ 004560f0 line 57 (checked in matches of 24./25.12.2026: 49 stone at tick 596); subtractResourcesStoredInBuilding @ 0041bf50 lines 15-31; game_rules.json start_goods, start_rules[2]; Selfaware-AI docs/research/Wissensregister.md A15, A16 (06.10.2026); wood, iron and stone: SamurAI's records of the three matches of 25.12.2026, 12:03 to 12:20 (stand 2c3e0102), two players each, every look at the units by their state and at the stone piles by their stock: 604 stones broken, 435 fetched at 25 quarries, the middle gap between two stones 254 ticks; UpdateQuarry @ 0041d510 lines 38-63; ComputeGoodsProduced @ 00530d70 lines 22-27; iron from the first load on, 37 mines, 166 rounds; UpdateIronMine @ 0041cc70; Wissensregister.md L37 (pages/woodcutter_hut.json, iron_mine.json, quarry.json, ox_tether.json)"
+  },
+  {
+   "key": "workshops",
+   "section": "economy",
+   "title_en": "What a workshop earns",
+   "title_de": "Was eine Werkstatt einbringt",
+   "en": "By sale price the armourer earns the most in the same time, if the iron comes from one's own mine. Bought iron earns nothing as long as no bad things stand in the castle. If the material is counted at its own sale price, the crossbow is ahead while the stores are at most 7 tiles away.",
+   "de": "Nach Verkaufspreis bringt der Rüstungsschmied in derselben Zeit am meisten, wenn das Eisen aus der eigenen Mine kommt. Gekauftes Eisen bringt nichts, solange keine bösen Dinge in der Burg stehen. Zählt man das Material zu seinem eigenen Verkaufspreis mit, liegt die Armbrust vorn, solange die Lager höchstens 7 Felder weg sind.",
+   "points_en": [
+    "In a skirmish a round makes 1.5 pieces on average at fear factor 0, out of 1 iron, or 1 wood for a spear, 2 for a bow or a pike, 3 for a crossbow - every piece of wood a walk of its own. That is why long ways cost the crossbow so much: with the stores 5 tiles away maces and swords are ahead of it by sale price.",
+    "In a skirmish a sword takes twice as long as an armour (1,044 instead of 512 ticks), and both sell for 30 gold.",
+    "Bought iron costs 45 gold and becomes 1.5 pieces of 30 gold: exactly 45. Bad things make it more: every point of fear factor below zero brings 3 gold a round, so at -5 it is 15. With good things the workers take breaks instead."
+   ],
+   "points_de": [
+    "Im Gefecht macht eine Runde bei Angstfaktor 0 im Schnitt 1,5 Stück, aus 1 Eisen oder aus 1 Holz (Lanze), 2 Holz (Bogen, Pike) oder 3 Holz (Armbrust) – jedes Holz ein eigener Weg. Darum kosten lange Wege die Armbrust so viel: Sind die Lager 5 Felder weg, liegen Streitkolben und Schwerter nach Verkaufspreis vor ihr.",
+    "Im Gefecht dauert ein Schwert doppelt so lange wie eine Rüstung (1.044 statt 512 Takte), und beide bringen 30 Gold.",
+    "Gekauftes Eisen kostet 45 Gold, daraus werden 1,5 Stück zu 30 Gold: genau 45. Böse Dinge machen mehr daraus: Jeder Punkt Angstfaktor unter null bringt 3 Gold je Runde, bei −5 sind es 15. Bei guten Dingen machen die Arbeiter dafür Pausen."
+   ],
+   "proof": [
+    "table",
+    "code",
+    "reckoned"
+   ],
+   "source": "pages/fletcher.json, poleturner.json, blacksmith.json, armourer.json (animations); ComputeGoodsProduced @ 00530d70 lines 13-36; fear_factor.json levels.productivity; UpdateBlacksmithsWorkshop @ 004130d0 lines 70-74; goods.json; Selfaware-AI docs/research/Wissensregister.md G1, G3, L40"
+  },
+  {
+   "key": "workshop_blocks",
+   "section": "economy",
+   "title_en": "Workshops in blocks of four",
+   "title_de": "Werkstätten in Viererblöcken",
+   "en": "Between two workshops side by side without a gap nobody gets through, with one tile of distance everybody does. Where only their corners touch, people walk through diagonally. A worker without a way to his workshop is gone.",
+   "de": "Zwischen zwei Werkstätten, die ohne Lücke Seite an Seite stehen, kommt niemand durch, mit einem Feld Abstand schon. Berühren sie sich nur an den Ecken, geht man schräg hindurch. Ein Arbeiter ohne Weg zu seiner Werkstatt ist weg.",
+   "points_en": [
+    "The same holds for the middle of a block of four: blocked without a gap, free with one tile.",
+    "The entrance turns with the building. For a workshop, seen from its first tile: direction 0 at x+2, y+4; direction 2 at x-1, y+2; direction 4 at x+1, y-1; direction 6 at x+4, y+1.",
+    "Another armoury goes only edge to edge beside one that stands. One holds 50 weapons.",
+    "The gaps were read from the game's own map of ways in the Team-Liga; nobody watched people walk there."
+   ],
+   "points_de": [
+    "Dasselbe gilt für die Mitte eines Viererblocks: ohne Lücke versperrt, mit einem Feld frei.",
+    "Der Eingang dreht sich mit dem Gebäude. Bei einer Werkstatt, vom ersten Feld aus: Richtung 0 bei x+2, y+4; Richtung 2 bei x−1, y+2; Richtung 4 bei x+1, y−1; Richtung 6 bei x+4, y+1.",
+    "Eine weitere Waffenkammer geht nur Kante an Kante neben eine vorhandene. Eine fasst 50 Waffen.",
+    "Die Durchgänge sind aus der Wegkarte des Spiels gelesen, in der Team-Liga; laufenden Leuten hat dort niemand zugesehen."
+   ],
+   "proof": [
+    "code",
+    "liga"
+   ],
+   "source": "entrances.json (rule[4]: past corners); observations_rules.json; storage.json; Selfaware-AI docs/research/Wissensregister.md G8, G10, W22-W25 (building tried, the passage read from the running game's map of ways)"
+  },
+  {
+   "key": "ale_stock",
+   "section": "economy",
+   "title_en": "How much ale for how many people",
+   "title_de": "Wie viel Bier für wie viele Leute",
+   "en": "One working inn is enough for 30 people. With everybody supplied the popularity rises by 8 a month, and that takes very little ale.",
+   "de": "Eine arbeitende Schenke reicht für 30 Leute. Sind alle versorgt, steigt die Beliebtheit um 8 im Monat, und das braucht sehr wenig Bier.",
+   "points_en": [
+    "An inn empties a barrel in 5,760 ticks. 8 inns together use 1.1 barrels a month, so 4 barrels in stock last them more than three months.",
+    "At first every innkeeper fetches up to 3 barrels.",
+    "A barrel costs 20 gold at the market. What ale does for the tax stands in part 4."
+   ],
+   "points_de": [
+    "Eine Schenke leert ein Fass in 5.760 Takten. 8 Schenken zusammen brauchen 1,1 Fass im Monat; 4 Fässer Vorrat reichen ihnen also gut drei Monate.",
+    "Am Anfang holt sich jeder Wirt bis zu 3 Fässer.",
+    "Ein Fass kostet am Markt 20 Gold. Was Bier für die Steuer bringt, steht in Teil 4."
+   ],
+   "proof": [
+    "code",
+    "table"
+   ],
+   "source": "popularity_rules.json ale, parts.ale; pages/inn.json; goods.json"
+  },
+  {
+   "key": "market_prices",
+   "section": "economy",
+   "title_en": "What the market pays for weapons",
+   "title_de": "Was der Markt für Waffen zahlt",
+   "en": "Crossbows, maces, swords and iron armour bring the most, 30 gold each.",
+   "de": "Armbrust, Streitkolben, Schwert und eiserne Rüstung bringen am meisten, je 30 Gold.",
+   "points_en": [
+    "A pike brings 18 gold, a bow 15, leather armour 12, a spear 10.",
+    "Buying costs about twice as much: 58 for each of the dear four, 36 for a pike, 31 for a bow, 25 for leather armour, 20 for a spear."
+   ],
+   "points_de": [
+    "Eine Pike bringt 18 Gold, ein Bogen 15, ein Lederharnisch 12, eine Lanze 10.",
+    "Kaufen kostet rund das Doppelte: 58 für jedes der teuren vier, 36 für eine Pike, 31 für einen Bogen, 25 für einen Lederharnisch, 20 für eine Lanze."
+   ],
+   "proof": [
+    "table"
+   ],
+   "source": "goods.json (the prices there are for five pieces)"
+  },
+  {
+   "key": "population_growth",
+   "section": "population",
+   "title_en": "How fast a castle fills",
+   "title_de": "Wie schnell eine Burg voll wird",
+   "en": "In a skirmish at most 480 people come to a castle in ten minutes at normal speed. For that the popularity has to stand at 95 or more the whole time.",
+   "de": "Im Gefecht kommen in zehn Minuten bei normalem Tempo höchstens 480 Leute in eine Burg. Dafür muss die Beliebtheit die ganze Zeit bei mindestens 95 stehen.",
+   "points_en": [
+    "From 95 on a peasant comes every 50 ticks, at 50 only every 200. In the campaign it takes longer: every 100 ticks at best, in a castle of up to 100 people every 200.",
+    "Nobody comes while the housing is full or 24 people wait at the campfire."
+   ],
+   "points_de": [
+    "Ab 95 kommt alle 50 Takte ein Bauer, bei 50 nur alle 200. In der Kampagne dauert es länger: bestenfalls alle 100 Takte, in einer Burg bis 100 Leute alle 200.",
+    "Niemand kommt, solange der Wohnraum voll ist oder 24 Leute am Lagerfeuer warten."
+   ],
+   "proof": [
+    "code",
+    "reckoned"
+   ],
+   "source": "processSingleTimeTick @ 0045ca20 lines 151-239; popularity_rules.json arrivals"
+  },
+  {
+   "key": "sleeping_buildings",
+   "section": "population",
+   "title_en": "Putting buildings to sleep",
+   "title_de": "Gebäude einschläfern",
+   "en": "Whoever puts a kind of building to sleep gets all its workers back as peasants, and peasants can be made into troops.",
+   "de": "Wer eine Gebäudeart einschläfert, bekommt alle ihre Arbeiter als Bauern zurück, und aus Bauern werden Truppen.",
+   "points_en": [
+    "It always counts for every building of that kind at once.",
+    "Most businesses employ one man, an iron mine two, quarry, mill and water pot three each.",
+    "A dismissed soldier becomes a peasant again, too, as long as a campfire stands."
+   ],
+   "points_de": [
+    "Es gilt immer für alle Gebäude dieser Art zugleich.",
+    "Die meisten Betriebe beschäftigen einen Mann, eine Eisenmine zwei, Steinbruch, Mühle und Wassertrog je drei.",
+    "Auch ein entlassener Soldat wird wieder ein Bauer, solange ein Lagerfeuer steht."
+   ],
+   "proof": [
+    "code",
+    "table"
+   ],
+   "source": "updateAllBuildingsSnoozedState @ 0040f750; updateUnits @ 00579300 lines 496-526; disbandUnit @ 0052edc0 lines 36-47; buildings/mill.json, water_pot.json (employees)"
+  },
+  {
+   "key": "highest_tax",
+   "section": "population",
+   "title_en": "The highest tax",
+   "title_de": "Die höchste Steuer",
+   "en": "It costs 24 popularity a month and brings 2 gold a head. In a skirmish people leave only slowly even then.",
+   "de": "Sie kostet 24 Beliebtheit im Monat und bringt 2 Gold je Kopf. Im Gefecht laufen die Leute selbst dann nur langsam weg.",
+   "points_en": [
+    "480 people pay 960 gold a month. That holds while neither side has the advantage in the skirmish settings; with it a side takes more. Soldiers pay nothing, peasants do.",
+    "In a skirmish only one leaves every 250 ticks even at the worst popularity, 96 in ten minutes; in the campaign it can be one every 100.",
+    "First the peasants at the campfire leave, then healers, priests and innkeepers, the food workers last."
+   ],
+   "points_de": [
+    "480 Leute zahlen 960 Gold im Monat. Das gilt, solange in den Gefechts-Einstellungen keine Seite im Vorteil ist; mit Vorteil nimmt sie mehr ein. Soldaten zahlen nichts, Bauern schon.",
+    "Im Gefecht geht selbst bei der schlechtesten Beliebtheit nur alle 250 Takte einer, in zehn Minuten also 96; in der Kampagne kann es alle 100 Takte einer sein.",
+    "Zuerst gehen die Bauern am Lagerfeuer, dann Heiler, Geistliche und Wirte, zuletzt die Nahrungsarbeiter."
+   ],
+   "proof": [
+    "code",
+    "reckoned"
+   ],
+   "source": "popularity_rules.json taxes (updateTaxing @ 0045bf50; advantage: calculateTaxIncomeForPlayer @ 00459080 lines 14-40), arrivals; processSingleTimeTick @ 0045ca20 lines 190-203; despawnPeasantOrWorker @ 004591f0"
+  },
+  {
+   "key": "team_shares",
+   "section": "team",
+   "title_en": "Sharing",
+   "title_de": "Teilen",
+   "en": "In a team gold and goods can be sent to an ally, weapons too.",
+   "de": "Im Team lassen sich Gold und Waren an einen Verbündeten schicken, auch Waffen.",
+   "points_en": [
+    "The menu for the allies asks for the goods and the amount, and sends no more than the ally's stores have room for.",
+    "The game's command 113 behind it sends them from player to player (only read in the base game, tried on the PC in the Team-Liga on 04.11.2026).",
+    "The same command carries an ally's request for goods, for an attack or for help."
+   ],
+   "points_de": [
+    "Im Menü für die Verbündeten wählt man Ware und Menge; es schickt höchstens so viel, wie in die Lager des Verbündeten noch hineinpasst.",
+    "Der Spielbefehl 113 dahinter schickt sie von Spieler zu Spieler (im Grundspiel nur gelesen, am 04.11.2026 am PC in der Team-Liga ausprobiert).",
+    "Derselbe Befehl überbringt die Bitte eines Verbündeten um Waren, um einen Angriff oder um Hilfe."
+   ],
+   "proof": [
+    "code",
+    "liga"
+   ],
+   "source": "MenuItemActionHandler_AlliesSendAndRequestGoods_Main @ 004b14c0 lines 155-189; SendPlayerToPlayerRequestOrResponse @ 00486140 lines 30-61; ProcessAllyGoodsRequest @ 004addd0 lines 20-49; Selfaware-AI docs/research/Wissensregister.md S53"
+  }
+ ],
+ "run": {
+  "_about": "Run value on a plain walking order. Ticks a tile = 8 x (DAT_UNIT_MOVEMENT_SPEED_ARRAY + run + 1) / (run + 1) on flat open ground (sight_terrain_rules.json sections[3]). Held against walks only in the Team-Liga (Selfaware-AI src/selfaware/services/laufmodell.py, 12.11.2026); in the base game a host of Arabian swordsmen took 44 instead of 32 ticks a tile on its march (team probe 21, 25.12.2026).",
+  "units": {
+   "22": {
+    "run": 1,
+    "source": "UpdateCrusaderArcher @ 0055a800 lines 203-211"
+   },
+   "23": {
+    "run": 0,
+    "source": "UpdateCrossbowman @ 0055c7b0 (never set)"
+   },
+   "24": {
+    "run": 0,
+    "source": "UpdateSpearman @ 0055da50 lines 500-508"
+   },
+   "25": {
+    "run": 0,
+    "source": "UpdatePikeman @ 0055f110 (never set)"
+   },
+   "26": {
+    "run": 1,
+    "source": "UpdateMaceman @ 00560700 lines 400-416"
+   },
+   "27": {
+    "run": 0,
+    "source": "UpdateSwordsman @ 00561c10 (never set)"
+   },
+   "5": {
+    "run": 1,
+    "source": "UpdateTunneler @ 0054e6c0 lines 686-696"
+   },
+   "29": {
+    "run": 1,
+    "source": "UpdateLadderman @ 00563910 lines 154-162"
+   },
+   "30": {
+    "run": 0,
+    "source": "UpdateEngineer @ 00564250 lines 908-932 (empty-handed)"
+   },
+   "28": {
+    "run": 2,
+    "source": "UpdateKnight @ 00562aa0"
+   },
+   "37": {
+    "run": 0,
+    "source": "UpdateMonk @ 00567640 lines 155-162"
+   },
+   "39": {
+    "run": 1,
+    "source": "UpdateCatapult @ 00568320 lines 302-308"
+   },
+   "58": {
+    "run": 1,
+    "source": "UpdateSiegeTower @ 00544750 lines 355-359"
+   },
+   "59": {
+    "run": 0,
+    "source": "UpdateBatteringRam @ 005459b0 (never set)"
+   },
+   "60": {
+    "run": 1,
+    "source": "UpdateShield @ 0053c300 lines 217-223"
+   },
+   "70": {
+    "run": 1,
+    "source": "UpdateArabianArcher @ 00570400 lines 118-126"
+   },
+   "71": {
+    "run": 1,
+    "source": "UpdateSlave @ 00571c00 lines 379-380"
+   },
+   "72": {
+    "run": 1,
+    "source": "UpdateSlinger @ 00572e80 lines 101-109"
+   },
+   "73": {
+    "run": 0,
+    "source": "UpdateAssassin @ 005744d0 (only in the rally state)"
+   },
+   "74": {
+    "run": 2,
+    "source": "UpdateHorseArcher @ 0057ab50 lines 132-143"
+   },
+   "75": {
+    "run": 0,
+    "source": "UpdateArabianSwordsman @ 00575c40 (never set)"
+   },
+   "76": {
+    "run": 0,
+    "source": "UpdateFireThrower @ 005769f0 (only in the rally state)"
+   },
+   "77": {
+    "run": 0,
+    "source": "UpdateFireBallista @ 00577cc0 (never set)"
+   }
+  }
+ },
+ "shot_ticks": {
+  "22": [
+   57,
+   3,
+   69
+  ],
+  "23": [
+   138,
+   18,
+   72
+  ],
+  "70": [
+   30,
+   6,
+   54
+  ],
+  "72": [
+   21,
+   32,
+   4
+  ],
+  "74": [
+   40,
+   4,
+   34
+  ],
+  "76": [
+   14,
+   30,
+   99
+  ],
+  "_about": "Reload, aim and fire of one shot in ticks: lengths of the base game's animations (data/research/worker_states/unit_frames_by_state.json). Measured on the PC in the Team-Liga on 12.11.2026 (Selfaware-AI docs/research/Wissensregister.md S117): archer 129, crossbowman 228, Arabian archer 90, slinger 56, horse archer 78."
+ },
+ "wall_blow_ticks": {
+  "24": 48,
+  "25": 28,
+  "26": 48,
+  "27": 60,
+  "37": 24,
+  "73": 93,
+  "75": 176,
+  "_about": "Length of one pass of the animation 'attack wall or building' (part 3); one blow each."
+ },
+ "workshops": {
+  "_about": "What a workshop's round is made of. Making time = the animations of the workshop page; a sword leaves out four of its eight steps in a skirmish (UpdateBlacksmithsWorkshop @ 004130d0 lines 70-74). pieces: 1.5 a round on average (ComputeGoodsProduced @ 00530d70: +50 % in every mode but the campaign, the half is kept for the next round). wait_ticks: a smith in the Team-Liga needed 927 ticks for a mace, 71 more than its pictures (Selfaware-AI Wissensregister G3); taken for all workshops. ticks_a_tile: a worker's walk (pages ticks_note; Wissensregister G1).",
+  "pieces": 1.5,
+  "wait_ticks": 71,
+  "ticks_a_tile": 24,
+  "makes": [
+   {
+    "good": "Metal Armor",
+    "shop": "armourer",
+    "animations": [
+     "shop_armour"
+    ],
+    "steps": null,
+    "material": "Iron",
+    "loads": 1
+   },
+   {
+    "good": "Crossbows",
+    "shop": "fletcher",
+    "animations": [
+     "shop_crossbow"
+    ],
+    "steps": null,
+    "material": "Wood",
+    "loads": 3
+   },
+   {
+    "good": "Maces",
+    "shop": "blacksmith",
+    "animations": [
+     "shop_mace",
+     "shop_mace_file"
+    ],
+    "steps": null,
+    "material": "Iron",
+    "loads": 1
+   },
+   {
+    "good": "Swords",
+    "shop": "blacksmith",
+    "animations": [
+     "shop_sword"
+    ],
+    "steps": [
+     0,
+     1,
+     6,
+     7
+    ],
+    "material": "Iron",
+    "loads": 1
+   },
+   {
+    "good": "Pikes",
+    "shop": "poleturner",
+    "animations": [
+     "shop_pike_start",
+     "shop_pike"
+    ],
+    "steps": null,
+    "material": "Wood",
+    "loads": 2
+   },
+   {
+    "good": "Spears",
+    "shop": "poleturner",
+    "animations": [
+     "shop_spear"
+    ],
+    "steps": null,
+    "material": "Wood",
+    "loads": 1
+   },
+   {
+    "good": "Bows",
+    "shop": "fletcher",
+    "animations": [
+     "shop_bow"
+    ],
+    "steps": null,
+    "material": "Wood",
+    "loads": 2
+   }
+  ]
+ }
+}

@@ -3,12 +3,15 @@ Taktiken: -Stacking -Seasoning Funfacts (z.B: den Extra baumodus siege that, was
 z.B: wenn man bei einem ki gegner den eingang versperrt reißt er seine außenwirtschaft ab etc."; 14.12.2026 "Das Wiki soll heute
 fertig werden"). Facts: data/research/shc_wiki/tactics_rules.json and funfacts_rules.json (code read 14.12.2026, measurements
 named at each rule). The apple tree stages are at the apple farm, disease in part 10, the AI's weekly removal also in part 6 -
-linked, not repeated in full.
+linked, not repeated in full. Since 25.12.2026 part 11 is 'Armee, Strategie und Taktik': what the game confirms about units, raids,
+castles, economy and team play comes first (army_section.py), stacking and seasoning after it.
 """
 
 import io
 import json
 import os
+
+import army_section
 
 DATA = os.path.join("data", "research", "shc_wiki")
 TACTICS = os.path.join(DATA, "tactics_rules.json")
@@ -53,7 +56,7 @@ def points(h):
     ui = h["ui"]
     t = json.load(io.open(TACTICS, encoding="utf-8"))
     f = json.load(io.open(FUNFACTS, encoding="utf-8"))
-    tac = ("<p>%s</p><h3>%s</h3>%s<h3>%s</h3>%s<p>%s</p>%s") % (
+    tac = army_section.block(h) + ("<p>%s</p><h3>%s</h3>%s<h3>%s</h3>%s<p>%s</p>%s") % (
         ui("Two tactics of experienced players, with what the game code says about them.",
            "Zwei Taktiken erfahrener Spieler, mit dem, was der Spielcode dazu sagt."),
         ui("Stacking: many units on one tile", "Stacking: viele Einheiten auf einem Feld"), items(t["stacking"], ui),
@@ -63,7 +66,7 @@ def points(h):
     fun = "<p>%s</p>%s%s" % (
         ui("Surprising things the game does - each read from the code.",
            "Überraschendes, was das Spiel tut – jedes aus dem Code gelesen."), items(f["facts"], ui), h["src"](FUNFACTS))
-    return [{"titel": "11. Tactics: stacking and seasoning", "hint": "tactics_rules.json (read 14.12.2026; tools/research/tactics_section.py)",
+    return [{"titel": "11. Army, strategy and tactics", "hint": "army_rules.json (25.12.2026; tools/research/army_section.py), tactics_rules.json (read 14.12.2026; tools/research/tactics_section.py)",
              "html": tac, "rat": ""},
             {"titel": "12. Fun facts", "hint": "funfacts_rules.json (read 14.12.2026; tools/research/tactics_section.py)",
              "html": fun, "rat": ""}]

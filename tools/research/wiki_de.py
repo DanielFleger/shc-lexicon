@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "..", "data", "research", "shc_wiki")
 # inside these tags a span is not allowed or the text is not ours (code, game text already in two languages, balance values)
 SKIP_TAGS = ("script", "style", "pre", "code", "title", "option", "textarea")
-SKIP_CLASSES = ("lt2", "src", "mv", "pop")
+SKIP_CLASSES = ("lt2", "src", "mv", "pop", "quote")  # quote: words players use (part 11) - never translated
 EMPTY_TAGS = (
     "img",
     "br",

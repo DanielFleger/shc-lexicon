@@ -217,9 +217,9 @@
    "code": "LaunchSkirmishGame @ 00441270 lines 567-577; 00455e10 lines 62-70, 103"
   },
   {
-   "en": "This gold does not arrive at once: the keep moves it in every 4th game tick - 100 while more than 1000 are left, 10 while more than 100, else 1. Likewise the stockpile takes in the start goods, the granary the food (bread, cheese, meat, fruit) and the armory the weapons, 1 piece of each good per step.",
-   "de": "Dieses Gold kommt nicht auf einmal: der Bergfried holt es jeden 4. Spieltakt herein - 100, solange mehr als 1000 übrig sind, 10 bei mehr als 100, sonst 1. Genauso holt das Vorratslager die Startgüter, der Kornspeicher die Nahrung (Brot, Käse, Fleisch, Früchte) und die Waffenkammer die Waffen, je Schritt 1 Stück jeder Ware.",
-   "code": "UpdateKeep, UpdateStockpile, UpdateArmory (castle_notes.py); UpdateGranary @ 00415110 lines 34-85"
+   "en": "This gold does not arrive at once: the keep moves it in every 4th game tick - 100 while more than 1000 are left, 10 while more than 100, else 1. Likewise the granary takes in the food (bread, cheese, meat, fruit) and the armory the weapons, 1 piece of each good per step. The stockpile takes in only 1 piece per step in all: first the wood, then hops, stone, iron, pitch, wheat, ale and flour.",
+   "de": "Dieses Gold kommt nicht auf einmal: der Bergfried holt es jeden 4. Spieltakt herein - 100, solange mehr als 1000 übrig sind, 10 bei mehr als 100, sonst 1. Genauso holt der Kornspeicher die Nahrung (Brot, Käse, Fleisch, Früchte) und die Waffenkammer die Waffen, je Schritt 1 Stück jeder Ware. Das Vorratslager holt je Schritt nur 1 Stück insgesamt: erst das Holz, dann Hopfen, Stein, Eisen, Pech, Weizen, Bier und Mehl.",
+   "code": "UpdateKeep, UpdateArmory (castle_notes.py); UpdateGranary @ 00415110 lines 34-85; UpdateStockpile @ 00412360 lines 23-43 (its flag is cleared every tick: resetCountsAndStatistics @ 004560f0 line 57)"
   },
   {
    "en": "Every game starts with tax level 3 (Team-Liga: 2) and rations 2. With the editor's hidden extra options (key ~ or ' in 'Edit Scenario') a map sets taxes, rations and gold itself - that gold is in the treasury at once.",
